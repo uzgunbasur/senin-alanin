@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Senin Alanın — Yönetim</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,8 +11,8 @@
   <style>
     :root {
       --bg-deep: #040814;
-      --glass-bg: rgba(13, 25, 54, 0.52);
-      --glass-bg-card: rgba(16, 32, 68, 0.58);
+      --glass-bg: rgba(13, 25, 54, 0.54);
+      --glass-bg-card: rgba(16, 32, 68, 0.62);
       --glass-border: rgba(138, 180, 248, 0.16);
       --text-primary: #eef4ff;
       --text-secondary: #b7c9e8;
@@ -20,18 +20,16 @@
       --accent-blue: #7ab3ff;
       --accent-cyan: #9bd6ff;
       --accent-soft: #c7e2ff;
+      --accent-heart: #f48fb1;
       --danger-soft: #fda4af;
       --live-green: #86efac;
+      --gold-soft: #fde68a;
       --font-serif: "Cormorant Garamond", Georgia, serif;
       --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
@@ -45,56 +43,12 @@
       line-height: 1.65;
     }
 
-    .ambient-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .aurora-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(95px);
-      opacity: 0.38;
-    }
-
-    .aurora-orb.one {
-      width: 52vw;
-      height: 52vw;
-      max-width: 640px;
-      max-height: 640px;
-      top: -14%;
-      left: -10%;
-      background: radial-gradient(circle, rgba(66, 133, 244, 0.32), transparent 70%);
-      animation: drift 26s ease-in-out infinite alternate;
-    }
-
-    .aurora-orb.two {
-      width: 48vw;
-      height: 48vw;
-      max-width: 600px;
-      max-height: 600px;
-      bottom: -16%;
-      right: -10%;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.22), transparent 70%);
-      animation: drift 30s ease-in-out infinite alternate-reverse;
-    }
-
-    @keyframes drift {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(6vw, 6vh) scale(1.1); }
-    }
-
-    #particles-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
+    .ambient-layer { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .aurora-orb { position: absolute; border-radius: 50%; filter: blur(95px); opacity: 0.38; }
+    .aurora-orb.one { width: 52vw; height: 52vw; max-width: 640px; max-height: 640px; top: -14%; left: -10%; background: radial-gradient(circle, rgba(66, 133, 244, 0.32), transparent 70%); animation: drift 26s ease-in-out infinite alternate; }
+    .aurora-orb.two { width: 48vw; height: 48vw; max-width: 600px; max-height: 600px; bottom: -16%; right: -10%; background: radial-gradient(circle, rgba(56, 189, 248, 0.22), transparent 70%); animation: drift 30s ease-in-out infinite alternate-reverse; }
+    @keyframes drift { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(6vw, 6vh) scale(1.1); } }
+    #particles-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
 
     .glass-panel {
       background: var(--glass-bg);
@@ -105,436 +59,164 @@
       box-shadow: 0 22px 54px rgba(2, 6, 20, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
 
-    /* Login Screen */
-    .login-view {
-      position: relative;
-      z-index: 2;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
+    /* Login */
+    .login-view { position: relative; z-index: 2; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .login-card { width: min(100%, 420px); padding: 40px 32px; text-align: center; animation: fadeUp 0.8s var(--ease-soft); }
+    .login-card.shake { animation: shake 0.45s ease; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
 
-    .login-card {
-      width: min(100%, 420px);
-      padding: 40px 32px;
-      text-align: center;
-      animation: fadeUp 0.8s var(--ease-soft);
-    }
-
-    .login-card.shake {
-      animation: shake 0.45s ease;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-8px); }
-      40% { transform: translateX(8px); }
-      60% { transform: translateX(-5px); }
-      80% { transform: translateX(5px); }
-    }
-
-    .lock-badge {
-      width: 54px;
-      height: 54px;
-      margin: 0 auto 20px;
-      border-radius: 50%;
-      background: rgba(122, 179, 255, 0.12);
-      border: 1px solid rgba(147, 197, 253, 0.28);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent-soft);
-      box-shadow: 0 0 26px rgba(96, 165, 250, 0.18);
-    }
-
-    .login-title {
-      font-family: var(--font-serif);
-      font-size: 2.1rem;
-      font-weight: 500;
-      margin-bottom: 8px;
-    }
-
-    .login-sub {
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      margin-bottom: 26px;
-    }
-
-    .password-wrap {
-      position: relative;
-      margin-bottom: 16px;
-    }
-
-    .password-input {
-      width: 100%;
-      padding: 14px 46px 14px 18px;
-      border-radius: 14px;
-      background: rgba(6, 13, 32, 0.72);
-      border: 1px solid rgba(147, 197, 253, 0.22);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      font-size: 1rem;
-      letter-spacing: 0.16em;
-      text-align: center;
-      outline: none;
-      transition: border-color 0.3s ease, box-shadow 0.35s ease;
-    }
-
-    .password-input:focus {
-      border-color: rgba(122, 179, 255, 0.65);
-      box-shadow: 0 0 0 4px rgba(122, 179, 255, 0.12), 0 0 24px rgba(96, 165, 250, 0.2);
-    }
-
-    .toggle-vis {
-      position: absolute;
-      right: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      padding: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: color 0.25s ease;
-    }
-
-    .toggle-vis:hover { color: var(--text-primary); }
+    .lock-badge { width: 54px; height: 54px; margin: 0 auto 20px; border-radius: 50%; background: rgba(122, 179, 255, 0.12); border: 1px solid rgba(147, 197, 253, 0.28); display: flex; align-items: center; justify-content: center; color: var(--accent-soft); }
+    .login-title { font-family: var(--font-serif); font-size: 2.1rem; font-weight: 500; margin-bottom: 8px; }
+    .login-sub { font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 26px; }
+    .password-wrap { position: relative; margin-bottom: 16px; }
+    .password-input { width: 100%; padding: 14px 46px 14px 18px; border-radius: 14px; background: rgba(6, 13, 32, 0.72); border: 1px solid rgba(147, 197, 253, 0.22); color: var(--text-primary); font-family: var(--font-sans); font-size: 1rem; letter-spacing: 0.16em; text-align: center; outline: none; }
+    .password-input:focus { border-color: rgba(122, 179, 255, 0.65); box-shadow: 0 0 0 4px rgba(122, 179, 255, 0.12); }
+    .toggle-vis { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: var(--text-muted); cursor: pointer; padding: 6px; display: flex; }
 
     .btn-primary {
-      width: 100%;
-      padding: 13px 22px;
-      border-radius: 999px;
-      border: 1px solid rgba(173, 213, 255, 0.35);
+      padding: 11px 22px; border-radius: 999px; border: 1px solid rgba(173, 213, 255, 0.35);
       background: linear-gradient(135deg, rgba(84, 148, 245, 0.88), rgba(56, 114, 218, 0.88));
-      color: #fff;
-      font-family: var(--font-sans);
-      font-size: 0.95rem;
-      font-weight: 500;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.32);
-      transition: transform 0.25s ease, box-shadow 0.3s ease;
+      color: #fff; font-family: var(--font-sans); font-size: 0.9rem; font-weight: 500; cursor: pointer;
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.32); transition: transform 0.25s ease;
     }
-
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 14px 32px rgba(59, 130, 246, 0.45);
-    }
-
-    .login-error {
-      margin-top: 14px;
-      min-height: 20px;
-      font-size: 0.86rem;
-      color: var(--danger-soft);
-    }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .login-error { margin-top: 14px; min-height: 20px; font-size: 0.86rem; color: var(--danger-soft); }
 
     /* Dashboard */
-    .dashboard-view {
-      position: relative;
-      z-index: 2;
-      width: min(94%, 1160px);
-      margin: 0 auto;
-      padding: 36px 0 72px;
-      display: none;
-    }
+    .dashboard-view { position: relative; z-index: 2; width: min(95%, 1200px); margin: 0 auto; padding: 28px 0 72px; display: none; }
+    .dashboard-view.active { display: block; animation: fadeUp 0.7s var(--ease-soft); }
 
-    .dashboard-view.active {
-      display: block;
-      animation: fadeUp 0.75s var(--ease-soft);
-    }
+    .dash-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 24px; margin-bottom: 18px; }
+    .dash-title-group h1 { font-family: var(--font-serif); font-size: clamp(1.65rem, 3.2vw, 2.2rem); font-weight: 500; line-height: 1.2; }
+    .dash-meta { display: flex; align-items: center; gap: 10px; margin-top: 4px; font-size: 0.82rem; color: var(--text-secondary); flex-wrap: wrap; }
+    .live-pill { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 999px; background: rgba(134, 239, 172, 0.1); border: 1px solid rgba(134, 239, 172, 0.28); color: #c8f7d9; font-size: 0.76rem; font-weight: 500; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--live-green); box-shadow: 0 0 10px var(--live-green); animation: pulseLive 2s ease-in-out infinite; }
+    @keyframes pulseLive { 0%, 100% { opacity: 0.5; transform: scale(0.9); } 50% { opacity: 1; transform: scale(1.2); } }
 
-    .dash-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 20px 26px;
-      margin-bottom: 22px;
-    }
+    .dash-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn-ghost { padding: 8px 15px; border-radius: 999px; background: rgba(15, 31, 68, 0.6); border: 1px solid rgba(147, 197, 253, 0.22); color: var(--text-secondary); font-family: var(--font-sans); font-size: 0.84rem; cursor: pointer; text-decoration: none; transition: all 0.25s ease; }
+    .btn-ghost:hover { background: rgba(25, 48, 98, 0.78); color: #fff; border-color: rgba(147, 197, 253, 0.42); }
 
-    .dash-title-group h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.75rem, 3.5vw, 2.3rem);
-      font-weight: 500;
-      line-height: 1.2;
-    }
-
-    .dash-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 4px;
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-    }
-
-    .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(134, 239, 172, 0.1);
-      border: 1px solid rgba(134, 239, 172, 0.28);
-      color: #c8f7d9;
-      font-size: 0.78rem;
-      font-weight: 500;
-    }
-
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--live-green);
-      box-shadow: 0 0 10px var(--live-green);
-      animation: pulseLive 2s ease-in-out infinite;
-    }
-
-    @keyframes pulseLive {
-      0%, 100% { opacity: 0.5; transform: scale(0.9); }
-      50% { opacity: 1; transform: scale(1.2); }
-    }
-
-    .dash-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn-ghost {
-      padding: 9px 16px;
-      border-radius: 999px;
-      background: rgba(15, 31, 68, 0.6);
-      border: 1px solid rgba(147, 197, 253, 0.22);
-      color: var(--text-secondary);
-      font-family: var(--font-sans);
-      font-size: 0.85rem;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-    }
-
-    .btn-ghost:hover {
-      background: rgba(25, 48, 98, 0.78);
-      color: var(--text-primary);
-      border-color: rgba(147, 197, 253, 0.4);
-    }
-
-    /* Filter Tabs */
-    .filter-bar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 22px;
-      flex-wrap: wrap;
-    }
-
-    .filter-tab {
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: rgba(13, 25, 54, 0.5);
-      border: 1px solid var(--glass-border);
-      color: var(--text-secondary);
-      font-family: var(--font-sans);
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .filter-tab.active {
-      background: rgba(84, 148, 245, 0.26);
-      border-color: rgba(147, 197, 253, 0.48);
-      color: #fff;
-    }
-
-    /* Grid */
-    .columns-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-      align-items: start;
-    }
-
-    .columns-grid.single-col {
-      grid-template-columns: 1fr;
-    }
-
-    .feed-section {
-      padding: 24px;
-    }
-
-    .feed-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    /* Top Priority Relationship Envelope Banner */
+    .rel-alert-banner {
+      padding: 18px 22px;
       margin-bottom: 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid rgba(147, 197, 253, 0.12);
-    }
-
-    .feed-title {
-      font-family: var(--font-serif);
-      font-size: 1.5rem;
-      font-weight: 500;
-    }
-
-    .count-badge {
-      padding: 3px 11px;
-      border-radius: 999px;
-      background: rgba(122, 179, 255, 0.14);
-      border: 1px solid rgba(147, 197, 253, 0.24);
-      color: var(--accent-soft);
-      font-size: 0.8rem;
-      font-weight: 500;
-    }
-
-    .entries-list {
+      border: 1px solid rgba(253, 230, 138, 0.28);
+      background: linear-gradient(135deg, rgba(24, 42, 86, 0.68), rgba(14, 24, 54, 0.76));
       display: flex;
-      flex-direction: column;
-      gap: 12px;
-      max-height: 540px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-
-    .entries-list::-webkit-scrollbar {
-      width: 6px;
-    }
-
-    .entries-list::-webkit-scrollbar-thumb {
-      background: rgba(147, 197, 253, 0.22);
-      border-radius: 999px;
-    }
-
-    .entry-card {
-      padding: 16px 18px;
-      border-radius: 16px;
-      background: var(--glass-bg-card);
-      border: 1px solid rgba(147, 197, 253, 0.16);
-      transition: transform 0.3s var(--ease-soft), border-color 0.3s ease;
-      animation: fadeUp 0.45s var(--ease-soft);
-    }
-
-    .entry-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(147, 197, 253, 0.32);
-    }
-
-    .entry-top {
-      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
+      gap: 12px;
     }
 
-    .entry-meta-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+    .rel-alert-left { display: flex; flex-direction: column; gap: 4px; }
+    .rel-alert-eyebrow { font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-soft); }
+    .rel-alert-headline { font-size: 1rem; font-weight: 500; color: #fff; }
+    .rel-alert-time { font-size: 0.8rem; color: var(--text-secondary); }
+
+    /* Main Admin Navigation Tabs */
+    .admin-tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+    .admin-tab {
+      padding: 9px 16px; border-radius: 999px;
+      background: rgba(13, 25, 54, 0.52); border: 1px solid var(--glass-border);
+      color: var(--text-secondary); font-family: var(--font-sans); font-size: 0.85rem; cursor: pointer; transition: all 0.25s ease;
+    }
+    .admin-tab.active {
+      background: rgba(84, 148, 245, 0.28); border-color: rgba(147, 197, 253, 0.5); color: #fff;
     }
 
-    .entry-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-    }
+    .panel-section { display: none; }
+    .panel-section.active { display: block; animation: fadeUp 0.4s var(--ease-soft); }
 
-    .badge-blue {
-      background: rgba(96, 165, 250, 0.16);
-      border: 1px solid rgba(147, 197, 253, 0.3);
-      color: #cfe4ff;
-    }
+    /* Settings & Letter Editor Cards */
+    .editor-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; align-items: start; }
+    .card-box { padding: 24px; }
+    .card-title { font-family: var(--font-serif); font-size: 1.55rem; font-weight: 500; margin-bottom: 6px; }
+    .card-sub { font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 16px; }
 
-    .badge-rose {
-      background: rgba(244, 143, 177, 0.16);
-      border: 1px solid rgba(244, 143, 177, 0.34);
-      color: #ffd6e5;
+    .field-group { margin-bottom: 14px; }
+    .field-label { display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 6px; }
+    .field-input, .field-textarea {
+      width: 100%; padding: 11px 14px; border-radius: 12px;
+      background: rgba(6, 13, 32, 0.72); border: 1px solid rgba(147, 197, 253, 0.22);
+      color: var(--text-primary); font-family: var(--font-sans); font-size: 0.94rem; outline: none;
     }
+    .field-textarea { min-height: 200px; resize: vertical; line-height: 1.65; }
+    .field-input:focus, .field-textarea:focus { border-color: rgba(122, 179, 255, 0.65); }
+    .save-feedback { margin-top: 10px; font-size: 0.84rem; color: var(--live-green); min-height: 20px; }
 
-    .badge-mint {
-      background: rgba(134, 239, 172, 0.14);
-      border: 1px solid rgba(134, 239, 172, 0.3);
-      color: #cffae0;
-    }
+    /* Chat Box in Admin */
+    .chat-shell { display: flex; flex-direction: column; height: 68vh; min-height: 480px; overflow: hidden; }
+    .chat-header { padding: 14px 20px; border-bottom: 1px solid rgba(147, 197, 253, 0.14); display: flex; align-items: center; justify-content: space-between; }
+    .chat-messages { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .chat-messages::-webkit-scrollbar { width: 6px; }
+    .chat-messages::-webkit-scrollbar-thumb { background: rgba(147, 197, 253, 0.22); border-radius: 999px; }
 
-    .badge-amber {
-      background: rgba(251, 191, 36, 0.14);
-      border: 1px solid rgba(251, 191, 36, 0.3);
-      color: #fde68a;
-    }
+    .msg-row { display: flex; flex-direction: column; max-width: min(82%, 520px); }
+    .msg-row.mine { align-self: flex-end; align-items: flex-end; }
+    .msg-row.theirs { align-self: flex-start; align-items: flex-start; }
+    .msg-sender { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 3px; padding: 0 6px; }
+    .msg-bubble { padding: 10px 14px; border-radius: 18px; font-size: 0.93rem; line-height: 1.55; word-break: break-word; white-space: pre-wrap; }
+    .msg-row.mine .msg-bubble { background: linear-gradient(135deg, rgba(72, 134, 232, 0.56), rgba(45, 98, 196, 0.58)); border: 1px solid rgba(155, 214, 255, 0.34); border-bottom-right-radius: 6px; }
+    .msg-row.theirs .msg-bubble { background: rgba(17, 34, 74, 0.78); border: 1px solid rgba(147, 197, 253, 0.18); border-bottom-left-radius: 6px; }
 
-    .badge-violet {
-      background: rgba(192, 132, 252, 0.16);
-      border: 1px solid rgba(192, 132, 252, 0.34);
-      color: #ead5ff;
-    }
+    .msg-media-img { max-width: 100%; max-height: 280px; border-radius: 12px; display: block; cursor: zoom-in; margin-top: 4px; }
+    .msg-media-video { max-width: 100%; max-height: 290px; border-radius: 12px; display: block; margin-top: 4px; background: #020612; }
+    .msg-media-audio { width: min(260px, 65vw); height: 38px; margin-top: 4px; filter: invert(0.92) hue-rotate(180deg); border-radius: 999px; }
+    .msg-footer-meta { display: flex; align-items: center; gap: 8px; margin-top: 3px; padding: 0 6px; }
+    .msg-time { font-size: 0.68rem; color: var(--text-muted); }
 
-    .entry-time {
-      font-size: 0.77rem;
-      color: var(--text-muted);
-    }
+    .chat-composer { padding: 12px 14px; border-top: 1px solid rgba(147, 197, 253, 0.14); background: rgba(6, 13, 32, 0.65); display: flex; flex-direction: column; gap: 8px; }
+    .recording-bar { display: none; align-items: center; justify-content: space-between; padding: 8px 14px; border-radius: 12px; background: rgba(244, 143, 177, 0.14); border: 1px solid rgba(244, 143, 177, 0.34); font-size: 0.84rem; color: #ffd8e6; }
+    .recording-bar.active { display: flex; }
+    .rec-dot { width: 9px; height: 9px; border-radius: 50%; background: #fb7185; display: inline-block; margin-right: 6px; animation: pulseLive 1s infinite; }
 
-    .entry-delete {
-      background: transparent;
-      border: none;
-      color: rgba(183, 201, 232, 0.45);
-      cursor: pointer;
-      font-size: 0.76rem;
-      padding: 3px 8px;
-      border-radius: 6px;
-      transition: color 0.2s ease, background 0.2s ease;
-    }
+    .composer-row { display: flex; align-items: flex-end; gap: 8px; }
+    .icon-btn { flex-shrink: 0; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(147, 197, 253, 0.22); background: rgba(15, 31, 68, 0.68); color: var(--text-secondary); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .icon-btn:hover { background: rgba(31, 58, 120, 0.85); color: #fff; }
+    .icon-btn.recording { background: rgba(244, 63, 94, 0.28); border-color: rgba(251, 113, 133, 0.65); color: #fecdd3; }
+    .chat-input { flex: 1; min-height: 42px; max-height: 120px; padding: 10px 15px; border-radius: 21px; border: 1px solid rgba(147, 197, 253, 0.22); background: rgba(7, 15, 38, 0.85); color: var(--text-primary); font-family: var(--font-sans); font-size: 0.94rem; resize: none; outline: none; }
+    .send-circle-btn { flex-shrink: 0; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(173, 213, 255, 0.4); background: linear-gradient(135deg, rgba(84, 148, 245, 0.92), rgba(56, 114, 218, 0.92)); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .chat-status-line { font-size: 0.76rem; color: var(--text-muted); min-height: 16px; }
 
-    .entry-delete:hover {
-      color: var(--danger-soft);
-      background: rgba(253, 164, 175, 0.1);
-    }
+    /* Feeds Grid */
+    .columns-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+    .feed-section { padding: 22px; }
+    .feed-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(147, 197, 253, 0.12); }
+    .feed-title { font-family: var(--font-serif); font-size: 1.45rem; font-weight: 500; }
+    .count-badge { padding: 3px 11px; border-radius: 999px; background: rgba(122, 179, 255, 0.14); border: 1px solid rgba(147, 197, 253, 0.24); color: var(--accent-soft); font-size: 0.8rem; }
 
-    .entry-body {
-      font-size: 0.96rem;
-      color: var(--text-primary);
-      line-height: 1.62;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
+    .entries-list { display: flex; flex-direction: column; gap: 12px; max-height: 480px; overflow-y: auto; padding-right: 4px; }
+    .entries-list::-webkit-scrollbar { width: 6px; }
+    .entries-list::-webkit-scrollbar-thumb { background: rgba(147, 197, 253, 0.22); border-radius: 999px; }
 
-    .entry-reply {
-      margin-top: 9px;
-      padding-top: 9px;
-      border-top: 1px dashed rgba(147, 197, 253, 0.16);
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-      font-style: italic;
-    }
+    .entry-card { padding: 15px 16px; border-radius: 16px; background: var(--glass-bg-card); border: 1px solid rgba(147, 197, 253, 0.16); }
+    .entry-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .entry-meta-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    .empty-state {
-      text-align: center;
-      padding: 34px 16px;
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
+    .entry-badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 500; }
+    .badge-blue { background: rgba(96, 165, 250, 0.16); border: 1px solid rgba(147, 197, 253, 0.3); color: #cfe4ff; }
+    .badge-rose { background: rgba(244, 143, 177, 0.16); border: 1px solid rgba(244, 143, 177, 0.34); color: #ffd6e5; }
+    .badge-mint { background: rgba(134, 239, 172, 0.14); border: 1px solid rgba(134, 239, 172, 0.3); color: #cffae0; }
+    .badge-amber { background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.3); color: #fde68a; }
+    .badge-violet { background: rgba(192, 132, 252, 0.16); border: 1px solid rgba(192, 132, 252, 0.34); color: #ead5ff; }
+    .badge-gold { background: rgba(252, 211, 77, 0.18); border: 1px solid rgba(252, 211, 77, 0.42); color: #fef3c7; }
 
-    @media (max-width: 860px) {
-      .columns-grid {
-        grid-template-columns: 1fr;
-      }
+    .entry-time { font-size: 0.76rem; color: var(--text-muted); }
+    .entry-delete { background: transparent; border: none; color: rgba(183, 201, 232, 0.45); cursor: pointer; font-size: 0.75rem; padding: 2px 7px; border-radius: 6px; }
+    .entry-delete:hover { color: var(--danger-soft); background: rgba(253, 164, 175, 0.1); }
+    .entry-body { font-size: 0.94rem; color: var(--text-primary); line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+    .entry-reply { margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(147, 197, 253, 0.16); font-size: 0.82rem; color: var(--text-secondary); font-style: italic; }
+    .empty-state { text-align: center; padding: 30px 14px; color: var(--text-muted); font-size: 0.9rem; }
+
+    .lightbox { position: fixed; inset: 0; z-index: 250; background: rgba(2, 6, 16, 0.9); display: none; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 90vh; border-radius: 14px; }
+
+    @media (max-width: 900px) {
+      .columns-grid, .editor-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -555,102 +237,203 @@
         </svg>
       </div>
       <h1 class="login-title">Özel Alan</h1>
-      <p class="login-sub">Kayıtları görüntülemek için şifreyi gir.</p>
+      <p class="login-sub">Yönetim ve mesajlaşma paneli için şifreyi gir.</p>
 
       <form id="loginForm" autocomplete="off">
         <div class="password-wrap">
-          <input
-            type="password"
-            id="passwordInput"
-            class="password-input"
-            placeholder="••••"
-            inputmode="numeric"
-            aria-label="Şifre"
-            autofocus
-          />
-          <button type="button" class="toggle-vis" id="toggleVisBtn" aria-label="Şifreyi göster veya gizle">
+          <input type="password" id="passwordInput" class="password-input" placeholder="••••" inputmode="numeric" aria-label="Şifre" autofocus />
+          <button type="button" class="toggle-vis" id="toggleVisBtn" aria-label="Şifreyi göster">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
               <circle cx="12" cy="12" r="3"/>
             </svg>
           </button>
         </div>
-        <button type="submit" class="btn-primary">Giriş Yap</button>
+        <button type="submit" class="btn-primary" style="width:100%;">Giriş Yap</button>
       </form>
       <p class="login-error" id="loginError" role="alert"></p>
     </div>
   </section>
 
-  <!-- Live Dashboard -->
+  <!-- Dashboard -->
   <main class="dashboard-view" id="dashboardView">
     <header class="glass-panel dash-header">
       <div class="dash-title-group">
-        <h1>Senin Alanın — Canlı Panel</h1>
+        <h1>Senin Alanın — Yönetim</h1>
         <div class="dash-meta">
-          <span class="live-pill">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span>Canlı Bağlantı</span>
-          </span>
+          <span class="live-pill"><span class="live-dot"></span><span>Canlı Bağlantı</span></span>
           <span id="lastUpdateText">Bağlanıyor...</span>
         </div>
       </div>
-
       <div class="dash-controls">
-        <a href="index.html" class="btn-ghost">Ana Sayfaya Dön</a>
+        <a href="index.html" class="btn-ghost">Ana Sayfayı Gör</a>
         <button type="button" class="btn-ghost" id="logoutBtn">Kilitle</button>
       </div>
     </header>
 
-    <div class="filter-bar" role="tablist" aria-label="Kayıt filtresi">
-      <button type="button" class="filter-tab active" data-filter="all">Tümü</button>
-      <button type="button" class="filter-tab" data-filter="etkinlikler">Canlı Akış (Tüm Etkileşimler)</button>
-      <button type="button" class="filter-tab" data-filter="notlar">Notlar &amp; Silinenler</button>
-      <button type="button" class="filter-tab" data-filter="durumlar">Durumlar</button>
-      <button type="button" class="filter-tab" data-filter="zarflar">Zarf Açılışları</button>
+    <!-- Priority Relationship Envelope Step Notification Banner -->
+    <div class="glass-panel rel-alert-banner" id="relAlertBanner">
+      <div class="rel-alert-left">
+        <span class="rel-alert-eyebrow">İlişki Zarfı Son Durumu</span>
+        <div class="rel-alert-headline" id="relLatestHeadline">Henüz ilişki zarfıyla ilgili bir etkileşim yok.</div>
+        <div class="rel-alert-time" id="relLatestTime">—</div>
+      </div>
+      <button type="button" class="btn-ghost" id="jumpRelLogsBtn">Tüm Onay Adımlarını Gör</button>
     </div>
 
-    <div class="columns-grid" id="columnsGrid">
-      <section class="glass-panel feed-section" id="etkinliklerSection">
-        <div class="feed-header">
-          <h2 class="feed-title">Canlı Akış</h2>
-          <span class="count-badge" id="etkinlikCount">0</span>
-        </div>
-        <div class="entries-list" id="etkinliklerList">
-          <div class="empty-state">Yükleniyor...</div>
-        </div>
-      </section>
+    <!-- Main Admin Tabs -->
+    <div class="admin-tabs" role="tablist">
+      <button type="button" class="admin-tab active" data-panel="panelLogs">Kayıtlar &amp; Canlı Akış</button>
+      <button type="button" class="admin-tab" data-panel="panelChat">Yazış (<span id="adminChatPeerLabel">Sude</span>)</button>
+      <button type="button" class="admin-tab" data-panel="panelSettings">İlişki Mektubu &amp; İsimler</button>
+    </div>
 
-      <section class="glass-panel feed-section" id="notlarSection">
-        <div class="feed-header">
-          <h2 class="feed-title">Notlar &amp; Silinenler</h2>
-          <span class="count-badge" id="notCount">0</span>
-        </div>
-        <div class="entries-list" id="notlarList">
-          <div class="empty-state">Yükleniyor...</div>
-        </div>
-      </section>
+    <!-- PANEL 1: Logs & Live Feeds -->
+    <div class="panel-section active" id="panelLogs">
+      <div class="columns-grid">
+        <section class="glass-panel feed-section" id="relLogsSection">
+          <div class="feed-header">
+            <h2 class="feed-title">İlişki Zarfı Onay Adımları</h2>
+            <span class="count-badge" id="relLogCount">0</span>
+          </div>
+          <div class="entries-list" id="relLogsList"><div class="empty-state">Yükleniyor...</div></div>
+        </section>
 
-      <section class="glass-panel feed-section" id="durumlarSection">
-        <div class="feed-header">
-          <h2 class="feed-title">Durumlar</h2>
-          <span class="count-badge" id="durumCount">0</span>
-        </div>
-        <div class="entries-list" id="durumlarList">
-          <div class="empty-state">Yükleniyor...</div>
-        </div>
-      </section>
+        <section class="glass-panel feed-section">
+          <div class="feed-header">
+            <h2 class="feed-title">"Sen Ne Düşünüyorsun?" Yanıtları</h2>
+            <span class="count-badge" id="relReplyCount">0</span>
+          </div>
+          <div class="entries-list" id="relRepliesList"><div class="empty-state">Yükleniyor...</div></div>
+        </section>
 
-      <section class="glass-panel feed-section" id="zarflarSection">
-        <div class="feed-header">
-          <h2 class="feed-title">Zarf Açılışları</h2>
-          <span class="count-badge" id="zarfCount">0</span>
+        <section class="glass-panel feed-section">
+          <div class="feed-header">
+            <h2 class="feed-title">Canlı Akış (Tüm Etkileşimler)</h2>
+            <span class="count-badge" id="etkinlikCount">0</span>
+          </div>
+          <div class="entries-list" id="etkinliklerList"><div class="empty-state">Yükleniyor...</div></div>
+        </section>
+
+        <section class="glass-panel feed-section">
+          <div class="feed-header">
+            <h2 class="feed-title">Notlar &amp; Silinenler</h2>
+            <span class="count-badge" id="notCount">0</span>
+          </div>
+          <div class="entries-list" id="notlarList"><div class="empty-state">Yükleniyor...</div></div>
+        </section>
+
+        <section class="glass-panel feed-section">
+          <div class="feed-header">
+            <h2 class="feed-title">Durumlar</h2>
+            <span class="count-badge" id="durumCount">0</span>
+          </div>
+          <div class="entries-list" id="durumlarList"><div class="empty-state">Yükleniyor...</div></div>
+        </section>
+
+        <section class="glass-panel feed-section">
+          <div class="feed-header">
+            <h2 class="feed-title">Kalpli Zarf Açılışları</h2>
+            <span class="count-badge" id="zarfCount">0</span>
+          </div>
+          <div class="entries-list" id="zarflarList"><div class="empty-state">Yükleniyor...</div></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- PANEL 2: Two-Way Real-Time Chat -->
+    <div class="panel-section" id="panelChat">
+      <div class="glass-panel chat-shell">
+        <div class="chat-header">
+          <div>
+            <strong id="chatHeaderTitle">Enes → Sude</strong>
+            <span style="font-size:0.78rem; color:var(--text-muted); margin-left:8px;">Canlı · Metin, ses, fotoğraf ve video</span>
+          </div>
         </div>
-        <div class="entries-list" id="zarflarList">
-          <div class="empty-state">Yükleniyor...</div>
+
+        <div class="chat-messages" id="adminChatMessages">
+          <div class="empty-state">Henüz mesaj yok.</div>
         </div>
-      </section>
+
+        <div class="chat-composer">
+          <div class="recording-bar" id="recordingBar">
+            <span><span class="rec-dot"></span>Ses kaydediliyor... <strong id="recTimerText">00:00</strong></span>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn-ghost" id="cancelRecBtn" style="padding:5px 12px; font-size:0.78rem;">İptal</button>
+              <button type="button" class="btn-primary" id="stopSendRecBtn" style="padding:5px 12px; font-size:0.78rem;">Durdur ve Gönder</button>
+            </div>
+          </div>
+
+          <div class="composer-row">
+            <input type="file" id="photoInput" accept="image/*" hidden />
+            <input type="file" id="videoInput" accept="video/*" hidden />
+
+            <button type="button" class="icon-btn" id="pickPhotoBtn" title="Fotoğraf gönder" aria-label="Fotoğraf gönder">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </button>
+
+            <button type="button" class="icon-btn" id="pickVideoBtn" title="Video gönder" aria-label="Video gönder">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+            </button>
+
+            <button type="button" class="icon-btn" id="recordVoiceBtn" title="Sesli mesaj kaydet" aria-label="Sesli mesaj kaydet">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </button>
+
+            <textarea id="adminChatInput" class="chat-input" rows="1" placeholder="Mesaj yaz..." aria-label="Mesaj yaz"></textarea>
+
+            <button type="button" class="send-circle-btn" id="sendAdminChatBtn" title="Gönder" aria-label="Mesaj gönder">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </button>
+          </div>
+          <div class="chat-status-line" id="adminChatStatusLine"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 3: Relationship Letter Editor & Name Customization -->
+    <div class="panel-section" id="panelSettings">
+      <div class="editor-grid">
+        <section class="glass-panel card-box">
+          <h2 class="card-title">İlişki Mektubu İçeriği</h2>
+          <p class="card-sub">4 aşamalı onaydan sonra açılan mektubun içindeki ana yazıyı buradan dilediğin zaman güncelleyebilirsin.</p>
+          <div class="field-group">
+            <textarea id="relLetterEditor" class="field-textarea" placeholder="İlişki düşünceni buraya yaz..."></textarea>
+          </div>
+          <button type="button" class="btn-primary" id="saveRelLetterBtn">Mektubu Kaydet ve Güncelle</button>
+          <div class="save-feedback" id="relLetterSaveMsg"></div>
+        </section>
+
+        <section class="glass-panel card-box">
+          <h2 class="card-title">Kullanıcı Adları &amp; Sekme Adı</h2>
+          <p class="card-sub">Site ve yönetim panelindeki isimleri buradan anında değiştirebilirsin.</p>
+
+          <div class="field-group">
+            <label class="field-label" for="adminNameInput">Yönetici Adı (Varsayılan: Enes)</label>
+            <input type="text" id="adminNameInput" class="field-input" value="Enes" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="userNameInput">Site Kullanıcı Adı (Varsayılan: Sude)</label>
+            <input type="text" id="userNameInput" class="field-input" value="Sude" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="chatTabNameInput">Mesajlaşma Sekmesi Adı (Varsayılan: Yazış)</label>
+            <input type="text" id="chatTabNameInput" class="field-input" value="Yazış" />
+          </div>
+
+          <button type="button" class="btn-primary" id="saveNamesBtn">İsimleri Kaydet</button>
+          <div class="save-feedback" id="namesSaveMsg"></div>
+        </section>
+      </div>
     </div>
   </main>
+
+  <!-- Image Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <img id="lightboxImg" src="" alt="Büyütülmüş fotoğraf" />
+  </div>
 
   <!-- Firebase Compat SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -671,60 +454,51 @@
       measurementId: "G-QR1JXY4K7S"
     };
 
-    if (!firebase.apps.length) {
-      firebase.initializeApp(firebaseConfig);
-    }
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
 
-    // Subtle Particles
+    const DEFAULT_REL_LETTER = `Şu an üzerinde hiçbir baskı olmadan, benden bir karar ya da cevap beklememiş gibi okuyabilirsin.\n\nHayatın ve evdeki durumların sana ne kadar ağır geldiğini biliyorum. Seninle ilgili düşüncem çok net: Ben seni olduğun halinle, sessizliğinle, yorgunluğunla seviyorum ve yanında kalmak istiyorum. Zor zamanlarında senden kaçmak değil, yükünü hafifletecek sakin bir liman olmak istiyorum.\n\nNe zaman hazır olursan, nasıl istersen; acelemiz yok.`;
+
+    const identity = {
+      kullaniciAdi: "Sude",
+      yoneticiAdi: "Enes",
+      sekmeAdi: "Yazış"
+    };
+
+    // Particles
     (function initParticles() {
       const canvas = document.getElementById("particles-canvas");
       const ctx = canvas.getContext("2d");
       let width = 0, height = 0, particles = [];
-
       function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
+        width = window.innerWidth; height = window.innerHeight;
+        canvas.width = width * dpr; canvas.height = height * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
-
       function create() {
-        particles = Array.from({ length: 30 }, () => ({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          r: 0.8 + Math.random() * 1.8,
-          vx: (Math.random() - 0.5) * 0.14,
-          vy: -0.07 - Math.random() * 0.18,
-          alpha: 0.14 + Math.random() * 0.28
+        particles = Array.from({ length: 28 }, () => ({
+          x: Math.random() * width, y: Math.random() * height, r: 0.8 + Math.random() * 1.8,
+          vx: (Math.random() - 0.5) * 0.14, vy: -0.07 - Math.random() * 0.18, alpha: 0.14 + Math.random() * 0.28
         }));
       }
-
       function render() {
         ctx.clearRect(0, 0, width, height);
         for (const p of particles) {
-          p.x += p.vx;
-          p.y += p.vy;
+          p.x += p.vx; p.y += p.vy;
           if (p.y < -10) { p.y = height + 10; p.x = Math.random() * width; }
           if (p.x < -10) p.x = width + 10;
           if (p.x > width + 10) p.x = -10;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(166, 210, 255, ${p.alpha})`;
-          ctx.fill();
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(166, 210, 255, ${p.alpha})`; ctx.fill();
         }
         requestAnimationFrame(render);
       }
-
-      resize();
-      create();
-      render();
+      resize(); create(); render();
       window.addEventListener("resize", () => { resize(); create(); });
     })();
 
-    // Elements
+    // Auth Elements
     const loginView = document.getElementById("loginView");
     const loginCard = document.getElementById("loginCard");
     const loginForm = document.getElementById("loginForm");
@@ -735,31 +509,32 @@
     const logoutBtn = document.getElementById("logoutBtn");
     const lastUpdateText = document.getElementById("lastUpdateText");
 
-    const etkinliklerList = document.getElementById("etkinliklerList");
-    const notlarList = document.getElementById("notlarList");
-    const durumlarList = document.getElementById("durumlarList");
-    const zarflarList = document.getElementById("zarflarList");
+    // Admin Tabs
+    const adminTabs = document.querySelectorAll(".admin-tab");
+    const panelSections = document.querySelectorAll(".panel-section");
+    const jumpRelLogsBtn = document.getElementById("jumpRelLogsBtn");
 
-    const etkinlikCount = document.getElementById("etkinlikCount");
-    const notCount = document.getElementById("notCount");
-    const durumCount = document.getElementById("durumCount");
-    const zarfCount = document.getElementById("zarfCount");
+    function activateAdminPanel(panelId) {
+      adminTabs.forEach(t => t.classList.toggle("active", t.dataset.panel === panelId));
+      panelSections.forEach(p => p.classList.toggle("active", p.id === panelId));
+      if (panelId === "panelChat") {
+        const box = document.getElementById("adminChatMessages");
+        setTimeout(() => { box.scrollTop = box.scrollHeight; }, 40);
+      }
+    }
 
-    const filterTabs = document.querySelectorAll(".filter-tab");
-    const columnsGrid = document.getElementById("columnsGrid");
-    const sectionMap = {
-      etkinlikler: document.getElementById("etkinliklerSection"),
-      notlar: document.getElementById("notlarSection"),
-      durumlar: document.getElementById("durumlarSection"),
-      zarflar: document.getElementById("zarflarSection")
-    };
-
-    let listenersAttached = false;
-    const activeRefs = [];
+    adminTabs.forEach(tab => tab.addEventListener("click", () => activateAdminPanel(tab.dataset.panel)));
+    jumpRelLogsBtn.addEventListener("click", () => {
+      activateAdminPanel("panelLogs");
+      document.getElementById("relLogsSection").scrollIntoView({ behavior: "smooth" });
+    });
 
     toggleVisBtn.addEventListener("click", () => {
       passwordInput.type = passwordInput.type === "password" ? "text" : "password";
     });
+
+    let listenersAttached = false;
+    const activeRefs = [];
 
     function unlockDashboard() {
       loginView.style.display = "none";
@@ -794,47 +569,18 @@
 
     logoutBtn.addEventListener("click", lockDashboard);
 
-    filterTabs.forEach(tab => {
-      tab.addEventListener("click", () => {
-        filterTabs.forEach(t => t.classList.remove("active"));
-        tab.classList.add("active");
-        const mode = tab.dataset.filter;
-
-        if (mode === "all") {
-          Object.values(sectionMap).forEach(sec => { sec.style.display = ""; });
-          columnsGrid.classList.remove("single-col");
-        } else {
-          Object.entries(sectionMap).forEach(([key, sec]) => {
-            sec.style.display = key === mode ? "" : "none";
-          });
-          columnsGrid.classList.add("single-col");
-        }
-      });
-    });
+    function formatTurkishDateTime(date = new Date()) {
+      return new Intl.DateTimeFormat("tr-TR", {
+        day: "2-digit", month: "long", year: "numeric",
+        hour: "2-digit", minute: "2-digit", second: "2-digit"
+      }).format(date);
+    }
 
     function formatDateFromEntry(entry) {
-      if (typeof entry.timestamp === "number") {
-        return new Intl.DateTimeFormat("tr-TR", {
-          day: "2-digit",
-          month: "long",
-          year: "numeric",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit"
-        }).format(new Date(entry.timestamp));
-      }
+      if (typeof entry.timestamp === "number") return formatTurkishDateTime(new Date(entry.timestamp));
       if (entry.zamanDamgasi) {
-        const parsed = new Date(entry.zamanDamgasi);
-        if (!Number.isNaN(parsed.getTime())) {
-          return new Intl.DateTimeFormat("tr-TR", {
-            day: "2-digit",
-            month: "long",
-            year: "numeric",
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit"
-          }).format(parsed);
-        }
+        const p = new Date(entry.zamanDamgasi);
+        if (!Number.isNaN(p.getTime())) return formatTurkishDateTime(p);
       }
       return entry.tarih || "Tarih belirtilmemiş";
     }
@@ -843,36 +589,31 @@
       const items = [];
       snapshot.forEach(child => {
         const val = child.val() || {};
-        items.push({
-          id: child.key,
-          ...val,
-          _sortTime: typeof val.timestamp === "number" ? val.timestamp : 0
-        });
+        items.push({ id: child.key, ...val, _sortTime: typeof val.timestamp === "number" ? val.timestamp : 0 });
       });
-      items.sort((a, b) => {
-        if (b._sortTime !== a._sortTime) return b._sortTime - a._sortTime;
-        return b.id.localeCompare(a.id);
-      });
+      items.sort((a, b) => (b._sortTime !== a._sortTime ? b._sortTime - a._sortTime : b.id.localeCompare(a.id)));
       return items;
     }
 
     function getBadgeInfo(collectionName, item) {
+      if (collectionName === "iliski_zarfi_log") {
+        if (item.durum === "acildi_okundu") return { label: "Mektubu Açtı ve Okudu", cls: "badge-gold" };
+        if (item.durum === "vazgecti") return { label: `Vazgeçti (Adım ${item.adim || "?"})`, cls: "badge-rose" };
+        return { label: `Adım ${item.adim ?? 0}`, cls: "badge-blue" };
+      }
+      if (collectionName === "iliski_yanitlari") {
+        return item.tur === "icini_doktu_sildi"
+          ? { label: "İçini Döktü (Sildi)", cls: "badge-violet" }
+          : { label: "Gönderilen Yanıt", cls: "badge-mint" };
+      }
       if (collectionName === "notlar") {
-        if (item.tur === "icini_doktu_sildi") {
-          return { label: "İçini Döktü (Sildi)", cls: "badge-violet" };
-        }
-        return { label: "Gönderilen Not", cls: "badge-blue" };
+        return item.tur === "icini_doktu_sildi"
+          ? { label: "İçini Döktü (Sildi)", cls: "badge-violet" }
+          : { label: "Gönderilen Not", cls: "badge-blue" };
       }
+      if (collectionName === "durumlar") return { label: "İletilen Durum", cls: "badge-mint" };
+      if (collectionName === "zarf_acilislar") return { label: item.zarf || "Zarf Açıldı", cls: "badge-rose" };
 
-      if (collectionName === "durumlar") {
-        return { label: "İletilen Durum", cls: "badge-mint" };
-      }
-
-      if (collectionName === "zarf_acilislar") {
-        return { label: item.zarf || "Zarf Açıldı", cls: "badge-rose" };
-      }
-
-      // etkinlikler
       switch (item.tur) {
         case "duygu_secildi": return { label: "Duygu Seçildi", cls: "badge-blue" };
         case "duygu_iletildi": return { label: "Duygu İletildi", cls: "badge-mint" };
@@ -882,6 +623,10 @@
         case "zarf_yeni_mektup": return { label: "Başka Mektup Çekti", cls: "badge-rose" };
         case "hatirlatma_degisti": return { label: "Moral Notu Değişti", cls: "badge-amber" };
         case "nefes_oyunu": return { label: "Nefes Oyunu", cls: "badge-mint" };
+        case "iliski_zarfi_adim": return { label: item.durum === "acildi_okundu" ? "İlişki Mektubunu Okudu" : "İlişki Zarfı Adımı", cls: "badge-gold" };
+        case "iliski_yanit_gonderildi": return { label: "İlişki Yanıtı", cls: "badge-mint" };
+        case "iliski_yanit_sildi": return { label: "İlişki Yanıtı (Sildi)", cls: "badge-violet" };
+        case "mesaj_gonderdi": return { label: "Yazış Mesajı", cls: "badge-blue" };
         default: return { label: item.baslik || "Etkinlik", cls: "badge-blue" };
       }
     }
@@ -953,42 +698,355 @@
           reply.textContent = `Gösterilen yanıt: "${item.yanit}"`;
           card.appendChild(reply);
         }
-
         container.appendChild(card);
       });
     }
 
     function updateSyncTimestamp() {
-      const nowStr = new Intl.DateTimeFormat("tr-TR", {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit"
-      }).format(new Date());
+      const nowStr = new Intl.DateTimeFormat("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(new Date());
       lastUpdateText.textContent = `Son güncelleme: ${nowStr}`;
     }
 
-    function watchCollection(path, listEl, countEl, emptyText) {
+    function watchCollection(path, listEl, countEl, emptyText, onUpdate) {
       const ref = db.ref(path);
       ref.on("value", (snap) => {
         const items = snapshotToNewestArray(snap);
         countEl.textContent = String(items.length);
         renderList(listEl, items, path, emptyText);
         updateSyncTimestamp();
+        if (onUpdate) onUpdate(items);
       }, (err) => {
-        console.error(`${path} okunamadı:`, err);
-        listEl.innerHTML = '<div class="empty-state">Kayıtlar okunurken bir hata oluştu.</div>';
+        console.error(err);
+        listEl.innerHTML = '<div class="empty-state">Kayıtlar okunamadı.</div>';
       });
       activeRefs.push(ref);
     }
+
+    // Settings & Relationship Letter Editor
+    const relLetterEditor = document.getElementById("relLetterEditor");
+    const saveRelLetterBtn = document.getElementById("saveRelLetterBtn");
+    const relLetterSaveMsg = document.getElementById("relLetterSaveMsg");
+
+    const adminNameInput = document.getElementById("adminNameInput");
+    const userNameInput = document.getElementById("userNameInput");
+    const chatTabNameInput = document.getElementById("chatTabNameInput");
+    const saveNamesBtn = document.getElementById("saveNamesBtn");
+    const namesSaveMsg = document.getElementById("namesSaveMsg");
+    const adminChatPeerLabel = document.getElementById("adminChatPeerLabel");
+    const chatHeaderTitle = document.getElementById("chatHeaderTitle");
+
+    function updateIdentityLabels() {
+      adminChatPeerLabel.textContent = identity.kullaniciAdi;
+      chatHeaderTitle.textContent = `${identity.yoneticiAdi} → ${identity.kullaniciAdi}`;
+    }
+
+    saveRelLetterBtn.addEventListener("click", async () => {
+      const val = relLetterEditor.value.trim();
+      await db.ref("iliski_mektubu").set({
+        icerik: val || DEFAULT_REL_LETTER,
+        guncelleme: formatTurkishDateTime(new Date()),
+        timestamp: firebase.database.ServerValue.TIMESTAMP
+      });
+      relLetterSaveMsg.textContent = "Mektup güncellendi ve siteye anında yansıdı.";
+      setTimeout(() => { relLetterSaveMsg.textContent = ""; }, 4000);
+    });
+
+    saveNamesBtn.addEventListener("click", async () => {
+      const yoneticiAdi = adminNameInput.value.trim() || "Enes";
+      const kullaniciAdi = userNameInput.value.trim() || "Sude";
+      const sekmeAdi = chatTabNameInput.value.trim() || "Yazış";
+      await db.ref("ayarlar/isimler").set({ yoneticiAdi, kullaniciAdi, sekmeAdi });
+      namesSaveMsg.textContent = "İsimler kaydedildi ve canlı güncellendi.";
+      setTimeout(() => { namesSaveMsg.textContent = ""; }, 4000);
+    });
+
+    // Admin Two-Way Chat
+    const adminChatMessages = document.getElementById("adminChatMessages");
+    const adminChatInput = document.getElementById("adminChatInput");
+    const sendAdminChatBtn = document.getElementById("sendAdminChatBtn");
+    const pickPhotoBtn = document.getElementById("pickPhotoBtn");
+    const pickVideoBtn = document.getElementById("pickVideoBtn");
+    const photoInput = document.getElementById("photoInput");
+    const videoInput = document.getElementById("videoInput");
+    const recordVoiceBtn = document.getElementById("recordVoiceBtn");
+    const recordingBar = document.getElementById("recordingBar");
+    const recTimerText = document.getElementById("recTimerText");
+    const cancelRecBtn = document.getElementById("cancelRecBtn");
+    const stopSendRecBtn = document.getElementById("stopSendRecBtn");
+    const adminChatStatusLine = document.getElementById("adminChatStatusLine");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+
+    function setAdminChatStatus(msg) {
+      adminChatStatusLine.textContent = msg;
+      if (msg) setTimeout(() => {
+        if (adminChatStatusLine.textContent === msg) adminChatStatusLine.textContent = "";
+      }, 4500);
+    }
+
+    async function pushAdminChatMessage(payload) {
+      const now = new Date();
+      await db.ref("mesajlasma").push({
+        gonderen: identity.yoneticiAdi,
+        rol: "yonetici",
+        tarih: formatTurkishDateTime(now),
+        zamanDamgasi: now.toISOString(),
+        timestamp: firebase.database.ServerValue.TIMESTAMP,
+        ...payload
+      });
+    }
+
+    async function sendAdminText() {
+      const txt = adminChatInput.value.trim();
+      if (!txt) return;
+      adminChatInput.value = "";
+      adminChatInput.style.height = "42px";
+      await pushAdminChatMessage({ tur: "metin", metin: txt });
+    }
+
+    sendAdminChatBtn.addEventListener("click", sendAdminText);
+    adminChatInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendAdminText(); }
+    });
+
+    function compressImageToDataURL(file, maxDim = 1200, quality = 0.8) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) { height = Math.round((height * maxDim) / width); width = maxDim; }
+              else { width = Math.round((width * maxDim) / height); height = maxDim; }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width; canvas.height = height;
+            canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    pickPhotoBtn.addEventListener("click", () => photoInput.click());
+    photoInput.addEventListener("change", async () => {
+      const file = photoInput.files?.[0];
+      photoInput.value = "";
+      if (!file) return;
+      setAdminChatStatus("Fotoğraf hazırlanıyor...");
+      try {
+        const dataUrl = await compressImageToDataURL(file);
+        await pushAdminChatMessage({ tur: "foto", medyaData: dataUrl, dosyaAdi: file.name, metin: "" });
+        setAdminChatStatus("");
+      } catch (err) {
+        console.error(err);
+        setAdminChatStatus("Fotoğraf gönderilemedi.");
+      }
+    });
+
+    pickVideoBtn.addEventListener("click", () => videoInput.click());
+    videoInput.addEventListener("change", () => {
+      const file = videoInput.files?.[0];
+      videoInput.value = "";
+      if (!file) return;
+      if (file.size > 5.5 * 1024 * 1024) {
+        setAdminChatStatus("Video en fazla 5.5 MB olabilir.");
+        return;
+      }
+      setAdminChatStatus("Video yükleniyor...");
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          await pushAdminChatMessage({ tur: "video", medyaData: reader.result, dosyaAdi: file.name, metin: "" });
+          setAdminChatStatus("");
+        } catch (err) {
+          console.error(err);
+          setAdminChatStatus("Video gönderilemedi.");
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    let mediaRecorder = null, audioChunks = [], recTimerInterval = null, recSeconds = 0, shouldSendVoice = true, activeStream = null;
+    function stopStream() { if (activeStream) { activeStream.getTracks().forEach(t => t.stop()); activeStream = null; } }
+
+    recordVoiceBtn.addEventListener("click", async () => {
+      if (mediaRecorder && mediaRecorder.state === "recording") {
+        shouldSendVoice = true; mediaRecorder.stop(); return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+        setAdminChatStatus("Tarayıcı ses kaydını desteklemiyor."); return;
+      }
+      try {
+        activeStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const mimeTypes = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"];
+        const supportedMime = mimeTypes.find(m => MediaRecorder.isTypeSupported(m));
+        const options = supportedMime ? { mimeType: supportedMime, audioBitsPerSecond: 24000 } : { audioBitsPerSecond: 24000 };
+        mediaRecorder = new MediaRecorder(activeStream, options);
+        audioChunks = []; shouldSendVoice = true;
+        mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) audioChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          clearInterval(recTimerInterval); recordingBar.classList.remove("active"); recordVoiceBtn.classList.remove("recording"); stopStream();
+          if (!shouldSendVoice || !audioChunks.length) return;
+          const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+          const reader = new FileReader();
+          reader.onload = async () => {
+            setAdminChatStatus("Sesli mesaj gönderiliyor...");
+            await pushAdminChatMessage({ tur: "ses", medyaData: reader.result, sure: recSeconds, metin: "" });
+            setAdminChatStatus("");
+          };
+          reader.readAsDataURL(blob);
+        };
+        mediaRecorder.start();
+        recSeconds = 0; recTimerText.textContent = "00:00";
+        recordingBar.classList.add("active"); recordVoiceBtn.classList.add("recording");
+        recTimerInterval = setInterval(() => {
+          recSeconds += 1;
+          recTimerText.textContent = `${String(Math.floor(recSeconds / 60)).padStart(2, "0")}:${String(recSeconds % 60).padStart(2, "0")}`;
+          if (recSeconds >= 90 && mediaRecorder.state === "recording") { shouldSendVoice = true; mediaRecorder.stop(); }
+        }, 1000);
+      } catch (err) {
+        console.error(err);
+        setAdminChatStatus("Mikrofon izni verilmedi."); stopStream();
+      }
+    });
+
+    cancelRecBtn.addEventListener("click", () => { if (mediaRecorder && mediaRecorder.state === "recording") { shouldSendVoice = false; mediaRecorder.stop(); } });
+    stopSendRecBtn.addEventListener("click", () => { if (mediaRecorder && mediaRecorder.state === "recording") { shouldSendVoice = true; mediaRecorder.stop(); } });
+
+    lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
 
     function attachFirebaseListeners() {
       if (listenersAttached) return;
       listenersAttached = true;
 
-      watchCollection("etkinlikler", etkinliklerList, etkinlikCount, "Henüz bir etkileşim yok.");
-      watchCollection("notlar", notlarList, notCount, "Henüz bir not ya da silinen metin yok.");
-      watchCollection("durumlar", durumlarList, durumCount, "Henüz iletilen bir durum yok.");
-      watchCollection("zarf_acilislar", zarflarList, zarfCount, "Henüz açılan bir zarf yok.");
+      // 1. Relationship envelope logs + top banner
+      const relLatestHeadline = document.getElementById("relLatestHeadline");
+      const relLatestTime = document.getElementById("relLatestTime");
+      watchCollection(
+        "iliski_zarfi_log",
+        document.getElementById("relLogsList"),
+        document.getElementById("relLogCount"),
+        "Henüz ilişki zarfına tıklanmadı.",
+        (items) => {
+          if (items.length) {
+            const latest = items[0];
+            relLatestHeadline.textContent = latest.mesaj || `Adım ${latest.adim}`;
+            relLatestTime.textContent = `${latest.kullanici || identity.kullaniciAdi} · ${formatDateFromEntry(latest)}`;
+          } else {
+            relLatestHeadline.textContent = "Henüz ilişki zarfıyla ilgili bir etkileşim yok.";
+            relLatestTime.textContent = "—";
+          }
+        }
+      );
+
+      // 2. Relationship replies ("Sen ne düşünüyorsun?")
+      watchCollection(
+        "iliski_yanitlari",
+        document.getElementById("relRepliesList"),
+        document.getElementById("relReplyCount"),
+        "Henüz ilişki mektubuna yazılmış bir yanıt yok."
+      );
+
+      // 3. All events, notes, moods, heart envelopes
+      watchCollection("etkinlikler", document.getElementById("etkinliklerList"), document.getElementById("etkinlikCount"), "Henüz bir etkileşim yok.");
+      watchCollection("notlar", document.getElementById("notlarList"), document.getElementById("notCount"), "Henüz not ya da silinen metin yok.");
+      watchCollection("durumlar", document.getElementById("durumlarList"), document.getElementById("durumCount"), "Henüz iletilen durum yok.");
+      watchCollection("zarf_acilislar", document.getElementById("zarflarList"), document.getElementById("zarfCount"), "Henüz açılan kalpli zarf yok.");
+
+      // 4. Identity settings sync
+      const namesRef = db.ref("ayarlar/isimler");
+      namesRef.on("value", (snap) => {
+        const val = snap.val();
+        if (val) {
+          if (val.kullaniciAdi) identity.kullaniciAdi = val.kullaniciAdi;
+          if (val.yoneticiAdi) identity.yoneticiAdi = val.yoneticiAdi;
+          if (val.sekmeAdi) identity.sekmeAdi = val.sekmeAdi;
+        }
+        adminNameInput.value = identity.yoneticiAdi;
+        userNameInput.value = identity.kullaniciAdi;
+        chatTabNameInput.value = identity.sekmeAdi;
+        updateIdentityLabels();
+      });
+      activeRefs.push(namesRef);
+
+      // 5. Relationship letter content sync
+      const letterRef = db.ref("iliski_mektubu/icerik");
+      letterRef.on("value", (snap) => {
+        const val = snap.val();
+        relLetterEditor.value = val && String(val).trim() ? val : DEFAULT_REL_LETTER;
+      });
+      activeRefs.push(letterRef);
+
+      // 6. Live Chat messages
+      const chatRef = db.ref("mesajlasma").orderByChild("timestamp");
+      chatRef.on("value", (snap) => {
+        const list = [];
+        snap.forEach(c => list.push({ id: c.key, ...c.val() }));
+        if (!list.length) {
+          adminChatMessages.innerHTML = '<div class="empty-state">Henüz mesaj yok.</div>';
+          return;
+        }
+        adminChatMessages.innerHTML = "";
+        list.forEach(msg => {
+          const isMine = msg.rol === "yonetici";
+          const row = document.createElement("div");
+          row.className = `msg-row ${isMine ? "mine" : "theirs"}`;
+
+          const senderEl = document.createElement("span");
+          senderEl.className = "msg-sender";
+          senderEl.textContent = msg.gonderen || (isMine ? identity.yoneticiAdi : identity.kullaniciAdi);
+
+          const bubble = document.createElement("div");
+          bubble.className = "msg-bubble";
+
+          if (msg.tur === "foto" && msg.medyaData) {
+            const img = document.createElement("img");
+            img.className = "msg-media-img"; img.src = msg.medyaData; img.alt = "Fotoğraf";
+            img.addEventListener("click", () => { lightboxImg.src = msg.medyaData; lightbox.classList.add("open"); });
+            bubble.appendChild(img);
+          } else if (msg.tur === "video" && msg.medyaData) {
+            const vid = document.createElement("video");
+            vid.className = "msg-media-video"; vid.controls = true; vid.playsInline = true; vid.preload = "metadata"; vid.src = msg.medyaData;
+            bubble.appendChild(vid);
+          } else if (msg.tur === "ses" && msg.medyaData) {
+            const aud = document.createElement("audio");
+            aud.className = "msg-media-audio"; aud.controls = true; aud.preload = "metadata"; aud.src = msg.medyaData;
+            bubble.appendChild(aud);
+          }
+
+          if (msg.metin) {
+            const p = document.createElement("div"); p.textContent = msg.metin; bubble.appendChild(p);
+          }
+
+          const footer = document.createElement("div");
+          footer.className = "msg-footer-meta";
+          const timeEl = document.createElement("span");
+          timeEl.className = "msg-time";
+          timeEl.textContent = msg.tarih || "";
+          const delBtn = document.createElement("button");
+          delBtn.type = "button"; delBtn.className = "entry-delete"; delBtn.textContent = "Sil";
+          delBtn.addEventListener("click", async () => {
+            if (confirm("Bu mesajı silmek istediğine emin misin?")) {
+              await db.ref(`mesajlasma/${msg.id}`).remove();
+            }
+          });
+
+          footer.appendChild(timeEl);
+          footer.appendChild(delBtn);
+          row.appendChild(senderEl);
+          row.appendChild(bubble);
+          row.appendChild(footer);
+          adminChatMessages.appendChild(row);
+        });
+        adminChatMessages.scrollTop = adminChatMessages.scrollHeight;
+      });
+      activeRefs.push(chatRef);
     }
 
     function detachFirebaseListeners() {

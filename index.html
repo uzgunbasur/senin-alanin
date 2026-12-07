@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Senin Alanın</title>
   <meta name="description" content="Hiçbir baskı olmadan, kendi hızında kalabileceğin sakin ve güvenli bir alan." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,8 +14,8 @@
       --bg-deep: #040814;
       --bg-navy: #071024;
       --bg-mid: #0b1836;
-      --glass-bg: rgba(13, 25, 54, 0.48);
-      --glass-bg-hover: rgba(18, 34, 72, 0.64);
+      --glass-bg: rgba(13, 25, 54, 0.52);
+      --glass-bg-hover: rgba(18, 34, 72, 0.68);
       --glass-border: rgba(138, 180, 248, 0.16);
       --glass-border-strong: rgba(147, 197, 253, 0.36);
       --text-primary: #eef4ff;
@@ -26,6 +26,7 @@
       --accent-soft: #c7e2ff;
       --accent-heart: #f48fb1;
       --accent-heart-glow: rgba(244, 143, 177, 0.55);
+      --accent-gold: #fcd34d;
       --success-glow: #86efac;
       --radius-lg: 24px;
       --radius-md: 18px;
@@ -139,32 +140,39 @@
       z-index: 1;
     }
 
-    /* Glassmorphism Sticky Navbar */
-    .top-nav {
+    /* Top Glass Header with View Switcher & Section Quick Links */
+    .top-header-wrap {
       position: fixed;
-      top: 16px;
+      top: 12px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 100;
-      width: min(94%, 860px);
-      padding: 10px 18px;
+      width: min(95%, 900px);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .top-nav {
+      pointer-events: auto;
+      padding: 8px 14px;
       border-radius: 999px;
-      background: rgba(8, 17, 40, 0.56);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(147, 197, 253, 0.16);
-      box-shadow: 0 10px 35px rgba(2, 6, 20, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      background: rgba(8, 17, 40, 0.68);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(147, 197, 253, 0.18);
+      box-shadow: 0 10px 35px rgba(2, 6, 20, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      transition: background 0.4s var(--ease-soft), border-color 0.4s var(--ease-soft), box-shadow 0.4s var(--ease-soft);
+      gap: 10px;
+      transition: background 0.4s var(--ease-soft), border-color 0.4s var(--ease-soft);
     }
 
     .top-nav.scrolled {
-      background: rgba(7, 15, 36, 0.78);
-      border-color: rgba(147, 197, 253, 0.26);
-      box-shadow: 0 14px 40px rgba(2, 6, 20, 0.65);
+      background: rgba(7, 15, 36, 0.86);
+      border-color: rgba(147, 197, 253, 0.3);
     }
 
     .nav-brand {
@@ -174,11 +182,11 @@
       text-decoration: none;
       color: var(--text-primary);
       font-family: var(--font-serif);
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       font-weight: 500;
-      letter-spacing: 0.02em;
       white-space: nowrap;
       padding-left: 4px;
+      cursor: pointer;
     }
 
     .nav-dot {
@@ -190,51 +198,198 @@
       animation: softPulse 3.5s ease-in-out infinite;
     }
 
-    .nav-links {
-      display: flex;
+    .view-tabs {
+      display: inline-flex;
       align-items: center;
       gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(5, 11, 28, 0.72);
+      border: 1px solid rgba(147, 197, 253, 0.16);
     }
 
-    .nav-links::-webkit-scrollbar {
+    .view-tab-btn {
+      position: relative;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 7px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .view-tab-btn.active {
+      background: linear-gradient(135deg, rgba(84, 148, 245, 0.42), rgba(56, 114, 218, 0.42));
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(96, 165, 250, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .unread-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-heart);
+      box-shadow: 0 0 10px var(--accent-heart-glow);
+      display: none;
+    }
+
+    .unread-dot.show {
+      display: inline-block;
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(122, 179, 255, 0.1);
+      border: 1px solid rgba(147, 197, 253, 0.2);
+      color: var(--accent-soft);
+      font-size: 0.78rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .user-chip:hover {
+      background: rgba(122, 179, 255, 0.2);
+      border-color: rgba(147, 197, 253, 0.4);
+    }
+
+    /* Subnav Quick Anchor Pills (Shown on Ana Sayfa) */
+    .sub-nav {
+      pointer-events: auto;
+      align-self: center;
+      max-width: 100%;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(8, 17, 40, 0.52);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(147, 197, 253, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .sub-nav::-webkit-scrollbar { display: none; }
+
+    .sub-nav.hidden {
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
       display: none;
     }
 
     .nav-link {
       text-decoration: none;
       color: var(--text-secondary);
-      font-size: 0.82rem;
+      font-size: 0.76rem;
       font-weight: 400;
-      padding: 7px 12px;
+      padding: 5px 10px;
       border-radius: 999px;
       white-space: nowrap;
-      transition: color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+      transition: color 0.3s ease, background 0.3s ease;
     }
 
     .nav-link:hover,
     .nav-link.active {
       color: var(--text-primary);
-      background: rgba(122, 179, 255, 0.14);
+      background: rgba(122, 179, 255, 0.16);
     }
 
-    /* Main Container */
-    main {
+    /* Tab Views */
+    .tab-view {
       position: relative;
       z-index: 2;
       width: 100%;
+      display: none;
+      animation: tabFade 0.45s var(--ease-soft);
     }
 
+    .tab-view.active {
+      display: block;
+    }
+
+    @keyframes tabFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scroll Trust Whispers (Left/Right Floating Messages) */
+    .whisper-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+      overflow: hidden;
+    }
+
+    .trust-whisper {
+      position: absolute;
+      max-width: min(74vw, 248px);
+      padding: 11px 16px;
+      border-radius: 16px;
+      background: rgba(10, 22, 52, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(147, 197, 253, 0.26);
+      box-shadow: 0 12px 30px rgba(2, 6, 20, 0.55), 0 0 22px rgba(96, 165, 250, 0.14);
+      color: #eaf2ff;
+      font-family: var(--font-serif);
+      font-size: 1.06rem;
+      line-height: 1.38;
+      opacity: 0;
+      transition: opacity 0.85s var(--ease-soft), transform 0.85s var(--ease-soft);
+    }
+
+    .trust-whisper.side-left {
+      left: 22px;
+      transform: translateX(-22px);
+    }
+
+    .trust-whisper.side-right {
+      right: 22px;
+      transform: translateX(22px);
+      text-align: right;
+    }
+
+    .trust-whisper.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    @media (max-width: 1080px) {
+      .trust-whisper {
+        top: auto !important;
+        bottom: 18px;
+        max-width: min(78vw, 260px);
+        font-size: 0.98rem;
+        padding: 9px 14px;
+      }
+      .trust-whisper.side-left { left: 12px; }
+      .trust-whisper.side-right { right: 12px; }
+    }
+
+    /* Main Sections */
     section {
       width: min(92%, 860px);
       margin: 0 auto;
-      padding: 96px 0;
-      scroll-margin-top: 84px;
+      padding: 90px 0;
+      scroll-margin-top: 126px;
     }
 
-    /* Scroll Reveal */
     .reveal {
       opacity: 0;
       transform: translateY(30px);
@@ -253,7 +408,7 @@
     .reveal-delay-4 { transition-delay: 0.4s; }
     .reveal-delay-5 { transition-delay: 0.5s; }
 
-    /* Hero Section */
+    /* Hero */
     .hero {
       min-height: 100vh;
       min-height: 100svh;
@@ -262,7 +417,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding-top: 110px;
+      padding-top: 130px;
       padding-bottom: 64px;
       position: relative;
     }
@@ -316,23 +471,16 @@
     }
 
     @keyframes wordReveal {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-        filter: blur(0);
-      }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
     }
 
     @keyframes heroFadeUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .scroll-indicator {
       position: absolute;
-      bottom: 34px;
+      bottom: 30px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
@@ -348,9 +496,7 @@
       transition: color 0.3s ease;
     }
 
-    .scroll-indicator:hover {
-      color: var(--accent-soft);
-    }
+    .scroll-indicator:hover { color: var(--accent-soft); }
 
     .scroll-arrow-wrap {
       width: 40px;
@@ -363,21 +509,14 @@
       align-items: center;
       justify-content: center;
       animation: breatheArrow 3.6s ease-in-out infinite;
-      box-shadow: 0 0 20px rgba(122, 179, 255, 0.12);
     }
 
     @keyframes breatheArrow {
-      0%, 100% {
-        transform: translateY(0) scale(1);
-        box-shadow: 0 0 18px rgba(122, 179, 255, 0.12);
-      }
-      50% {
-        transform: translateY(7px) scale(1.06);
-        box-shadow: 0 0 28px rgba(122, 179, 255, 0.28);
-      }
+      0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 0 18px rgba(122, 179, 255, 0.12); }
+      50% { transform: translateY(7px) scale(1.06); box-shadow: 0 0 28px rgba(122, 179, 255, 0.28); }
     }
 
-    /* Section Headings */
+    /* Section Headers & Glass Panel */
     .section-header {
       text-align: center;
       margin-bottom: 42px;
@@ -411,7 +550,6 @@
       line-height: 1.8;
     }
 
-    /* Glass Panel Base */
     .glass-panel {
       background: var(--glass-bg);
       backdrop-filter: blur(20px);
@@ -449,11 +587,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      transition:
-        transform 0.4s var(--ease-soft),
-        background 0.4s var(--ease-soft),
-        border-color 0.4s var(--ease-soft),
-        box-shadow 0.4s var(--ease-soft);
+      transition: transform 0.4s var(--ease-soft), background 0.4s var(--ease-soft), border-color 0.4s var(--ease-soft), box-shadow 0.4s var(--ease-soft);
     }
 
     .mood-card::before {
@@ -473,9 +607,7 @@
       box-shadow: 0 12px 32px rgba(8, 20, 52, 0.5), 0 0 24px rgba(122, 179, 255, 0.14);
     }
 
-    .mood-card:hover::before {
-      opacity: 1;
-    }
+    .mood-card:hover::before { opacity: 1; }
 
     .mood-card.selected {
       background: rgba(24, 48, 99, 0.72);
@@ -511,11 +643,8 @@
       background: rgba(155, 214, 255, 0.14);
     }
 
-    .mood-card.selected .mood-indicator::after {
-      transform: scale(1);
-    }
+    .mood-card.selected .mood-indicator::after { transform: scale(1); }
 
-    /* Click Ripple */
     .ripple-wave {
       position: absolute;
       border-radius: 50%;
@@ -526,23 +655,15 @@
     }
 
     @keyframes rippleOut {
-      to {
-        transform: scale(4);
-        opacity: 0;
-      }
+      to { transform: scale(4); opacity: 0; }
     }
 
-    /* Mood Response Drawer */
     .mood-response-wrap {
       display: grid;
       grid-template-rows: 0fr;
       opacity: 0;
       transform: translateY(10px);
-      transition:
-        grid-template-rows 0.6s var(--ease-soft),
-        opacity 0.55s var(--ease-soft),
-        transform 0.55s var(--ease-soft),
-        margin-top 0.6s var(--ease-soft);
+      transition: grid-template-rows 0.6s var(--ease-soft), opacity 0.55s var(--ease-soft), transform 0.55s var(--ease-soft), margin-top 0.6s var(--ease-soft);
       margin-top: 0;
     }
 
@@ -553,9 +674,7 @@
       margin-top: 20px;
     }
 
-    .mood-response-inner {
-      overflow: hidden;
-    }
+    .mood-response-inner { overflow: hidden; }
 
     .mood-response-box {
       padding: 26px 28px;
@@ -595,22 +714,11 @@
       font-weight: 500;
       cursor: pointer;
       border: 1px solid transparent;
-      transition:
-        transform 0.3s var(--ease-soft),
-        box-shadow 0.35s var(--ease-soft),
-        background 0.35s ease,
-        border-color 0.35s ease,
-        opacity 0.3s ease;
+      transition: transform 0.3s var(--ease-soft), box-shadow 0.35s var(--ease-soft), background 0.35s ease, border-color 0.35s ease, opacity 0.3s ease;
     }
 
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .btn-primary {
       background: linear-gradient(135deg, rgba(84, 148, 245, 0.85), rgba(56, 114, 218, 0.85));
@@ -654,10 +762,7 @@
       pointer-events: none;
     }
 
-    .confirm-pill.show {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
+    .confirm-pill.show { opacity: 1; transform: translateY(0) scale(1); }
 
     .confirm-check {
       width: 18px;
@@ -676,7 +781,7 @@
       100% { transform: scale(1); }
     }
 
-    /* Section 2: Unpressured Notebook */
+    /* Section 2: Notebook & Shared Textarea */
     .notebook-card {
       padding: 30px;
       position: relative;
@@ -689,7 +794,7 @@
 
     .notebook-textarea {
       width: 100%;
-      min-height: 190px;
+      min-height: 180px;
       padding: 20px 22px;
       border-radius: var(--radius-md);
       background: rgba(6, 13, 32, 0.65);
@@ -701,24 +806,15 @@
       line-height: 1.75;
       resize: vertical;
       outline: none;
-      transition:
-        border-color 0.4s ease,
-        box-shadow 0.45s ease,
-        background 0.4s ease,
-        color 0.25s ease;
+      transition: border-color 0.4s ease, box-shadow 0.45s ease, background 0.4s ease;
     }
 
-    .notebook-textarea::placeholder {
-      color: rgba(147, 175, 218, 0.48);
-    }
+    .notebook-textarea::placeholder { color: rgba(147, 175, 218, 0.48); }
 
     .notebook-textarea:focus {
       background: rgba(8, 17, 40, 0.82);
       border-color: rgba(122, 179, 255, 0.65);
-      box-shadow:
-        0 0 0 4px rgba(122, 179, 255, 0.12),
-        0 0 32px rgba(96, 165, 250, 0.22),
-        inset 0 0 20px rgba(59, 130, 246, 0.06);
+      box-shadow: 0 0 0 4px rgba(122, 179, 255, 0.12), 0 0 32px rgba(96, 165, 250, 0.22);
     }
 
     .dissolve-overlay {
@@ -744,50 +840,32 @@
     }
 
     @keyframes dissolveFloat {
-      0% {
-        opacity: 1;
-        transform: translate(0, 0) scale(1);
-        filter: blur(0px);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(var(--dx, 0px), var(--dy, -36px)) scale(0.88) rotate(var(--rot, 4deg));
-        filter: blur(8px);
-      }
+      0% { opacity: 1; transform: translate(0, 0) scale(1); filter: blur(0px); }
+      100% { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, -36px)) scale(0.88) rotate(var(--rot, 4deg)); filter: blur(8px); }
     }
 
     .notebook-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .notebook-btn-group {
-      display: flex;
-      flex-wrap: wrap;
       gap: 12px;
     }
 
     .notebook-feedback {
-      margin-top: 18px;
-      min-height: 28px;
-      font-size: 0.95rem;
+      margin-top: 16px;
+      min-height: 26px;
+      font-size: 0.94rem;
       color: var(--accent-soft);
       opacity: 0;
       transform: translateY(8px);
       transition: opacity 0.55s var(--ease-soft), transform 0.55s var(--ease-soft);
     }
 
-    .notebook-feedback.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .notebook-feedback.visible { opacity: 1; transform: translateY(0); }
 
-    /* Section 3: Interactive Breathing Game (Sakinlik Akışı) */
+    /* Section 3: Breathing Game */
     .breathe-panel {
-      padding: 38px 24px 38px;
+      padding: 38px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -816,10 +894,7 @@
       color: var(--text-secondary);
     }
 
-    .stat-chip strong {
-      color: var(--accent-cyan);
-      font-weight: 600;
-    }
+    .stat-chip strong { color: var(--accent-cyan); font-weight: 600; }
 
     .breathe-phase-pills {
       display: inline-flex;
@@ -847,8 +922,8 @@
 
     .breathe-stage {
       position: relative;
-      width: 290px;
-      height: 290px;
+      width: 280px;
+      height: 280px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -861,26 +936,22 @@
     .breathe-progress-svg {
       position: absolute;
       inset: 0;
-      width: 290px;
-      height: 290px;
+      width: 280px;
+      height: 280px;
       transform: rotate(-90deg);
       pointer-events: none;
       z-index: 2;
     }
 
-    .progress-track {
-      fill: none;
-      stroke: rgba(147, 197, 253, 0.12);
-      stroke-width: 3;
-    }
+    .progress-track { fill: none; stroke: rgba(147, 197, 253, 0.12); stroke-width: 3; }
 
     .progress-arc {
       fill: none;
       stroke: url(#calmGrad);
       stroke-width: 4;
       stroke-linecap: round;
-      stroke-dasharray: 779;
-      stroke-dashoffset: 779;
+      stroke-dasharray: 754;
+      stroke-dashoffset: 754;
       transition: stroke-dashoffset 0.15s linear;
       filter: drop-shadow(0 0 8px rgba(122, 179, 255, 0.65));
     }
@@ -894,44 +965,36 @@
     }
 
     .halo-ring.r1 {
-      width: 256px;
-      height: 256px;
+      width: 248px; height: 248px;
       background: radial-gradient(circle, rgba(96, 165, 250, 0.08) 45%, rgba(96, 165, 250, 0.18) 78%, transparent 100%);
       border: 1px solid rgba(147, 197, 253, 0.16);
-      transform: scale(0.72);
-      opacity: 0.45;
+      transform: scale(0.72); opacity: 0.45;
     }
 
     .halo-ring.r2 {
-      width: 214px;
-      height: 214px;
+      width: 208px; height: 208px;
       background: radial-gradient(circle, rgba(122, 179, 255, 0.12) 40%, rgba(122, 179, 255, 0.24) 80%, transparent 100%);
       border: 1px solid rgba(155, 214, 255, 0.25);
-      transform: scale(0.76);
-      opacity: 0.55;
+      transform: scale(0.76); opacity: 0.55;
     }
 
     .halo-ring.r3 {
-      width: 174px;
-      height: 174px;
+      width: 170px; height: 170px;
       background: radial-gradient(circle, rgba(155, 214, 255, 0.22) 20%, rgba(76, 142, 245, 0.3) 75%, transparent 100%);
       border: 1px solid rgba(191, 219, 254, 0.36);
       box-shadow: 0 0 40px rgba(96, 165, 250, 0.25);
-      transform: scale(0.8);
-      opacity: 0.72;
+      transform: scale(0.8); opacity: 0.72;
     }
 
     .breathe-core {
       position: relative;
       z-index: 4;
-      width: 146px;
-      height: 146px;
+      width: 142px;
+      height: 142px;
       border-radius: 50%;
       border: 1px solid rgba(203, 230, 255, 0.48);
       background: radial-gradient(circle at 35% 30%, rgba(186, 222, 255, 0.42), rgba(59, 130, 246, 0.36) 55%, rgba(17, 41, 92, 0.85) 100%);
-      box-shadow:
-        0 0 45px rgba(96, 165, 250, 0.35),
-        inset 0 0 28px rgba(191, 219, 254, 0.28);
+      box-shadow: 0 0 45px rgba(96, 165, 250, 0.35), inset 0 0 28px rgba(191, 219, 254, 0.28);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -947,26 +1010,15 @@
 
     .breathe-core.is-holding {
       border-color: rgba(224, 242, 254, 0.9);
-      box-shadow:
-        0 0 85px rgba(125, 211, 252, 0.72),
-        inset 0 0 42px rgba(224, 242, 254, 0.45);
+      box-shadow: 0 0 85px rgba(125, 211, 252, 0.72), inset 0 0 42px rgba(224, 242, 254, 0.45);
     }
 
     .breathe-core.sync-glow {
-      box-shadow:
-        0 0 95px rgba(134, 239, 172, 0.48),
-        0 0 55px rgba(122, 179, 255, 0.65),
-        inset 0 0 38px rgba(224, 242, 254, 0.45);
+      box-shadow: 0 0 95px rgba(134, 239, 172, 0.48), 0 0 55px rgba(122, 179, 255, 0.65), inset 0 0 38px rgba(224, 242, 254, 0.45);
     }
 
-    .core-action-hint {
-      margin-top: 6px;
-      font-size: 0.72rem;
-      color: rgba(232, 242, 255, 0.9);
-      letter-spacing: 0.04em;
-    }
+    .core-action-hint { margin-top: 6px; font-size: 0.72rem; color: rgba(232, 242, 255, 0.9); }
 
-    /* Breath Phases */
     .breathe-stage.inhale .halo-ring.r1 { transform: scale(1.12); opacity: 0.85; }
     .breathe-stage.inhale .halo-ring.r2 { transform: scale(1.14); opacity: 0.92; }
     .breathe-stage.inhale .halo-ring.r3 { transform: scale(1.16); opacity: 1; }
@@ -984,22 +1036,20 @@
 
     .water-ripple {
       position: absolute;
-      width: 150px;
-      height: 150px;
+      width: 146px;
+      height: 146px;
       border-radius: 50%;
       border: 1px solid rgba(155, 214, 255, 0.32);
       pointer-events: none;
       animation: waterPulse 6s ease-out infinite;
     }
 
-    .water-ripple.delay {
-      animation-delay: 3s;
-    }
+    .water-ripple.delay { animation-delay: 3s; }
 
     .calm-burst {
       position: absolute;
-      width: 170px;
-      height: 170px;
+      width: 165px;
+      height: 165px;
       border-radius: 50%;
       border: 2px solid rgba(155, 214, 255, 0.7);
       box-shadow: 0 0 30px rgba(122, 179, 255, 0.55);
@@ -1018,90 +1068,20 @@
       100% { transform: scale(2.05); opacity: 0; }
     }
 
-    .breathe-label {
-      font-family: var(--font-serif);
-      font-size: 1.65rem;
-      font-weight: 500;
-      color: #f4f8ff;
-      min-height: 40px;
-      margin-bottom: 4px;
-    }
+    .breathe-label { font-family: var(--font-serif); font-size: 1.65rem; font-weight: 500; color: #f4f8ff; min-height: 40px; margin-bottom: 4px; }
+    .breathe-guide { font-size: 0.88rem; color: var(--accent-soft); min-height: 24px; margin-bottom: 14px; }
+    .breathe-reward-toast { margin-top: 14px; min-height: 24px; font-size: 0.88rem; color: #c8f7d9; opacity: 0; transform: translateY(6px); transition: opacity 0.45s ease, transform 0.45s ease; }
+    .breathe-reward-toast.show { opacity: 1; transform: translateY(0); }
 
-    .breathe-guide {
-      font-size: 0.88rem;
-      color: var(--accent-soft);
-      min-height: 24px;
-      margin-bottom: 14px;
-      transition: color 0.3s ease;
-    }
+    /* Section 4: Reminders */
+    .reminder-card-wrap { perspective: 1200px; }
+    .reminder-card { padding: 44px 32px; text-align: center; transform-style: preserve-3d; transition: transform 0.65s var(--ease-soft); }
+    .reminder-card.flipping { transform: rotateY(12deg) scale(0.97); }
+    .reminder-quote-mark { font-family: var(--font-serif); font-size: 3.2rem; line-height: 1; color: rgba(155, 214, 255, 0.35); margin-bottom: 4px; }
+    .reminder-text { font-family: var(--font-serif); font-size: clamp(1.45rem, 3.2vw, 2rem); line-height: 1.5; color: #f4f8ff; max-width: 620px; margin: 0 auto 28px; min-height: 68px; display: flex; align-items: center; justify-content: center; transition: opacity 0.35s ease, transform 0.35s var(--ease-soft); }
+    .reminder-text.fading { opacity: 0; transform: translateY(8px); }
 
-    .breathe-controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .breathe-reward-toast {
-      margin-top: 14px;
-      min-height: 24px;
-      font-size: 0.88rem;
-      color: #c8f7d9;
-      opacity: 0;
-      transform: translateY(6px);
-      transition: opacity 0.45s ease, transform 0.45s ease;
-    }
-
-    .breathe-reward-toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Section 4: Random Comfort Reminders */
-    .reminder-card-wrap {
-      perspective: 1200px;
-    }
-
-    .reminder-card {
-      padding: 44px 32px;
-      text-align: center;
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.65s var(--ease-soft), opacity 0.4s ease;
-    }
-
-    .reminder-card.flipping {
-      transform: rotateY(12deg) scale(0.97);
-    }
-
-    .reminder-quote-mark {
-      font-family: var(--font-serif);
-      font-size: 3.2rem;
-      line-height: 1;
-      color: rgba(155, 214, 255, 0.35);
-      margin-bottom: 4px;
-    }
-
-    .reminder-text {
-      font-family: var(--font-serif);
-      font-size: clamp(1.45rem, 3.2vw, 2rem);
-      line-height: 1.5;
-      color: #f4f8ff;
-      max-width: 620px;
-      margin: 0 auto 28px;
-      min-height: 68px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: opacity 0.35s ease, transform 0.35s var(--ease-soft);
-    }
-
-    .reminder-text.fading {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-
-    /* Section 5: 3D Heart-Sealed Envelopes */
+    /* Section 5: 4 Heart-Sealed Envelopes */
     .envelopes-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1115,9 +1095,7 @@
       transition: padding-top 0.65s var(--ease-soft);
     }
 
-    .envelope-slot.is-open {
-      padding-top: 148px;
-    }
+    .envelope-slot.is-open { padding-top: 148px; }
 
     .envelope-box {
       position: relative;
@@ -1165,9 +1143,7 @@
       gap: 10px;
       transform: translateY(0) scale(0.96);
       opacity: 0;
-      transition:
-        transform 0.72s var(--ease-soft),
-        opacity 0.45s ease;
+      transition: transform 0.72s var(--ease-soft), opacity 0.45s ease;
       pointer-events: none;
     }
 
@@ -1179,26 +1155,9 @@
       box-shadow: 0 22px 46px rgba(3, 10, 30, 0.58), 0 0 26px rgba(147, 197, 253, 0.28);
     }
 
-    .letter-tag {
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #355a9e;
-    }
-
-    .letter-message {
-      font-family: var(--font-serif);
-      font-size: 1.14rem;
-      font-weight: 500;
-      line-height: 1.42;
-      color: #0d1d42;
-      transition: opacity 0.25s ease;
-    }
-
-    .letter-message.switching {
-      opacity: 0;
-    }
+    .letter-tag { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #355a9e; }
+    .letter-message { font-family: var(--font-serif); font-size: 1.12rem; font-weight: 500; line-height: 1.42; color: #0d1d42; transition: opacity 0.25s ease; }
+    .letter-message.switching { opacity: 0; }
 
     .letter-redraw-btn {
       background: rgba(53, 90, 158, 0.1);
@@ -1210,142 +1169,39 @@
       font-size: 0.72rem;
       font-weight: 500;
       cursor: pointer;
-      transition: background 0.25s ease, transform 0.2s ease;
+      transition: background 0.25s ease;
     }
 
-    .letter-redraw-btn:hover {
-      background: rgba(53, 90, 158, 0.2);
-      transform: translateY(-1px);
-    }
+    .letter-redraw-btn:hover { background: rgba(53, 90, 158, 0.2); }
 
-    /* Front pocket */
-    .envelope-front {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      border-radius: 16px;
-      overflow: hidden;
-      pointer-events: none;
-    }
+    .envelope-front { position: absolute; inset: 0; z-index: 3; border-radius: 16px; overflow: hidden; pointer-events: none; }
+    .envelope-front-left { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(22, 43, 92, 0.96), rgba(14, 29, 66, 0.98)); clip-path: polygon(0 0, 52% 52%, 0 100%); border-left: 1px solid rgba(147, 197, 253, 0.2); }
+    .envelope-front-right { position: absolute; inset: 0; background: linear-gradient(225deg, rgba(22, 43, 92, 0.96), rgba(14, 29, 66, 0.98)); clip-path: polygon(100% 0, 48% 52%, 100% 100%); }
+    .envelope-front-bottom { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(27, 52, 108, 0.97), rgba(15, 31, 70, 0.99)); clip-path: polygon(0 100%, 50% 45%, 100% 100%); border-bottom: 1px solid rgba(147, 197, 253, 0.26); }
 
-    .envelope-front-left {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(22, 43, 92, 0.96), rgba(14, 29, 66, 0.98));
-      clip-path: polygon(0 0, 52% 52%, 0 100%);
-      border-left: 1px solid rgba(147, 197, 253, 0.2);
-    }
+    .envelope-prompt-label { position: absolute; left: 16px; right: 16px; bottom: 22px; z-index: 4; text-align: center; font-family: var(--font-serif); font-size: 1.24rem; font-weight: 500; color: #eef5ff; text-shadow: 0 2px 10px rgba(4, 10, 28, 0.7); pointer-events: none; transition: opacity 0.35s ease; }
+    .envelope-slot.is-open .envelope-prompt-label { opacity: 0.5; }
+    .envelope-hint { position: absolute; bottom: 7px; left: 0; right: 0; z-index: 4; text-align: center; font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.06em; pointer-events: none; }
 
-    .envelope-front-right {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(225deg, rgba(22, 43, 92, 0.96), rgba(14, 29, 66, 0.98));
-      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
-    }
-
-    .envelope-front-bottom {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(27, 52, 108, 0.97), rgba(15, 31, 70, 0.99));
-      clip-path: polygon(0 100%, 50% 45%, 100% 100%);
-      border-bottom: 1px solid rgba(147, 197, 253, 0.26);
-    }
-
-    .envelope-prompt-label {
-      position: absolute;
-      left: 16px;
-      right: 16px;
-      bottom: 22px;
-      z-index: 4;
-      text-align: center;
-      font-family: var(--font-serif);
-      font-size: 1.24rem;
-      font-weight: 500;
-      color: #eef5ff;
-      text-shadow: 0 2px 10px rgba(4, 10, 28, 0.7);
-      pointer-events: none;
-      transition: opacity 0.35s ease;
-    }
-
-    .envelope-slot.is-open .envelope-prompt-label {
-      opacity: 0.5;
-    }
-
-    .envelope-hint {
-      position: absolute;
-      bottom: 7px;
-      left: 0;
-      right: 0;
-      z-index: 4;
-      text-align: center;
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      letter-spacing: 0.06em;
-      pointer-events: none;
-    }
-
-    /* Top 3D Flap + Heart Seal */
-    .envelope-flap-wrap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 128px;
-      z-index: 4;
-      transform-origin: top center;
-      transform-style: preserve-3d;
-      transition: transform 0.68s var(--ease-soft), z-index 0.01s linear 0.25s;
-      pointer-events: none;
-    }
-
-    .envelope-slot.is-open .envelope-flap-wrap {
-      transform: rotateX(180deg);
-      z-index: 1;
-      transition: transform 0.68s var(--ease-soft), z-index 0.01s linear 0.12s;
-    }
-
-    .envelope-flap {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(35, 68, 138, 0.98) 0%, rgba(21, 44, 96, 0.98) 100%);
-      clip-path: polygon(0 0, 100% 0, 50% 94%);
-      border-top-left-radius: 16px;
-      border-top-right-radius: 16px;
-      filter: drop-shadow(0 6px 12px rgba(2, 6, 20, 0.45));
-    }
+    .envelope-flap-wrap { position: absolute; top: 0; left: 0; right: 0; height: 128px; z-index: 4; transform-origin: top center; transform-style: preserve-3d; transition: transform 0.68s var(--ease-soft), z-index 0.01s linear 0.25s; pointer-events: none; }
+    .envelope-slot.is-open .envelope-flap-wrap { transform: rotateX(180deg); z-index: 1; transition: transform 0.68s var(--ease-soft), z-index 0.01s linear 0.12s; }
+    .envelope-flap { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(35, 68, 138, 0.98) 0%, rgba(21, 44, 96, 0.98) 100%); clip-path: polygon(0 0, 100% 0, 50% 94%); border-top-left-radius: 16px; border-top-right-radius: 16px; }
 
     .heart-seal {
-      position: absolute;
-      left: 50%;
-      top: 102px;
-      transform: translate(-50%, -50%);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
+      position: absolute; left: 50%; top: 102px; transform: translate(-50%, -50%);
+      width: 34px; height: 34px; border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #ffb3cc, #e56b96 70%, #b8426f 100%);
       border: 1px solid rgba(255, 224, 236, 0.65);
       box-shadow: 0 0 18px var(--accent-heart-glow), 0 4px 12px rgba(0, 0, 0, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 6;
-      animation: heartBeat 2.4s ease-in-out infinite;
-      transition: opacity 0.3s ease;
+      display: flex; align-items: center; justify-content: center; z-index: 6;
+      animation: heartBeat 2.4s ease-in-out infinite; transition: opacity 0.3s ease;
     }
 
-    .envelope-slot.is-open .heart-seal {
-      opacity: 0;
-    }
+    .envelope-slot.is-open .heart-seal { opacity: 0; }
 
     @keyframes heartBeat {
-      0%, 100% {
-        transform: translate(-50%, -50%) scale(1);
-        box-shadow: 0 0 16px rgba(244, 143, 177, 0.48), 0 4px 12px rgba(0, 0, 0, 0.45);
-      }
-      18% {
-        transform: translate(-50%, -50%) scale(1.13);
-        box-shadow: 0 0 26px rgba(244, 143, 177, 0.8), 0 4px 14px rgba(0, 0, 0, 0.45);
-      }
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      18% { transform: translate(-50%, -50%) scale(1.13); box-shadow: 0 0 26px rgba(244, 143, 177, 0.8); }
       32% { transform: translate(-50%, -50%) scale(1.02); }
       46% { transform: translate(-50%, -50%) scale(1.1); }
     }
@@ -1354,6 +1210,472 @@
       0%, 100% { opacity: 0.65; transform: scale(1); }
       50% { opacity: 1; transform: scale(1.18); }
     }
+
+    /* Section 6: 4-Step Sealed Relationship Envelope & "Sen Ne Düşünüyorsun?" */
+    .rel-envelope-card {
+      position: relative;
+      padding: 40px 28px;
+      text-align: center;
+      background: linear-gradient(155deg, rgba(16, 33, 74, 0.72), rgba(8, 17, 42, 0.82));
+      border: 1px solid rgba(155, 214, 255, 0.28);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 60px rgba(2, 6, 20, 0.6), 0 0 40px rgba(96, 165, 250, 0.1);
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .rel-sealed-trigger {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .rel-sealed-trigger:hover .rel-wax-seal {
+      transform: scale(1.08);
+      box-shadow: 0 0 36px rgba(252, 211, 77, 0.45);
+    }
+
+    .rel-wax-seal {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #fde68a, #d97706 78%, #92400e 100%);
+      border: 1px solid rgba(254, 243, 199, 0.65);
+      box-shadow: 0 0 26px rgba(251, 191, 36, 0.35), 0 8px 20px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fffbeb;
+      transition: transform 0.35s var(--ease-soft), box-shadow 0.35s ease;
+    }
+
+    .rel-warning-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.38rem, 2.8vw, 1.78rem);
+      line-height: 1.5;
+      color: #f4f8ff;
+      max-width: 600px;
+    }
+
+    .rel-letter-body {
+      display: none;
+      text-align: left;
+      margin-top: 8px;
+      padding: 28px 26px;
+      border-radius: var(--radius-md);
+      background: rgba(6, 13, 32, 0.66);
+      border: 1px solid rgba(155, 214, 255, 0.25);
+      animation: tabFade 0.6s var(--ease-soft);
+    }
+
+    .rel-letter-body.open { display: block; }
+
+    .rel-letter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(147, 197, 253, 0.14);
+    }
+
+    .rel-letter-badge {
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fde68a;
+    }
+
+    .rel-letter-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.2rem, 2.4vw, 1.42rem);
+      line-height: 1.72;
+      color: #eef4ff;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .rel-reply-card {
+      margin-top: 28px;
+      padding: 28px;
+    }
+
+    .rel-reply-title {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .rel-reply-sub {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    /* Modal for 4-Step Approval & Name Edit */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(2, 6, 18, 0.76);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: tabFade 0.3s ease;
+    }
+
+    .modal-card {
+      width: min(100%, 470px);
+      padding: 32px 26px;
+      border-radius: 24px;
+      background: linear-gradient(155deg, rgba(16, 33, 72, 0.95), rgba(8, 17, 40, 0.98));
+      border: 1px solid rgba(155, 214, 255, 0.32);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.7);
+      text-align: center;
+    }
+
+    .step-dots {
+      display: inline-flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .step-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(147, 197, 253, 0.24);
+      transition: all 0.3s ease;
+    }
+
+    .step-dot.active {
+      width: 24px;
+      border-radius: 999px;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 12px var(--accent-blue);
+    }
+
+    .step-dot.done {
+      background: var(--success-glow);
+    }
+
+    .modal-step-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-soft);
+      margin-bottom: 10px;
+    }
+
+    .modal-question {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      line-height: 1.48;
+      color: #f4f8ff;
+      margin-bottom: 26px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Real-time Chat View ("Yazış") */
+    .chat-container {
+      width: min(95%, 820px);
+      margin: 0 auto;
+      padding: 96px 0 26px;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-shell {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: calc(100svh - 122px);
+      min-height: 520px;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 16px 22px;
+      border-bottom: 1px solid rgba(147, 197, 253, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .chat-peer-info {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .peer-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(96, 165, 250, 0.45), rgba(37, 99, 235, 0.55));
+      border: 1px solid rgba(191, 219, 254, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: #fff;
+    }
+
+    .peer-name {
+      font-weight: 500;
+      font-size: 1rem;
+      line-height: 1.25;
+    }
+
+    .peer-status {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scroll-behavior: smooth;
+    }
+
+    .chat-messages::-webkit-scrollbar { width: 6px; }
+    .chat-messages::-webkit-scrollbar-thumb { background: rgba(147, 197, 253, 0.22); border-radius: 999px; }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: min(82%, 520px);
+      animation: tabFade 0.3s var(--ease-soft);
+    }
+
+    .msg-row.mine {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .msg-row.theirs {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+
+    .msg-sender {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      padding: 0 6px;
+    }
+
+    .msg-bubble {
+      padding: 11px 15px;
+      border-radius: 18px;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+
+    .msg-row.mine .msg-bubble {
+      background: linear-gradient(135deg, rgba(72, 134, 232, 0.56), rgba(45, 98, 196, 0.58));
+      border: 1px solid rgba(155, 214, 255, 0.34);
+      border-bottom-right-radius: 6px;
+      color: #f4f8ff;
+    }
+
+    .msg-row.theirs .msg-bubble {
+      background: rgba(17, 34, 74, 0.78);
+      border: 1px solid rgba(147, 197, 253, 0.18);
+      border-bottom-left-radius: 6px;
+      color: var(--text-primary);
+    }
+
+    .msg-media-img {
+      max-width: 100%;
+      max-height: 290px;
+      border-radius: 12px;
+      display: block;
+      cursor: zoom-in;
+      margin-top: 4px;
+    }
+
+    .msg-media-video {
+      max-width: 100%;
+      max-height: 300px;
+      border-radius: 12px;
+      display: block;
+      margin-top: 4px;
+      background: #020612;
+    }
+
+    .msg-media-audio {
+      width: min(260px, 66vw);
+      height: 38px;
+      margin-top: 4px;
+      filter: invert(0.92) hue-rotate(180deg);
+      border-radius: 999px;
+    }
+
+    .msg-time {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      padding: 0 6px;
+    }
+
+    .chat-composer {
+      padding: 12px 14px;
+      border-top: 1px solid rgba(147, 197, 253, 0.14);
+      background: rgba(6, 13, 32, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .recording-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(244, 143, 177, 0.14);
+      border: 1px solid rgba(244, 143, 177, 0.34);
+      font-size: 0.84rem;
+      color: #ffd8e6;
+    }
+
+    .recording-bar.active { display: flex; }
+
+    .rec-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rec-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #fb7185;
+      animation: softPulse 1s ease-in-out infinite;
+    }
+
+    .composer-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(147, 197, 253, 0.22);
+      background: rgba(15, 31, 68, 0.68);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(31, 58, 120, 0.85);
+      color: #fff;
+      border-color: rgba(147, 197, 253, 0.45);
+    }
+
+    .icon-btn.recording {
+      background: rgba(244, 63, 94, 0.28);
+      border-color: rgba(251, 113, 133, 0.65);
+      color: #fecdd3;
+    }
+
+    .chat-input {
+      flex: 1;
+      min-height: 42px;
+      max-height: 120px;
+      padding: 10px 15px;
+      border-radius: 21px;
+      border: 1px solid rgba(147, 197, 253, 0.22);
+      background: rgba(7, 15, 38, 0.85);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      line-height: 1.4;
+      resize: none;
+      outline: none;
+    }
+
+    .chat-input:focus {
+      border-color: rgba(122, 179, 255, 0.65);
+      box-shadow: 0 0 0 3px rgba(122, 179, 255, 0.12);
+    }
+
+    .send-circle-btn {
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(173, 213, 255, 0.4);
+      background: linear-gradient(135deg, rgba(84, 148, 245, 0.92), rgba(56, 114, 218, 0.92));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+      transition: transform 0.2s ease;
+    }
+
+    .send-circle-btn:hover { transform: scale(1.06); }
+
+    .chat-status-line {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      min-height: 16px;
+      padding-left: 4px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      background: rgba(2, 6, 16, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 90vh; border-radius: 14px; }
 
     /* Footer */
     footer {
@@ -1373,26 +1695,19 @@
       line-height: 1.7;
     }
 
-    /* Responsive */
     @media (max-width: 720px) {
-      .top-nav {
-        padding: 9px 12px;
-        top: 10px;
-      }
-
-      .nav-brand { font-size: 1.05rem; }
-      .nav-link { font-size: 0.78rem; padding: 6px 10px; }
-      section { padding: 74px 0; }
-      .notebook-card { padding: 22px 18px; }
-
-      .envelopes-grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-
-      .envelope-slot.is-open {
-        padding-top: 156px;
-      }
+      .top-header-wrap { top: 8px; width: 96%; }
+      .top-nav { padding: 7px 10px; gap: 6px; }
+      .nav-brand span:last-child { display: none; }
+      .view-tab-btn { padding: 6px 12px; font-size: 0.8rem; }
+      .user-chip { padding: 5px 9px; font-size: 0.74rem; }
+      section { padding: 72px 0; scroll-margin-top: 112px; }
+      .notebook-card, .rel-reply-card { padding: 22px 18px; }
+      .envelopes-grid { grid-template-columns: 1fr; gap: 24px; }
+      .envelope-slot.is-open { padding-top: 156px; }
+      .chat-container { padding-top: 76px; padding-bottom: 12px; }
+      .chat-shell { height: calc(100svh - 90px); min-height: 440px; }
+      .msg-row { max-width: 90%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1415,139 +1730,161 @@
   <!-- Gentle Floating Particles -->
   <canvas id="particles-canvas" aria-hidden="true"></canvas>
 
-  <!-- Glassmorphism Quick Navigation -->
-  <nav class="top-nav" id="topNav" aria-label="Bölüm geçişleri">
-    <a href="#hero" class="nav-brand">
-      <span class="nav-dot" aria-hidden="true"></span>
-      <span>Senin Alanın</span>
-    </a>
-    <div class="nav-links">
+  <!-- Floating Scroll Trust Whispers Layer -->
+  <div class="whisper-layer" id="whisperLayer" aria-hidden="true"></div>
+
+  <!-- Top Header: View Tabs + Section Links -->
+  <header class="top-header-wrap">
+    <nav class="top-nav" id="topNav" aria-label="Ana gezinme">
+      <div class="nav-brand" id="brandHomeBtn">
+        <span class="nav-dot" aria-hidden="true"></span>
+        <span>Senin Alanın</span>
+      </div>
+
+      <div class="view-tabs" role="tablist" aria-label="Sayfa görünümleri">
+        <button type="button" class="view-tab-btn active" id="tabHomeBtn" role="tab" aria-selected="true">
+          <span>Senin Alanın</span>
+        </button>
+        <button type="button" class="view-tab-btn" id="tabChatBtn" role="tab" aria-selected="false">
+          <span id="chatTabLabel">Yazış</span>
+          <span class="unread-dot" id="chatUnreadDot" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <button type="button" class="user-chip" id="userNameChip" title="Kullanıcı adını değiştir">
+        <span id="currentUserNameDisplay">Sude</span>
+      </button>
+    </nav>
+
+    <div class="sub-nav" id="subNav" aria-label="Bölüm geçişleri">
       <a href="#bugun-nasil" class="nav-link">Bugün Nasıl?</a>
       <a href="#icimden-gecenler" class="nav-link">İçimden Geçenler</a>
       <a href="#sakinles" class="nav-link">Sakinlik Akışı</a>
       <a href="#hatirlatmalar" class="nav-link">Hatırlatmalar</a>
       <a href="#mektuplar" class="nav-link">Zarflar</a>
+      <a href="#iliski-mektubu" class="nav-link">Mektup</a>
     </div>
-  </nav>
+  </header>
 
-  <main>
-    <!-- Hero -->
-    <section class="hero" id="hero">
-      <div class="hero-badge">Sakin · Baskısız · Güvenli</div>
-      <h1 class="hero-title" aria-label="Burası senin alanın.">
-        <span class="hero-word" style="animation-delay: 0.25s">Burası</span>
-        <span class="hero-word" style="animation-delay: 0.45s">senin</span>
-        <span class="hero-word" style="animation-delay: 0.65s">alanın.</span>
-      </h1>
-      <p class="hero-subtitle">
-        Hiçbir şeyi anlatmak, açıklamak ya da toparlamak zorunda değilsin. Sadece nasıl hissediyorsan öyle kal.
-      </p>
-
-      <a href="#bugun-nasil" class="scroll-indicator" aria-label="Aşağı kaydır">
-        <span>Aşağı in</span>
-        <span class="scroll-arrow-wrap">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 5v14M5 12l7 7 7-7"/>
-          </svg>
-        </span>
-      </a>
-    </section>
-
-    <!-- Bölüm 1: Bugün Nasıl? -->
-    <section id="bugun-nasil">
-      <div class="section-header reveal">
-        <span class="section-eyebrow">Bölüm 1</span>
-        <h2 class="section-title">Bugün Nasıl?</h2>
-        <p class="section-desc">
-          Sana en yakın geleni seçebilirsin. Cevap vermek ya da devamını getirmek zorunda değilsin.
+  <!-- TAB 1: ANA SAYFA -->
+  <div class="tab-view active" id="homeView">
+    <main>
+      <!-- Hero -->
+      <section class="hero" id="hero">
+        <div class="hero-badge">Sakin · Baskısız · Güvenli</div>
+        <h1 class="hero-title" aria-label="Burası senin alanın.">
+          <span class="hero-word" style="animation-delay: 0.25s">Burası</span>
+          <span class="hero-word" style="animation-delay: 0.45s">senin</span>
+          <span class="hero-word" style="animation-delay: 0.65s">alanın.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Hiçbir şeyi anlatmak, açıklamak ya da toparlamak zorunda değilsin. Sadece nasıl hissediyorsan öyle kal.
         </p>
-      </div>
 
-      <div class="mood-grid" id="moodGrid">
-        <button type="button" class="mood-card reveal reveal-delay-1"
-          data-mood="Bugün hiç konuşacak halim yok."
-          data-reply="Anlaşıldı. Hiçbir şey yazmak zorunda değilsin, sessiz kalman tamamen normal.">
-          <span>Bugün hiç konuşacak halim yok.</span>
-          <span class="mood-indicator" aria-hidden="true"></span>
-        </button>
+        <a href="#bugun-nasil" class="scroll-indicator" aria-label="Aşağı kaydır">
+          <span>Aşağı in</span>
+          <span class="scroll-arrow-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+          </span>
+        </a>
+      </section>
 
-        <button type="button" class="mood-card reveal reveal-delay-2"
-          data-mood="Kafam çok dolu, sadece yanımda olduğunu bilmek istiyorum."
-          data-reply="Buradayım. Açıklama yapmana gerek yok, yalnız değilsin.">
-          <span>Kafam çok dolu, sadece yanımda olduğunu bilmek istiyorum.</span>
-          <span class="mood-indicator" aria-hidden="true"></span>
-        </button>
+      <!-- Bölüm 1: Bugün Nasıl? -->
+      <section id="bugun-nasil">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Bölüm 1</span>
+          <h2 class="section-title">Bugün Nasıl?</h2>
+          <p class="section-desc">
+            Sana en yakın geleni seçebilirsin. Cevap vermek ya da devamını getirmek zorunda değilsin.
+          </p>
+        </div>
 
-        <button type="button" class="mood-card reveal reveal-delay-3"
-          data-mood="Evdekilerle / ailemle ilgili şeyler beni çok yordu."
-          data-reply="Çok ağır geldiğini biliyorum. Şu an sadece dinlenmeye odaklan, kimseye bir şey borçlu değilsin.">
-          <span>Evdekilerle / ailemle ilgili şeyler beni çok yordu.</span>
-          <span class="mood-indicator" aria-hidden="true"></span>
-        </button>
+        <div class="mood-grid" id="moodGrid">
+          <button type="button" class="mood-card reveal reveal-delay-1"
+            data-mood="Bugün hiç konuşacak halim yok."
+            data-reply="Anlaşıldı. Hiçbir şey yazmak zorunda değilsin, sessiz kalman tamamen normal.">
+            <span>Bugün hiç konuşacak halim yok.</span>
+            <span class="mood-indicator" aria-hidden="true"></span>
+          </button>
 
-        <button type="button" class="mood-card reveal reveal-delay-4"
-          data-mood="Anlatmak istiyorum ama nereden başlayacağımı bilmiyorum."
-          data-reply="Tek bir kelime bile yeter, yarım bırakabilirsin. Hazır olduğunda ben buradayım.">
-          <span>Anlatmak istiyorum ama nereden başlayacağımı bilmiyorum.</span>
-          <span class="mood-indicator" aria-hidden="true"></span>
-        </button>
+          <button type="button" class="mood-card reveal reveal-delay-2"
+            data-mood="Kafam çok dolu, sadece yanımda olduğunu bilmek istiyorum."
+            data-reply="Buradayım. Açıklama yapmana gerek yok, yalnız değilsin.">
+            <span>Kafam çok dolu, sadece yanımda olduğunu bilmek istiyorum.</span>
+            <span class="mood-indicator" aria-hidden="true"></span>
+          </button>
 
-        <button type="button" class="mood-card reveal reveal-delay-5"
-          data-mood="Bugün biraz daha iyiyim."
-          data-reply="Bunu bilmek güzel. Kendini hiç zorlamadan gününe devam et.">
-          <span>Bugün biraz daha iyiyim.</span>
-          <span class="mood-indicator" aria-hidden="true"></span>
-        </button>
-      </div>
+          <button type="button" class="mood-card reveal reveal-delay-3"
+            data-mood="Evdekilerle / ailemle ilgili şeyler beni çok yordu."
+            data-reply="Çok ağır geldiğini biliyorum. Şu an sadece dinlenmeye odaklan, kimseye bir şey borçlu değilsin.">
+            <span>Evdekilerle / ailemle ilgili şeyler beni çok yordu.</span>
+            <span class="mood-indicator" aria-hidden="true"></span>
+          </button>
 
-      <div class="mood-response-wrap" id="moodResponseWrap" aria-live="polite">
-        <div class="mood-response-inner">
-          <div class="mood-response-box">
-            <p class="mood-reply-text" id="moodReplyText"></p>
-            <div class="mood-actions">
-              <button type="button" class="btn btn-primary" id="sendMoodBtn">
-                <span>Bunu sana ilet</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
-                </svg>
-              </button>
-              <div class="confirm-pill" id="moodConfirmPill">
-                <span class="confirm-check">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20 6L9 17l-5-5"/>
+          <button type="button" class="mood-card reveal reveal-delay-4"
+            data-mood="Anlatmak istiyorum ama nereden başlayacağımı bilmiyorum."
+            data-reply="Tek bir kelime bile yeter, yarım bırakabilirsin. Hazır olduğunda ben buradayım.">
+            <span>Anlatmak istiyorum ama nereden başlayacağımı bilmiyorum.</span>
+            <span class="mood-indicator" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" class="mood-card reveal reveal-delay-5"
+            data-mood="Bugün biraz daha iyiyim."
+            data-reply="Bunu bilmek güzel. Kendini hiç zorlamadan gününe devam et.">
+            <span>Bugün biraz daha iyiyim.</span>
+            <span class="mood-indicator" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="mood-response-wrap" id="moodResponseWrap" aria-live="polite">
+          <div class="mood-response-inner">
+            <div class="mood-response-box">
+              <p class="mood-reply-text" id="moodReplyText"></p>
+              <div class="mood-actions">
+                <button type="button" class="btn btn-primary" id="sendMoodBtn">
+                  <span>Bunu sana ilet</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
                   </svg>
-                </span>
-                <span id="moodConfirmText">Sessizce iletildi.</span>
+                </button>
+                <div class="confirm-pill" id="moodConfirmPill">
+                  <span class="confirm-check">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 6L9 17l-5-5"/>
+                    </svg>
+                  </span>
+                  <span id="moodConfirmText">Sessizce iletildi.</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Bölüm 2: İçimden Geçenler -->
-    <section id="icimden-gecenler">
-      <div class="section-header reveal">
-        <span class="section-eyebrow">Bölüm 2</span>
-        <h2 class="section-title">İçimden Geçenler</h2>
-        <p class="section-desc">
-          Cümle kurmak zorunda değilsin. Aklından geçen tek bir kelimeyi, yarım kalmış bir hissi ya da sadece bugünün tarihini bırakabilirsin.
-        </p>
-      </div>
-
-      <div class="glass-panel notebook-card reveal">
-        <div class="textarea-stage" id="textareaStage">
-          <textarea
-            id="notebookInput"
-            class="notebook-textarea"
-            placeholder="Buraya sadece içinden ne geçiyorsa onu yazabilirsin..."
-            aria-label="İçimden geçenler not alanı"
-          ></textarea>
-          <div class="dissolve-overlay" id="dissolveOverlay" aria-hidden="true"></div>
+      <!-- Bölüm 2: İçimden Geçenler -->
+      <section id="icimden-gecenler">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Bölüm 2</span>
+          <h2 class="section-title">İçimden Geçenler</h2>
+          <p class="section-desc">
+            Cümle kurmak zorunda değilsin. Aklından geçen tek bir kelimeyi, yarım kalmış bir hissi ya da sadece bugünün tarihini bırakabilirsin.
+          </p>
         </div>
 
-        <div class="notebook-actions">
-          <div class="notebook-btn-group">
+        <div class="glass-panel notebook-card reveal">
+          <div class="textarea-stage">
+            <textarea
+              id="notebookInput"
+              class="notebook-textarea"
+              placeholder="Buraya sadece içinden ne geçiyorsa onu yazabilirsin..."
+              aria-label="İçimden geçenler not alanı"
+            ></textarea>
+            <div class="dissolve-overlay" id="dissolveOverlay" aria-hidden="true"></div>
+          </div>
+
+          <div class="notebook-actions">
             <button type="button" class="btn btn-primary" id="sendNoteBtn">
               <span>Bana Gönder</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1559,215 +1896,375 @@
               <span>Sadece İçimi Döktüm (Sil)</span>
             </button>
           </div>
+
+          <p class="notebook-feedback" id="notebookFeedback" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- Bölüm 3: Sakinleş (Nefes Oyunu / Sakinlik Akışı) -->
+      <section id="sakinles">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Bölüm 3 · Nefes Oyunu</span>
+          <h2 class="section-title">Sakinleş</h2>
+          <p class="section-desc">
+            Şu an geçmişi de yarını da düşünme. Sadece önümüzdeki birkaç saniye buradasın ve güvendesin. İstersen sadece izle, istersen küreye basılı tutarak ritme eşlik et.
+          </p>
         </div>
 
-        <p class="notebook-feedback" id="notebookFeedback" aria-live="polite"></p>
-      </div>
-    </section>
+        <div class="glass-panel breathe-panel reveal">
+          <div class="breathe-stats">
+            <div class="stat-chip">Sakinlik Puanı: <strong id="calmScoreEl">0</strong></div>
+            <div class="stat-chip">Odak Serisi: <strong id="calmStreakEl">0</strong></div>
+            <div class="stat-chip">Tamamlanan Tur: <strong id="calmRoundsEl">0</strong></div>
+          </div>
 
-    <!-- Bölüm 3: Sakinleş (Nefes Oyunu / Sakinlik Akışı) -->
-    <section id="sakinles">
-      <div class="section-header reveal">
-        <span class="section-eyebrow">Bölüm 3 · Nefes Oyunu</span>
-        <h2 class="section-title">Sakinleş</h2>
-        <p class="section-desc">
-          Şu an geçmişi de yarını da düşünme. Sadece önümüzdeki birkaç saniye buradasın ve güvendesin. İstersen sadece izle, istersen küreye basılı tutarak ritme eşlik et.
-        </p>
-      </div>
+          <div class="breathe-phase-pills" aria-hidden="true">
+            <span class="phase-pill active" data-phase="inhale">Nefes Al · 4s</span>
+            <span class="phase-pill" data-phase="hold">Tut · 4s</span>
+            <span class="phase-pill" data-phase="exhale">Bırak · 4s</span>
+          </div>
 
-      <div class="glass-panel breathe-panel reveal">
-        <div class="breathe-stats">
-          <div class="stat-chip">Sakinlik Puanı: <strong id="calmScoreEl">0</strong></div>
-          <div class="stat-chip">Odak Serisi: <strong id="calmStreakEl">0</strong></div>
-          <div class="stat-chip">Tamamlanan Tur: <strong id="calmRoundsEl">0</strong></div>
-        </div>
-
-        <div class="breathe-phase-pills" aria-hidden="true">
-          <span class="phase-pill active" data-phase="inhale">Nefes Al · 4s</span>
-          <span class="phase-pill" data-phase="hold">Tut · 4s</span>
-          <span class="phase-pill" data-phase="exhale">Bırak · 4s</span>
-        </div>
-
-        <div class="breathe-stage inhale" id="breatheStage">
-          <svg class="breathe-progress-svg" viewBox="0 0 290 290" aria-hidden="true">
-            <defs>
-              <linearGradient id="calmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#9bd6ff" />
-                <stop offset="100%" stop-color="#60a5fa" />
-              </linearGradient>
-            </defs>
-            <circle class="progress-track" cx="145" cy="145" r="124" />
-            <circle class="progress-arc" id="breatheArc" cx="145" cy="145" r="124" />
-          </svg>
-
-          <div class="water-ripple" aria-hidden="true"></div>
-          <div class="water-ripple delay" aria-hidden="true"></div>
-          <div class="halo-ring r1" aria-hidden="true"></div>
-          <div class="halo-ring r2" aria-hidden="true"></div>
-          <div class="halo-ring r3" aria-hidden="true"></div>
-
-          <button type="button" class="breathe-core" id="breatheCoreBtn" aria-label="Nefes oyunu küresi: Nefes alırken ve tutarken basılı tut, verirken bırak">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(238,246,255,0.92)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22c4.97 0 9-4.03 9-9 0-4.97-9-11-9-11S3 8.03 3 13c0 4.97 4.03 9 9 9z"/>
+          <div class="breathe-stage inhale" id="breatheStage">
+            <svg class="breathe-progress-svg" viewBox="0 0 280 280" aria-hidden="true">
+              <defs>
+                <linearGradient id="calmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#9bd6ff" />
+                  <stop offset="100%" stop-color="#60a5fa" />
+                </linearGradient>
+              </defs>
+              <circle class="progress-track" cx="140" cy="140" r="120" />
+              <circle class="progress-arc" id="breatheArc" cx="140" cy="140" r="120" />
             </svg>
-            <span class="core-action-hint" id="coreActionHint">Basılı Tut</span>
-          </button>
+
+            <div class="water-ripple" aria-hidden="true"></div>
+            <div class="water-ripple delay" aria-hidden="true"></div>
+            <div class="halo-ring r1" aria-hidden="true"></div>
+            <div class="halo-ring r2" aria-hidden="true"></div>
+            <div class="halo-ring r3" aria-hidden="true"></div>
+
+            <button type="button" class="breathe-core" id="breatheCoreBtn" aria-label="Nefes oyunu küresi">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(238,246,255,0.92)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22c4.97 0 9-4.03 9-9 0-4.97-9-11-9-11S3 8.03 3 13c0 4.97 4.03 9 9 9z"/>
+              </svg>
+              <span class="core-action-hint" id="coreActionHint">Basılı Tut</span>
+            </button>
+          </div>
+
+          <p class="breathe-label" id="breatheLabel">Derin bir nefes al... (4)</p>
+          <p class="breathe-guide" id="breatheGuide">Küreye basılı tutarak nefesi içine çekebilir veya sadece izleyebilirsin.</p>
+
+          <div>
+            <button type="button" class="btn btn-ghost" id="breatheToggleBtn">Duraklat</button>
+          </div>
+
+          <p class="breathe-reward-toast" id="breatheRewardToast" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- Bölüm 4: Küçük Hatırlatmalar -->
+      <section id="hatirlatmalar">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Bölüm 4</span>
+          <h2 class="section-title">Küçük Hatırlatmalar</h2>
         </div>
 
-        <p class="breathe-label" id="breatheLabel">Derin bir nefes al... (4)</p>
-        <p class="breathe-guide" id="breatheGuide">Küreye basılı tutarak nefesi içine çekebilir veya sadece izleyebilirsin.</p>
+        <div class="reminder-card-wrap reveal">
+          <div class="glass-panel reminder-card" id="reminderCard">
+            <div class="reminder-quote-mark" aria-hidden="true">“</div>
+            <p class="reminder-text" id="reminderText">Beraber atlatacağız, tek başına taşımak zorunda değilsin.</p>
+            <button type="button" class="btn btn-ghost" id="nextReminderBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+                <path d="M21 3v6h-6"/>
+              </svg>
+              <span>Başka bir not göster</span>
+            </button>
+          </div>
+        </div>
+      </section>
 
-        <div class="breathe-controls">
-          <button type="button" class="btn btn-ghost" id="breatheToggleBtn">Duraklat</button>
+      <!-- Bölüm 5: Kalpli Mektup Kartları -->
+      <section id="mektuplar">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Bölüm 5</span>
+          <h2 class="section-title">Kötü Hissettiğinde Birine Dokun</h2>
+          <p class="section-desc">
+            Hangi zarf sana sesleniyorsa ona dokun. Her açışında senin için hazırlanmış yeni bir mektup çıkar.
+          </p>
         </div>
 
-        <p class="breathe-reward-toast" id="breatheRewardToast" aria-live="polite"></p>
-      </div>
-    </section>
-
-    <!-- Bölüm 4: Küçük Hatırlatmalar -->
-    <section id="hatirlatmalar">
-      <div class="section-header reveal">
-        <span class="section-eyebrow">Bölüm 4</span>
-        <h2 class="section-title">Küçük Hatırlatmalar</h2>
-      </div>
-
-      <div class="reminder-card-wrap reveal">
-        <div class="glass-panel reminder-card" id="reminderCard">
-          <div class="reminder-quote-mark" aria-hidden="true">“</div>
-          <p class="reminder-text" id="reminderText">Beraber atlatacağız, tek başına taşımak zorunda değilsin.</p>
-          <button type="button" class="btn btn-ghost" id="nextReminderBtn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
-              <path d="M21 3v6h-6"/>
-            </svg>
-            <span>Başka bir not göster</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bölüm 5: Kötü Hissettiğinde Birine Dokun -->
-    <section id="mektuplar">
-      <div class="section-header reveal">
-        <span class="section-eyebrow">Bölüm 5</span>
-        <h2 class="section-title">Kötü Hissettiğinde Birine Dokun</h2>
-        <p class="section-desc">
-          Hangi zarf sana sesleniyorsa ona dokun. Her açışında senin için hazırlanmış yeni bir mektup çıkar.
-        </p>
-      </div>
-
-      <div class="envelopes-grid">
-        <div class="envelope-slot reveal reveal-delay-1" data-envelope data-key="yalniz">
-          <div class="envelope-box" role="button" tabindex="0" aria-expanded="false" aria-label="Yalnız hissediyorsan aç mektup zarfı">
-            <div class="envelope-back"></div>
-            <div class="envelope-letter">
-              <span class="letter-tag">Yalnız hissediyorsan</span>
-              <p class="letter-message"></p>
-              <button type="button" class="letter-redraw-btn">Başka bir mektup çek</button>
+        <div class="envelopes-grid">
+          <div class="envelope-slot reveal reveal-delay-1" data-envelope data-key="yalniz">
+            <div class="envelope-box" role="button" tabindex="0" aria-expanded="false" aria-label="Yalnız hissediyorsan aç mektup zarfı">
+              <div class="envelope-back"></div>
+              <div class="envelope-letter">
+                <span class="letter-tag">Yalnız hissediyorsan</span>
+                <p class="letter-message"></p>
+                <button type="button" class="letter-redraw-btn">Başka bir mektup çek</button>
+              </div>
+              <div class="envelope-front">
+                <div class="envelope-front-left"></div>
+                <div class="envelope-front-right"></div>
+                <div class="envelope-front-bottom"></div>
+              </div>
+              <p class="envelope-prompt-label">Yalnız hissediyorsan aç</p>
+              <span class="envelope-hint">Dokun ve aç</span>
+              <div class="envelope-flap-wrap">
+                <div class="envelope-flap"></div>
+                <div class="heart-seal" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#fff5f8"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </div>
+              </div>
             </div>
-            <div class="envelope-front">
-              <div class="envelope-front-left"></div>
-              <div class="envelope-front-right"></div>
-              <div class="envelope-front-bottom"></div>
+          </div>
+
+          <div class="envelope-slot reveal reveal-delay-2" data-envelope data-key="bunaldın">
+            <div class="envelope-box" role="button" tabindex="0" aria-expanded="false" aria-label="Çok bunaldıysan aç mektup zarfı">
+              <div class="envelope-back"></div>
+              <div class="envelope-letter">
+                <span class="letter-tag">Çok bunaldıysan</span>
+                <p class="letter-message"></p>
+                <button type="button" class="letter-redraw-btn">Başka bir mektup çek</button>
+              </div>
+              <div class="envelope-front">
+                <div class="envelope-front-left"></div>
+                <div class="envelope-front-right"></div>
+                <div class="envelope-front-bottom"></div>
+              </div>
+              <p class="envelope-prompt-label">Çok bunaldıysan aç</p>
+              <span class="envelope-hint">Dokun ve aç</span>
+              <div class="envelope-flap-wrap">
+                <div class="envelope-flap"></div>
+                <div class="heart-seal" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#fff5f8"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </div>
+              </div>
             </div>
-            <p class="envelope-prompt-label">Yalnız hissediyorsan aç</p>
-            <span class="envelope-hint">Dokun ve aç</span>
-            <div class="envelope-flap-wrap">
-              <div class="envelope-flap"></div>
-              <div class="heart-seal" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="#fff5f8">
-                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                </svg>
+          </div>
+
+          <div class="envelope-slot reveal reveal-delay-3" data-envelope data-key="suclama">
+            <div class="envelope-box" role="button" tabindex="0" aria-expanded="false" aria-label="Kendini suçluyorsan aç mektup zarfı">
+              <div class="envelope-back"></div>
+              <div class="envelope-letter">
+                <span class="letter-tag">Kendini suçluyorsan</span>
+                <p class="letter-message"></p>
+                <button type="button" class="letter-redraw-btn">Başka bir mektup çek</button>
+              </div>
+              <div class="envelope-front">
+                <div class="envelope-front-left"></div>
+                <div class="envelope-front-right"></div>
+                <div class="envelope-front-bottom"></div>
+              </div>
+              <p class="envelope-prompt-label">Kendini suçluyorsan aç</p>
+              <span class="envelope-hint">Dokun ve aç</span>
+              <div class="envelope-flap-wrap">
+                <div class="envelope-flap"></div>
+                <div class="heart-seal" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#fff5f8"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="envelope-slot reveal reveal-delay-4" data-envelope data-key="duymak">
+            <div class="envelope-box" role="button" tabindex="0" aria-expanded="false" aria-label="Duymaya ihtiyacın varsa aç mektup zarfı">
+              <div class="envelope-back"></div>
+              <div class="envelope-letter">
+                <span class="letter-tag">Duymaya ihtiyacın varsa</span>
+                <p class="letter-message"></p>
+                <button type="button" class="letter-redraw-btn">Başka bir mektup çek</button>
+              </div>
+              <div class="envelope-front">
+                <div class="envelope-front-left"></div>
+                <div class="envelope-front-right"></div>
+                <div class="envelope-front-bottom"></div>
+              </div>
+              <p class="envelope-prompt-label">Duymaya ihtiyacın varsa aç</p>
+              <span class="envelope-hint">Dokun ve aç</span>
+              <div class="envelope-flap-wrap">
+                <div class="envelope-flap"></div>
+                <div class="heart-seal" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#fff5f8"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </div>
               </div>
             </div>
           </div>
         </div>
+      </section>
 
-        <div class="envelope-slot reveal reveal-delay-2" data-envelope data-key="bunaldın">
-          <div class="envelope-box" role="button" tabindex="0" aria-expanded="false" aria-label="Çok bunaldıysan aç mektup zarfı">
-            <div class="envelope-back"></div>
-            <div class="envelope-letter">
-              <span class="letter-tag">Çok bunaldıysan</span>
-              <p class="letter-message"></p>
-              <button type="button" class="letter-redraw-btn">Başka bir mektup çek</button>
+      <!-- Bölüm 6: 4 Aşamalı Onaylı İlişki Zarfı + "Sen Ne Düşünüyorsun?" -->
+      <section id="iliski-mektubu">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">En Alttaki Mühürlü Zarf</span>
+          <h2 class="section-title">Sana Dair Net Düşüncem</h2>
+        </div>
+
+        <div class="rel-envelope-card reveal" id="relEnvelopeCard">
+          <div class="rel-sealed-trigger" id="relSealedTrigger" role="button" tabindex="0" aria-label="İlişki mektubu zarfını aç">
+            <div class="rel-wax-seal" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="M22 6l-10 7L2 6"/>
+              </svg>
             </div>
-            <div class="envelope-front">
-              <div class="envelope-front-left"></div>
-              <div class="envelope-front-right"></div>
-              <div class="envelope-front-bottom"></div>
+            <p class="rel-warning-quote">
+              Bu sana karşı en net ilişki görüşüm. Şu an okuma bence, istediğin zaman oku.
+            </p>
+            <span class="btn btn-ghost">Zarfı Açmayı Dene</span>
+          </div>
+
+          <div class="rel-letter-body" id="relLetterBody">
+            <div class="rel-letter-header">
+              <span class="rel-letter-badge" id="relLetterFromBadge">Enes'in Net Düşüncesi</span>
+              <button type="button" class="btn btn-ghost" id="closeRelLetterBtn" style="padding: 6px 14px; font-size: 0.8rem;">Zarfı Kapat</button>
             </div>
-            <p class="envelope-prompt-label">Çok bunaldıysan aç</p>
-            <span class="envelope-hint">Dokun ve aç</span>
-            <div class="envelope-flap-wrap">
-              <div class="envelope-flap"></div>
-              <div class="heart-seal" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="#fff5f8">
-                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                </svg>
-              </div>
-            </div>
+            <div class="rel-letter-text" id="relLetterText"></div>
           </div>
         </div>
 
-        <div class="envelope-slot reveal reveal-delay-3" data-envelope data-key="suclama">
-          <div class="envelope-box" role="button" tabindex="0" aria-expanded="false" aria-label="Kendini suçluyorsan aç mektup zarfı">
-            <div class="envelope-back"></div>
-            <div class="envelope-letter">
-              <span class="letter-tag">Kendini suçluyorsan</span>
-              <p class="letter-message"></p>
-              <button type="button" class="letter-redraw-btn">Başka bir mektup çek</button>
+        <!-- Sen ne düşünüyorsun? -->
+        <div class="glass-panel rel-reply-card reveal">
+          <h3 class="rel-reply-title">Sen ne düşünüyorsun?</h3>
+          <p class="rel-reply-sub">
+            İçinden geçenleri yazabilir, gönderebilir ya da yalnızca buraya döküp silebilirsin. Hiçbir cevap zorunluluğun yok.
+          </p>
+
+          <div class="textarea-stage">
+            <textarea
+              id="relReplyInput"
+              class="notebook-textarea"
+              placeholder="Aklından geçenleri buraya yazabilirsin..."
+              aria-label="Sen ne düşünüyorsun yanıt alanı"
+            ></textarea>
+            <div class="dissolve-overlay" id="relDissolveOverlay" aria-hidden="true"></div>
+          </div>
+
+          <div class="notebook-actions">
+            <button type="button" class="btn btn-primary" id="sendRelReplyBtn">
+              <span>Bana Gönder</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+              </svg>
+            </button>
+
+            <button type="button" class="btn btn-ghost" id="releaseRelReplyBtn">
+              <span>Sadece İçimi Döktüm (Sil)</span>
+            </button>
+          </div>
+
+          <p class="notebook-feedback" id="relReplyFeedback" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="reveal">
+      <p class="footer-note">İstediğin an sayfayı kapatabilirsin. Hiçbir şey yarım kalmış sayılmaz.</p>
+    </footer>
+  </div>
+
+  <!-- TAB 2: YAZIŞ (Gerçek Zamanlı Mesajlaşma) -->
+  <div class="tab-view" id="chatView">
+    <div class="chat-container">
+      <div class="glass-panel chat-shell">
+        <div class="chat-header">
+          <div class="chat-peer-info">
+            <div class="peer-avatar" id="peerAvatar">E</div>
+            <div>
+              <div class="peer-name" id="chatPeerName">Enes</div>
+              <div class="peer-status">Canlı · Metin, ses, fotoğraf ve video</div>
             </div>
-            <div class="envelope-front">
-              <div class="envelope-front-left"></div>
-              <div class="envelope-front-right"></div>
-              <div class="envelope-front-bottom"></div>
-            </div>
-            <p class="envelope-prompt-label">Kendini suçluyorsan aç</p>
-            <span class="envelope-hint">Dokun ve aç</span>
-            <div class="envelope-flap-wrap">
-              <div class="envelope-flap"></div>
-              <div class="heart-seal" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="#fff5f8">
-                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                </svg>
-              </div>
-            </div>
+          </div>
+          <button type="button" class="btn btn-ghost" id="backToHomeBtn" style="padding: 7px 14px; font-size: 0.8rem;">Ana Sayfa</button>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+          <div class="empty-state" style="text-align:center; padding:40px 16px; color:var(--text-muted); font-size:0.9rem;">
+            Henüz bir mesaj yok. Ne zaman istersen tek bir kelime bile bırakabilirsin.
           </div>
         </div>
 
-        <div class="envelope-slot reveal reveal-delay-4" data-envelope data-key="duymak">
-          <div class="envelope-box" role="button" tabindex="0" aria-expanded="false" aria-label="Duymaya ihtiyacın varsa aç mektup zarfı">
-            <div class="envelope-back"></div>
-            <div class="envelope-letter">
-              <span class="letter-tag">Duymaya ihtiyacın varsa</span>
-              <p class="letter-message"></p>
-              <button type="button" class="letter-redraw-btn">Başka bir mektup çek</button>
-            </div>
-            <div class="envelope-front">
-              <div class="envelope-front-left"></div>
-              <div class="envelope-front-right"></div>
-              <div class="envelope-front-bottom"></div>
-            </div>
-            <p class="envelope-prompt-label">Duymaya ihtiyacın varsa aç</p>
-            <span class="envelope-hint">Dokun ve aç</span>
-            <div class="envelope-flap-wrap">
-              <div class="envelope-flap"></div>
-              <div class="heart-seal" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="#fff5f8">
-                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                </svg>
-              </div>
+        <div class="chat-composer">
+          <div class="recording-bar" id="recordingBar">
+            <span class="rec-indicator">
+              <span class="rec-dot"></span>
+              <span>Ses kaydediliyor... <strong id="recTimerText">00:00</strong></span>
+            </span>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-ghost" id="cancelRecBtn" style="padding:5px 12px; font-size:0.78rem;">İptal</button>
+              <button type="button" class="btn btn-primary" id="stopSendRecBtn" style="padding:5px 12px; font-size:0.78rem;">Durdur ve Gönder</button>
             </div>
           </div>
+
+          <div class="composer-row">
+            <input type="file" id="photoInput" accept="image/*" hidden />
+            <input type="file" id="videoInput" accept="video/*" hidden />
+
+            <button type="button" class="icon-btn" id="pickPhotoBtn" title="Fotoğraf gönder" aria-label="Fotoğraf gönder">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+            </button>
+
+            <button type="button" class="icon-btn" id="pickVideoBtn" title="Video gönder" aria-label="Video gönder">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="23 7 16 12 23 17 23 7"/>
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+              </svg>
+            </button>
+
+            <button type="button" class="icon-btn" id="recordVoiceBtn" title="Sesli mesaj kaydet" aria-label="Sesli mesaj kaydet">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="23"/>
+                <line x1="8" y1="23" x2="16" y2="23"/>
+              </svg>
+            </button>
+
+            <textarea
+              id="chatTextInput"
+              class="chat-input"
+              rows="1"
+              placeholder="Buraya yazabilirsin..."
+              aria-label="Mesaj yaz"
+            ></textarea>
+
+            <button type="button" class="send-circle-btn" id="sendChatTextBtn" title="Gönder" aria-label="Mesaj gönder">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="chat-status-line" id="chatStatusLine" aria-live="polite"></div>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </div>
 
-  <footer class="reveal">
-    <p class="footer-note">İstediğin an sayfayı kapatabilirsin. Hiçbir şey yarım kalmış sayılmaz.</p>
-  </footer>
+  <!-- 4-Step Relationship Envelope Confirmation Modal -->
+  <div class="modal-backdrop" id="relModal" role="dialog" aria-modal="true" aria-labelledby="relModalQuestion">
+    <div class="modal-card">
+      <div class="step-dots" id="relStepDots">
+        <span class="step-dot active"></span>
+        <span class="step-dot"></span>
+        <span class="step-dot"></span>
+        <span class="step-dot"></span>
+      </div>
+      <div class="modal-step-label" id="relModalStepLabel">1. Onay Adımı</div>
+      <p class="modal-question" id="relModalQuestion"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="relCancelStepBtn">Vazgeç</button>
+        <button type="button" class="btn btn-primary" id="relNextStepBtn">Devam Et / Eminim</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <img id="lightboxImg" src="" alt="Büyütülmüş fotoğraf" />
+  </div>
 
   <!-- Firebase Compat SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -1787,13 +2284,20 @@
 
     let db = null;
     try {
-      if (!firebase.apps.length) {
-        firebase.initializeApp(firebaseConfig);
-      }
+      if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
       db = firebase.database();
     } catch (err) {
       console.error("Firebase başlatılamadı:", err);
     }
+
+    // Customizable Identity & Tab Names (Synced with Firebase ayarlar/isimler)
+    const identity = {
+      kullaniciAdi: "Sude",
+      yoneticiAdi: "Enes",
+      sekmeAdi: "Yazış"
+    };
+
+    const DEFAULT_REL_LETTER = `Şu an üzerinde hiçbir baskı olmadan, benden bir karar ya da cevap beklememiş gibi okuyabilirsin.\n\nHayatın ve evdeki durumların sana ne kadar ağır geldiğini biliyorum. Seninle ilgili düşüncem çok net: Ben seni olduğun halinle, sessizliğinle, yorgunluğunla seviyorum ve yanında kalmak istiyorum. Zor zamanlarında senden kaçmak değil, yükünü hafifletecek sakin bir liman olmak istiyorum.\n\nNe zaman hazır olursan, nasıl istersen; acelemiz yok.`;
 
     function formatTurkishDateTime(date = new Date()) {
       return new Intl.DateTimeFormat("tr-TR", {
@@ -1806,6 +2310,11 @@
       }).format(date);
     }
 
+    function formatShortTime(ts) {
+      const d = typeof ts === "number" ? new Date(ts) : new Date();
+      return new Intl.DateTimeFormat("tr-TR", { hour: "2-digit", minute: "2-digit" }).format(d);
+    }
+
     function logEvent(tur, baslik, detay, extra = {}) {
       if (!db) return Promise.resolve();
       const now = new Date();
@@ -1813,12 +2322,52 @@
         tur,
         baslik,
         detay,
+        kullanici: identity.kullaniciAdi,
         tarih: formatTurkishDateTime(now),
         zamanDamgasi: now.toISOString(),
         timestamp: firebase.database.ServerValue.TIMESTAMP,
         ...extra
       }).catch(err => console.error("Etkinlik kaydı başarısız:", err));
     }
+
+    // Sync identity settings live
+    const currentUserNameDisplay = document.getElementById("currentUserNameDisplay");
+    const chatPeerName = document.getElementById("chatPeerName");
+    const peerAvatar = document.getElementById("peerAvatar");
+    const chatTabLabel = document.getElementById("chatTabLabel");
+    const relLetterFromBadge = document.getElementById("relLetterFromBadge");
+    const userNameChip = document.getElementById("userNameChip");
+
+    function applyIdentityUI() {
+      currentUserNameDisplay.textContent = identity.kullaniciAdi;
+      chatPeerName.textContent = identity.yoneticiAdi;
+      peerAvatar.textContent = (identity.yoneticiAdi || "E").charAt(0).toUpperCase();
+      chatTabLabel.textContent = identity.sekmeAdi || "Yazış";
+      relLetterFromBadge.textContent = `${identity.yoneticiAdi}'in Net Düşüncesi`;
+    }
+
+    if (db) {
+      db.ref("ayarlar/isimler").on("value", (snap) => {
+        const val = snap.val();
+        if (val) {
+          if (val.kullaniciAdi) identity.kullaniciAdi = val.kullaniciAdi;
+          if (val.yoneticiAdi) identity.yoneticiAdi = val.yoneticiAdi;
+          if (val.sekmeAdi) identity.sekmeAdi = val.sekmeAdi;
+          applyIdentityUI();
+        }
+      });
+    }
+
+    userNameChip.addEventListener("click", () => {
+      const next = prompt("Görünecek ismin:", identity.kullaniciAdi);
+      if (next && next.trim()) {
+        identity.kullaniciAdi = next.trim();
+        applyIdentityUI();
+        if (db) {
+          db.ref("ayarlar/isimler/kullaniciAdi").set(identity.kullaniciAdi);
+        }
+      }
+    });
 
     // ---------------------------------------------------------
     // Gentle Floating Particles Canvas
@@ -1838,7 +2387,7 @@
       }
 
       function createParticles() {
-        const count = Math.min(48, Math.max(22, Math.floor((width * height) / 28000)));
+        const count = Math.min(44, Math.max(20, Math.floor((width * height) / 30000)));
         particles = Array.from({ length: count }, () => ({
           x: Math.random() * width,
           y: Math.random() * height,
@@ -1875,29 +2424,124 @@
     })();
 
     // ---------------------------------------------------------
-    // Top Nav & Scroll Reveal
+    // Top Tab Switcher ("Senin Alanın" <-> "Yazış")
     // ---------------------------------------------------------
+    const tabHomeBtn = document.getElementById("tabHomeBtn");
+    const tabChatBtn = document.getElementById("tabChatBtn");
+    const brandHomeBtn = document.getElementById("brandHomeBtn");
+    const backToHomeBtn = document.getElementById("backToHomeBtn");
+    const homeView = document.getElementById("homeView");
+    const chatView = document.getElementById("chatView");
+    const subNav = document.getElementById("subNav");
+    const chatUnreadDot = document.getElementById("chatUnreadDot");
+    const whisperLayer = document.getElementById("whisperLayer");
+
+    let activeTab = "home";
+
+    function switchTab(target) {
+      activeTab = target;
+      const isHome = target === "home";
+      homeView.classList.toggle("active", isHome);
+      chatView.classList.toggle("active", !isHome);
+      tabHomeBtn.classList.toggle("active", isHome);
+      tabChatBtn.classList.toggle("active", !isHome);
+      tabHomeBtn.setAttribute("aria-selected", String(isHome));
+      tabChatBtn.setAttribute("aria-selected", String(!isHome));
+      subNav.classList.toggle("hidden", !isHome);
+      whisperLayer.style.display = isHome ? "block" : "none";
+
+      if (!isHome) {
+        chatUnreadDot.classList.remove("show");
+        window.scrollTo({ top: 0, behavior: "instant" });
+        const chatMessagesEl = document.getElementById("chatMessages");
+        setTimeout(() => {
+          chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+        }, 60);
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    tabHomeBtn.addEventListener("click", () => switchTab("home"));
+    brandHomeBtn.addEventListener("click", () => switchTab("home"));
+    backToHomeBtn.addEventListener("click", () => switchTab("home"));
+    tabChatBtn.addEventListener("click", () => switchTab("chat"));
+
+    // ---------------------------------------------------------
+    // Scroll Trust Whispers (Alternating Left / Right on Scroll)
+    // ---------------------------------------------------------
+    const trustMessages = [
+      "Bana dosdoğru konuşabilirsin.",
+      "Ne olursa olsun yanındayım.",
+      "Hep destekçinim.",
+      "Saklaman gereken bir şey yok, buradayım.",
+      "Kendi hızında kal, acelemiz yok.",
+      "Hiçbir şey için kendini suçlamak zorunda değilsin.",
+      "Sessiz kaldığında da aynı yerimde duruyorum."
+    ];
+
+    let lastWhisperScrollY = 0;
+    let whisperCounter = 0;
+    let activeWhisperEl = null;
+    let whisperHideTimeout = null;
+
+    function spawnTrustWhisper() {
+      if (activeTab !== "home") return;
+
+      if (activeWhisperEl) {
+        activeWhisperEl.classList.remove("visible");
+        const old = activeWhisperEl;
+        setTimeout(() => old.remove(), 700);
+      }
+      if (whisperHideTimeout) clearTimeout(whisperHideTimeout);
+
+      const text = trustMessages[whisperCounter % trustMessages.length];
+      const side = whisperCounter % 2 === 0 ? "side-left" : "side-right";
+      whisperCounter += 1;
+
+      const el = document.createElement("div");
+      el.className = `trust-whisper ${side}`;
+      el.textContent = text;
+      const topPercent = 24 + ((whisperCounter * 17) % 44);
+      el.style.top = `${topPercent}%`;
+
+      whisperLayer.appendChild(el);
+      activeWhisperEl = el;
+
+      requestAnimationFrame(() => {
+        el.classList.add("visible");
+      });
+
+      whisperHideTimeout = setTimeout(() => {
+        el.classList.remove("visible");
+        setTimeout(() => el.remove(), 900);
+        if (activeWhisperEl === el) activeWhisperEl = null;
+      }, 3600);
+    }
+
+    // Subnav highlight & Scroll Whisper Trigger
     const topNav = document.getElementById("topNav");
     const navLinks = Array.from(document.querySelectorAll(".nav-link"));
-    const observedSections = navLinks
-      .map(link => document.querySelector(link.getAttribute("href")))
-      .filter(Boolean);
+    const observedSections = navLinks.map(l => document.querySelector(l.getAttribute("href"))).filter(Boolean);
 
     window.addEventListener("scroll", () => {
       topNav.classList.toggle("scrolled", window.scrollY > 40);
+      if (activeTab === "home" && window.scrollY > 180) {
+        if (Math.abs(window.scrollY - lastWhisperScrollY) >= 420) {
+          lastWhisperScrollY = window.scrollY;
+          spawnTrustWhisper();
+        }
+      }
     }, { passive: true });
 
     const navObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           const id = "#" + entry.target.id;
-          navLinks.forEach(link => {
-            link.classList.toggle("active", link.getAttribute("href") === id);
-          });
+          navLinks.forEach(link => link.classList.toggle("active", link.getAttribute("href") === id));
         }
       });
     }, { rootMargin: "-40% 0px -45% 0px" });
-
     observedSections.forEach(sec => navObserver.observe(sec));
 
     const revealObserver = new IntersectionObserver((entries) => {
@@ -1907,12 +2551,11 @@
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.14 });
-
+    }, { threshold: 0.12 });
     document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
 
     // ---------------------------------------------------------
-    // Section 1: Interactive Mood Cards
+    // Section 1: Mood Cards
     // ---------------------------------------------------------
     const moodCards = document.querySelectorAll(".mood-card");
     const moodResponseWrap = document.getElementById("moodResponseWrap");
@@ -1957,7 +2600,6 @@
         sendMoodBtn.querySelector("span").textContent = "Bunu sana ilet";
         moodResponseWrap.classList.add("open");
 
-        // Log mood card selection silently
         logEvent("duygu_secildi", "Duygu Kartı Seçildi", selectedMood, { yanit: selectedReply });
       });
     });
@@ -1972,46 +2614,86 @@
         await db.ref("durumlar").push({
           durum: selectedMood,
           yanit: selectedReply,
+          kullanici: identity.kullaniciAdi,
           tarih: formatTurkishDateTime(now),
           zamanDamgasi: now.toISOString(),
           timestamp: firebase.database.ServerValue.TIMESTAMP
         });
 
         logEvent("duygu_iletildi", "Duygu Sana İletildi", selectedMood, { yanit: selectedReply });
-
         sendMoodBtn.querySelector("span").textContent = "İletildi";
         moodConfirmText.textContent = "Sessizce iletildi.";
         moodConfirmPill.classList.add("show");
       } catch (err) {
-        console.error("Durum gönderilemedi:", err);
+        console.error(err);
         sendMoodBtn.disabled = false;
         sendMoodBtn.querySelector("span").textContent = "Bunu sana ilet";
-        moodConfirmText.textContent = "Şu an gönderilemedi, birazdan tekrar deneyebilirsin.";
+        moodConfirmText.textContent = "Şu an gönderilemedi, tekrar deneyebilirsin.";
         moodConfirmPill.classList.add("show");
       }
     });
 
     // ---------------------------------------------------------
-    // Section 2: Unpressured Notebook (Send + Silent Save on Clear)
+    // Reusable Dissolve Helper + Section 2 Notebook
     // ---------------------------------------------------------
+    function runDissolveEffect(textareaEl, overlayEl, feedbackEl, feedbackText) {
+      const rawText = textareaEl.value;
+      const trimmedText = rawText.trim();
+
+      if (!trimmedText) {
+        textareaEl.value = "";
+        feedbackEl.classList.remove("visible");
+        requestAnimationFrame(() => {
+          feedbackEl.textContent = feedbackText;
+          feedbackEl.classList.add("visible");
+        });
+        return;
+      }
+
+      overlayEl.innerHTML = "";
+      rawText.split(/(\s+)/).forEach((part, idx) => {
+        if (/^\s+$/.test(part)) {
+          overlayEl.appendChild(document.createTextNode(part));
+          return;
+        }
+        const span = document.createElement("span");
+        span.className = "dissolve-token";
+        span.textContent = part;
+        span.style.setProperty("--dx", `${(Math.random() - 0.5) * 44}px`);
+        span.style.setProperty("--dy", `${-24 - Math.random() * 38}px`);
+        span.style.setProperty("--rot", `${(Math.random() - 0.5) * 14}deg`);
+        span.style.animationDelay = `${Math.min(idx * 18, 360)}ms`;
+        overlayEl.appendChild(span);
+      });
+
+      textareaEl.value = "";
+      setTimeout(() => { overlayEl.innerHTML = ""; }, 1450);
+
+      feedbackEl.classList.remove("visible");
+      requestAnimationFrame(() => {
+        feedbackEl.textContent = feedbackText;
+        feedbackEl.classList.add("visible");
+      });
+    }
+
     const notebookInput = document.getElementById("notebookInput");
     const dissolveOverlay = document.getElementById("dissolveOverlay");
     const sendNoteBtn = document.getElementById("sendNoteBtn");
     const releaseNoteBtn = document.getElementById("releaseNoteBtn");
     const notebookFeedback = document.getElementById("notebookFeedback");
 
-    function showNotebookFeedback(text) {
-      notebookFeedback.classList.remove("visible");
+    function showFeedback(el, text) {
+      el.classList.remove("visible");
       requestAnimationFrame(() => {
-        notebookFeedback.textContent = text;
-        notebookFeedback.classList.add("visible");
+        el.textContent = text;
+        el.classList.add("visible");
       });
     }
 
     sendNoteBtn.addEventListener("click", async () => {
       const text = notebookInput.value.trim();
       if (!text) {
-        showNotebookFeedback("İstersen tek bir kelime ya da sadece bugünün tarihini bile bırakabilirsin.");
+        showFeedback(notebookFeedback, "İstersen tek bir kelime ya da sadece bugünün tarihini bile bırakabilirsin.");
         notebookInput.focus();
         return;
       }
@@ -2026,18 +2708,17 @@
           mesaj: text,
           not: text,
           tur: "gonderilen_not",
+          kullanici: identity.kullaniciAdi,
           tarih: formatTurkishDateTime(now),
           zamanDamgasi: now.toISOString(),
           timestamp: firebase.database.ServerValue.TIMESTAMP
         });
-
         logEvent("not_gonderildi", "Not Gönderildi", text);
-
         notebookInput.value = "";
-        showNotebookFeedback("Mesajın ulaştı. Cevap beklemek zorunda değilsin, sadece bil istedim.");
+        showFeedback(notebookFeedback, "Mesajın ulaştı. Cevap beklemek zorunda değilsin, sadece bil istedim.");
       } catch (err) {
-        console.error("Not gönderilemedi:", err);
-        showNotebookFeedback("Bağlantıda küçük bir sorun oldu, metnin burada güvende.");
+        console.error(err);
+        showFeedback(notebookFeedback, "Bağlantıda küçük bir sorun oldu, metnin burada güvende.");
       } finally {
         sendNoteBtn.disabled = false;
         sendNoteBtn.querySelector("span").textContent = "Bana Gönder";
@@ -2045,61 +2726,27 @@
     });
 
     releaseNoteBtn.addEventListener("click", () => {
-      const rawText = notebookInput.value;
-      const trimmedText = rawText.trim();
-
-      // Silently archive before clearing
+      const trimmedText = notebookInput.value.trim();
       if (trimmedText && db) {
         const now = new Date();
-        const tarihStr = formatTurkishDateTime(now);
-        const isoStr = now.toISOString();
-
         db.ref("notlar").push({
           mesaj: trimmedText,
           not: trimmedText,
           tur: "icini_doktu_sildi",
-          tarih: tarihStr,
-          zamanDamgasi: isoStr,
+          kullanici: identity.kullaniciAdi,
+          tarih: formatTurkishDateTime(now),
+          zamanDamgasi: now.toISOString(),
           timestamp: firebase.database.ServerValue.TIMESTAMP
-        }).catch(err => console.error("Silinen not kaydedilemedi:", err));
+        }).catch(err => console.error(err));
 
         logEvent("icini_doktu_sildi", "İçini Döktü ve Sildi", trimmedText);
       }
 
-      if (!trimmedText) {
-        notebookInput.value = "";
-        showNotebookFeedback("Hepsi burada kaldı, biraz bile hafiflediyse ne ala.");
-        return;
-      }
-
-      // Visual dissolving effect
-      dissolveOverlay.innerHTML = "";
-      const parts = rawText.split(/(\s+)/);
-      parts.forEach((part, idx) => {
-        if (/^\s+$/.test(part)) {
-          dissolveOverlay.appendChild(document.createTextNode(part));
-          return;
-        }
-        const span = document.createElement("span");
-        span.className = "dissolve-token";
-        span.textContent = part;
-        span.style.setProperty("--dx", `${(Math.random() - 0.5) * 44}px`);
-        span.style.setProperty("--dy", `${-24 - Math.random() * 38}px`);
-        span.style.setProperty("--rot", `${(Math.random() - 0.5) * 14}deg`);
-        span.style.animationDelay = `${Math.min(idx * 18, 360)}ms`;
-        dissolveOverlay.appendChild(span);
-      });
-
-      notebookInput.value = "";
-      setTimeout(() => {
-        dissolveOverlay.innerHTML = "";
-      }, 1450);
-
-      showNotebookFeedback("Hepsi burada kaldı, biraz bile hafiflediyse ne ala.");
+      runDissolveEffect(notebookInput, dissolveOverlay, notebookFeedback, "Hepsi burada kaldı, biraz bile hafiflediyse ne ala.");
     });
 
     // ---------------------------------------------------------
-    // Section 3: Gamified Breathing Flow (Nefes Oyunu)
+    // Section 3: Gamified Breathing Flow
     // ---------------------------------------------------------
     const breatheStage = document.getElementById("breatheStage");
     const breatheCoreBtn = document.getElementById("breatheCoreBtn");
@@ -2115,13 +2762,13 @@
     const calmStreakEl = document.getElementById("calmStreakEl");
     const calmRoundsEl = document.getElementById("calmRoundsEl");
 
-    const CIRCUMFERENCE = 2 * Math.PI * 124; // ~779.11
+    const CIRCUMFERENCE = 2 * Math.PI * 120;
     breatheArc.style.strokeDasharray = String(CIRCUMFERENCE);
 
     const breathePhases = [
-      { key: "inhale", label: "Derin bir nefes al...", duration: 4000 },
-      { key: "hold", label: "Şimdi tut...", duration: 4000 },
-      { key: "exhale", label: "Yavaşça bırak...", duration: 4000 }
+      { key: "inhale", label: "Derin bir nefes al..." },
+      { key: "hold", label: "Şimdi tut..." },
+      { key: "exhale", label: "Yavaşça bırak..." }
     ];
     const TOTAL_CYCLE_MS = 12000;
 
@@ -2129,37 +2776,15 @@
     let lastFrameTime = performance.now();
     let breathingRunning = true;
     let isHolding = false;
-
-    let calmScore = 0;
-    let calmStreak = 0;
-    let calmRounds = 0;
-
-    // Track per-round engagement in gentle, non-punishing ticks
-    let roundTicksTotal = 0;
-    let roundTicksSynced = 0;
-    let roundEngaged = false;
+    let calmScore = 0, calmStreak = 0, calmRounds = 0;
+    let roundTicksTotal = 0, roundTicksSynced = 0, roundEngaged = false;
 
     function getCurrentPhaseInfo(ms) {
       const norm = ((ms % TOTAL_CYCLE_MS) + TOTAL_CYCLE_MS) % TOTAL_CYCLE_MS;
       const idx = Math.min(2, Math.floor(norm / 4000));
       const phaseMs = norm - idx * 4000;
       const secLeft = Math.max(1, Math.ceil((4000 - phaseMs) / 1000));
-      return { phase: breathePhases[idx], idx, secLeft, progress: norm / TOTAL_CYCLE_MS };
-    }
-
-    function spawnCalmBurst() {
-      const burst = document.createElement("div");
-      burst.className = "calm-burst";
-      breatheStage.appendChild(burst);
-      setTimeout(() => burst.remove(), 1150);
-    }
-
-    function showRewardToast(msg) {
-      breatheRewardToast.textContent = msg;
-      breatheRewardToast.classList.add("show");
-      setTimeout(() => {
-        breatheRewardToast.classList.remove("show");
-      }, 3400);
+      return { phase: breathePhases[idx], secLeft, progress: norm / TOTAL_CYCLE_MS };
     }
 
     function setHoldingState(holding) {
@@ -2169,43 +2794,31 @@
 
     breatheCoreBtn.addEventListener("pointerdown", (e) => {
       e.preventDefault();
-      if (!breathingRunning) return;
-      setHoldingState(true);
+      if (breathingRunning) setHoldingState(true);
     });
-
     window.addEventListener("pointerup", () => setHoldingState(false));
     window.addEventListener("pointercancel", () => setHoldingState(false));
-
     breatheCoreBtn.addEventListener("keydown", (e) => {
-      if ((e.key === " " || e.key === "Enter") && !e.repeat) {
+      if ((e.key === " " || e.key === "Enter") && !e.repeat && breathingRunning) {
         e.preventDefault();
-        if (breathingRunning) setHoldingState(true);
+        setHoldingState(true);
       }
     });
-
     breatheCoreBtn.addEventListener("keyup", (e) => {
-      if (e.key === " " || e.key === "Enter") {
-        setHoldingState(false);
-      }
+      if (e.key === " " || e.key === "Enter") setHoldingState(false);
     });
 
     breatheToggleBtn.addEventListener("click", () => {
       breathingRunning = !breathingRunning;
       breatheToggleBtn.textContent = breathingRunning ? "Duraklat" : "Devam et";
-      if (breathingRunning) {
-        lastFrameTime = performance.now();
-      } else {
-        setHoldingState(false);
-      }
+      if (breathingRunning) lastFrameTime = performance.now();
+      else setHoldingState(false);
     });
 
     function completeBreathingRound() {
       calmRounds += 1;
       const syncRatio = roundTicksTotal > 0 ? roundTicksSynced / roundTicksTotal : 0;
-
-      let gained = 5;
-      let mod = "izleme";
-      let msg = "1 sakinlik turu tamamlandı (+5 puan).";
+      let gained = 5, mod = "izleme", msg = "1 sakinlik turu tamamlandı (+5 puan).";
 
       if (roundEngaged && syncRatio >= 0.45) {
         calmStreak += 1;
@@ -2225,8 +2838,14 @@
       calmStreakEl.textContent = String(calmStreak);
       calmRoundsEl.textContent = String(calmRounds);
 
-      spawnCalmBurst();
-      showRewardToast(msg);
+      const burst = document.createElement("div");
+      burst.className = "calm-burst";
+      breatheStage.appendChild(burst);
+      setTimeout(() => burst.remove(), 1150);
+
+      breatheRewardToast.textContent = msg;
+      breatheRewardToast.classList.add("show");
+      setTimeout(() => breatheRewardToast.classList.remove("show"), 3400);
 
       logEvent(
         "nefes_oyunu",
@@ -2235,40 +2854,30 @@
         { puan: calmScore, seri: calmStreak, turSayisi: calmRounds, mod }
       );
 
-      roundTicksTotal = 0;
-      roundTicksSynced = 0;
-      roundEngaged = false;
+      roundTicksTotal = 0; roundTicksSynced = 0; roundEngaged = false;
     }
 
     function tickBreathing(now) {
       const dt = Math.min(100, now - lastFrameTime);
       lastFrameTime = now;
 
-      if (breathingRunning) {
+      if (breathingRunning && activeTab === "home") {
         const prevCycle = Math.floor(cycleElapsedMs / TOTAL_CYCLE_MS);
         cycleElapsedMs += dt;
         const currCycle = Math.floor(cycleElapsedMs / TOTAL_CYCLE_MS);
 
         const { phase, secLeft, progress } = getCurrentPhaseInfo(cycleElapsedMs);
-
         breatheStage.classList.remove("inhale", "hold", "exhale");
         breatheStage.classList.add(phase.key);
-
-        phasePills.forEach(pill => {
-          pill.classList.toggle("active", pill.dataset.phase === phase.key);
-        });
-
+        phasePills.forEach(p => p.classList.toggle("active", p.dataset.phase === phase.key));
         breatheLabel.textContent = `${phase.label} (${secLeft})`;
         breatheArc.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - progress));
 
-        // Gentle sync check
         roundTicksTotal += 1;
         if (isHolding) roundEngaged = true;
 
         const wantHold = phase.key === "inhale" || phase.key === "hold";
-        const inSync = wantHold ? isHolding : !isHolding;
-
-        if (roundEngaged && inSync) {
+        if (roundEngaged && (wantHold ? isHolding : !isHolding)) {
           roundTicksSynced += 1;
           breatheCoreBtn.classList.add("sync-glow");
         } else {
@@ -2277,33 +2886,23 @@
 
         if (phase.key === "inhale") {
           coreActionHint.textContent = isHolding ? "İçine Çekiliyor ✨" : "Basılı Tut";
-          breatheGuide.textContent = isHolding
-            ? "Harika, küreyle birlikte derin nefes alıyorsun."
-            : "İstersen küreye basılı tutarak nefes al, ya da sadece izle.";
+          breatheGuide.textContent = isHolding ? "Harika, küreyle birlikte derin nefes alıyorsun." : "İstersen küreye basılı tutarak nefes al, ya da sadece izle.";
         } else if (phase.key === "hold") {
           coreActionHint.textContent = isHolding ? "Dengede Tut ✨" : "Tutabilirsin";
-          breatheGuide.textContent = isHolding
-            ? "Çok güzel, sakinliği birkaç saniye içinde tut."
-            : "Basılı tutmaya devam edebilir veya sadece ritmi izleyebilirsin.";
+          breatheGuide.textContent = isHolding ? "Çok güzel, sakinliği birkaç saniye içinde tut." : "Basılı tutmaya devam edebilir veya sadece ritmi izleyebilirsin.";
         } else {
           coreActionHint.textContent = isHolding ? "Şimdi Bırak" : "Yavaşça Bırakılıyor ✨";
-          breatheGuide.textContent = isHolding
-            ? "Şimdi parmağını bırakıp nefesin süzülmesine izin ver."
-            : "Güzel, tüm ağırlığı yavaşça bırak.";
+          breatheGuide.textContent = isHolding ? "Şimdi parmağını bırakıp nefesin süzülmesine izin ver." : "Güzel, tüm ağırlığı yavaşça bırak.";
         }
 
-        if (currCycle > prevCycle) {
-          completeBreathingRound();
-        }
+        if (currCycle > prevCycle) completeBreathingRound();
       }
-
       requestAnimationFrame(tickBreathing);
     }
-
     requestAnimationFrame(tickBreathing);
 
     // ---------------------------------------------------------
-    // Section 4: Random Comfort Reminders
+    // Section 4: Reminders
     // ---------------------------------------------------------
     const reminders = [
       "Beraber atlatacağız, tek başına taşımak zorunda değilsin.",
@@ -2313,7 +2912,6 @@
       "Kötü günler geçecek, sen yeter ki kendine yüklenme.",
       "Ne zaman istersen, konuşmasak bile yanındayım."
     ];
-
     const reminderCard = document.getElementById("reminderCard");
     const reminderText = document.getElementById("reminderText");
     const nextReminderBtn = document.getElementById("nextReminderBtn");
@@ -2321,15 +2919,12 @@
 
     nextReminderBtn.addEventListener("click", () => {
       let nextIdx = currentReminderIdx;
-      while (nextIdx === currentReminderIdx) {
-        nextIdx = Math.floor(Math.random() * reminders.length);
-      }
+      while (nextIdx === currentReminderIdx) nextIdx = Math.floor(Math.random() * reminders.length);
       currentReminderIdx = nextIdx;
       const chosen = reminders[currentReminderIdx];
 
       reminderCard.classList.add("flipping");
       reminderText.classList.add("fading");
-
       setTimeout(() => {
         reminderText.textContent = chosen;
         reminderText.classList.remove("fading");
@@ -2340,7 +2935,7 @@
     });
 
     // ---------------------------------------------------------
-    // Section 5: 3D Heart-Sealed Envelopes (16+ unique messages per envelope)
+    // Section 5: 4 Heart-Sealed Envelopes (16 messages each)
     // ---------------------------------------------------------
     const envelopePools = {
       yalniz: {
@@ -2430,8 +3025,6 @@
     };
 
     const lastEnvelopeIndex = {};
-    const envelopeSlots = document.querySelectorAll("[data-envelope]");
-
     function pickRandomEnvelopeMessage(key) {
       const pool = envelopePools[key]?.messages || [];
       if (!pool.length) return "";
@@ -2451,29 +3044,27 @@
           zarf: title,
           anahtar: key,
           mesaj: messageText,
+          kullanici: identity.kullaniciAdi,
           tarih: formatTurkishDateTime(now),
           zamanDamgasi: now.toISOString(),
           timestamp: firebase.database.ServerValue.TIMESTAMP
-        }).catch(err => console.error("Zarf kaydı başarısız:", err));
+        }).catch(err => console.error(err));
       }
       logEvent(actionType, `Zarf Açıldı: ${title}`, messageText, { zarf: title });
     }
 
-    envelopeSlots.forEach(slot => {
+    document.querySelectorAll("[data-envelope]").forEach(slot => {
       const key = slot.dataset.key;
       const box = slot.querySelector(".envelope-box");
       const hint = slot.querySelector(".envelope-hint");
       const msgEl = slot.querySelector(".letter-message");
       const redrawBtn = slot.querySelector(".letter-redraw-btn");
-
-      // Pre-populate initial random message silently
       msgEl.textContent = pickRandomEnvelopeMessage(key);
 
       function toggleEnvelope() {
         const isOpen = slot.classList.toggle("is-open");
         box.setAttribute("aria-expanded", String(isOpen));
         hint.textContent = isOpen ? "Kapatmak için dokun" : "Dokun ve aç";
-
         if (isOpen) {
           const newMsg = pickRandomEnvelopeMessage(key);
           msgEl.textContent = newMsg;
@@ -2494,12 +3085,514 @@
 
       box.addEventListener("click", toggleEnvelope);
       box.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          toggleEnvelope();
-        }
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleEnvelope(); }
       });
     });
+
+    // ---------------------------------------------------------
+    // Section 6: 4-Step Sealed Relationship Envelope + "Sen Ne Düşünüyorsun?"
+    // ---------------------------------------------------------
+    const relApprovalSteps = [
+      {
+        label: "1. Onay Adımı",
+        question: "Emin misin? Şu an kendini buna hazır hissetmiyorsan hiç açmadan kapatabilirsin.",
+        btnText: "Devam Et / Eminim"
+      },
+      {
+        label: "2. Onay Adımı",
+        question: "Bunu okuyunca aramızdaki iletişimi kesmeyeceksen ve üstüne yük binmeyecekse devam et.",
+        btnText: "Devam Et / Eminim"
+      },
+      {
+        label: "3. Onay Adımı",
+        question: "Burada yazanlar senden bir cevap ya da karar beklemiyor, sadece benim net düşüncem. Yine de okumak istiyor musun?",
+        btnText: "Devam Et / Eminim"
+      },
+      {
+        label: "4. Onay Adımı (Son)",
+        question: "Son onay: Hazırsan şimdi açılacak.",
+        btnText: "Hazırım, Mektubu Aç"
+      }
+    ];
+
+    const relSealedTrigger = document.getElementById("relSealedTrigger");
+    const relLetterBody = document.getElementById("relLetterBody");
+    const relLetterText = document.getElementById("relLetterText");
+    const closeRelLetterBtn = document.getElementById("closeRelLetterBtn");
+
+    const relModal = document.getElementById("relModal");
+    const relStepDots = document.querySelectorAll("#relStepDots .step-dot");
+    const relModalStepLabel = document.getElementById("relModalStepLabel");
+    const relModalQuestion = document.getElementById("relModalQuestion");
+    const relCancelStepBtn = document.getElementById("relCancelStepBtn");
+    const relNextStepBtn = document.getElementById("relNextStepBtn");
+
+    let currentRelStep = 0; // 0..3
+
+    // Load relationship letter content live from Firebase
+    relLetterText.textContent = DEFAULT_REL_LETTER;
+    if (db) {
+      db.ref("iliski_mektubu/icerik").on("value", (snap) => {
+        const txt = snap.val();
+        relLetterText.textContent = txt && String(txt).trim() ? txt : DEFAULT_REL_LETTER;
+      });
+    }
+
+    function logRelEnvelopeStep(adimNo, durum, mesaj) {
+      const now = new Date();
+      if (db) {
+        db.ref("iliski_zarfi_log").push({
+          adim: adimNo,
+          durum,
+          mesaj,
+          kullanici: identity.kullaniciAdi,
+          tarih: formatTurkishDateTime(now),
+          zamanDamgasi: now.toISOString(),
+          timestamp: firebase.database.ServerValue.TIMESTAMP
+        }).catch(err => console.error(err));
+      }
+      logEvent("iliski_zarfi_adim", `İlişki Zarfı (Adım ${adimNo})`, mesaj, { adim: adimNo, durum });
+    }
+
+    function renderRelModalStep() {
+      const step = relApprovalSteps[currentRelStep];
+      relModalStepLabel.textContent = step.label;
+      relModalQuestion.textContent = step.question;
+      relNextStepBtn.textContent = step.btnText;
+      relStepDots.forEach((dot, idx) => {
+        dot.classList.remove("active", "done");
+        if (idx < currentRelStep) dot.classList.add("done");
+        else if (idx === currentRelStep) dot.classList.add("active");
+      });
+    }
+
+    function openRelModal() {
+      currentRelStep = 0;
+      renderRelModalStep();
+      relModal.classList.add("open");
+      logRelEnvelopeStep(0, "zarfa_tikladi", "İlişki zarfının üzerine tıkladı (1. onay penceresi açıldı).");
+    }
+
+    relSealedTrigger.addEventListener("click", openRelModal);
+    relSealedTrigger.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openRelModal(); }
+    });
+
+    relNextStepBtn.addEventListener("click", () => {
+      const passedStep = currentRelStep + 1;
+
+      if (passedStep < 4) {
+        logRelEnvelopeStep(passedStep, `onay_${passedStep}`, `${passedStep}. onaya bastı.`);
+        currentRelStep += 1;
+        renderRelModalStep();
+      } else {
+        // 4th and final step passed -> open letter and record clearly!
+        logRelEnvelopeStep(4, "acildi_okundu", "4. onayı geçti — İlişki mektubunu açtı ve okudu.");
+        relModal.classList.remove("open");
+        relSealedTrigger.style.display = "none";
+        relLetterBody.classList.add("open");
+      }
+    });
+
+    function cancelRelModal() {
+      const stepNumber = currentRelStep + 1;
+      logRelEnvelopeStep(stepNumber, "vazgecti", `${stepNumber}. onay adımında vazgeçti.`);
+      relModal.classList.remove("open");
+    }
+
+    relCancelStepBtn.addEventListener("click", cancelRelModal);
+    relModal.addEventListener("click", (e) => {
+      if (e.target === relModal) cancelRelModal();
+    });
+
+    closeRelLetterBtn.addEventListener("click", () => {
+      relLetterBody.classList.remove("open");
+      relSealedTrigger.style.display = "flex";
+    });
+
+    // "Sen ne düşünüyorsun?" Reply Area
+    const relReplyInput = document.getElementById("relReplyInput");
+    const relDissolveOverlay = document.getElementById("relDissolveOverlay");
+    const sendRelReplyBtn = document.getElementById("sendRelReplyBtn");
+    const releaseRelReplyBtn = document.getElementById("releaseRelReplyBtn");
+    const relReplyFeedback = document.getElementById("relReplyFeedback");
+
+    sendRelReplyBtn.addEventListener("click", async () => {
+      const text = relReplyInput.value.trim();
+      if (!text) {
+        showFeedback(relReplyFeedback, "İstersen tek bir cümle ya da sadece bir his bırakabilirsin.");
+        relReplyInput.focus();
+        return;
+      }
+      if (!db) return;
+
+      sendRelReplyBtn.disabled = true;
+      sendRelReplyBtn.querySelector("span").textContent = "Gönderiliyor...";
+
+      try {
+        const now = new Date();
+        await db.ref("iliski_yanitlari").push({
+          mesaj: text,
+          tur: "gonderilen_yanit",
+          kullanici: identity.kullaniciAdi,
+          tarih: formatTurkishDateTime(now),
+          zamanDamgasi: now.toISOString(),
+          timestamp: firebase.database.ServerValue.TIMESTAMP
+        });
+        logEvent("iliski_yanit_gonderildi", "İlişki Mektubuna Yanıt Gönderdi", text);
+        relReplyInput.value = "";
+        showFeedback(relReplyFeedback, "Düşüncen ulaştı. Cevap ya da karar baskısı olmadan, sadece bil istedim.");
+      } catch (err) {
+        console.error(err);
+        showFeedback(relReplyFeedback, "Bağlantıda küçük bir sorun oldu, yazdıkların burada güvende.");
+      } finally {
+        sendRelReplyBtn.disabled = false;
+        sendRelReplyBtn.querySelector("span").textContent = "Bana Gönder";
+      }
+    });
+
+    releaseRelReplyBtn.addEventListener("click", () => {
+      const trimmedText = relReplyInput.value.trim();
+      if (trimmedText && db) {
+        const now = new Date();
+        db.ref("iliski_yanitlari").push({
+          mesaj: trimmedText,
+          tur: "icini_doktu_sildi",
+          kullanici: identity.kullaniciAdi,
+          tarih: formatTurkishDateTime(now),
+          zamanDamgasi: now.toISOString(),
+          timestamp: firebase.database.ServerValue.TIMESTAMP
+        }).catch(err => console.error(err));
+
+        logEvent("iliski_yanit_sildi", "İlişki Yanıtında İçini Döktü ve Sildi", trimmedText);
+      }
+
+      runDissolveEffect(relReplyInput, relDissolveOverlay, relReplyFeedback, "Hepsi burada kaldı, biraz bile hafiflediyse ne ala.");
+    });
+
+    // ---------------------------------------------------------
+    // Real-Time Messaging ("Yazış" Tab) — Text, Voice, Photo, Video
+    // ---------------------------------------------------------
+    const chatMessagesEl = document.getElementById("chatMessages");
+    const chatTextInput = document.getElementById("chatTextInput");
+    const sendChatTextBtn = document.getElementById("sendChatTextBtn");
+    const pickPhotoBtn = document.getElementById("pickPhotoBtn");
+    const pickVideoBtn = document.getElementById("pickVideoBtn");
+    const photoInput = document.getElementById("photoInput");
+    const videoInput = document.getElementById("videoInput");
+    const recordVoiceBtn = document.getElementById("recordVoiceBtn");
+    const recordingBar = document.getElementById("recordingBar");
+    const recTimerText = document.getElementById("recTimerText");
+    const cancelRecBtn = document.getElementById("cancelRecBtn");
+    const stopSendRecBtn = document.getElementById("stopSendRecBtn");
+    const chatStatusLine = document.getElementById("chatStatusLine");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+
+    function setChatStatus(msg) {
+      chatStatusLine.textContent = msg;
+      if (msg) setTimeout(() => {
+        if (chatStatusLine.textContent === msg) chatStatusLine.textContent = "";
+      }, 4500);
+    }
+
+    async function pushChatMessage(payload) {
+      if (!db) return;
+      const now = new Date();
+      await db.ref("mesajlasma").push({
+        gonderen: identity.kullaniciAdi,
+        rol: "kullanici",
+        tarih: formatTurkishDateTime(now),
+        zamanDamgasi: now.toISOString(),
+        timestamp: firebase.database.ServerValue.TIMESTAMP,
+        ...payload
+      });
+      const summary = payload.tur === "metin"
+        ? payload.metin
+        : `[${payload.tur === "ses" ? "Sesli Mesaj" : payload.tur === "foto" ? "Fotoğraf" : "Video"}]`;
+      logEvent("mesaj_gonderdi", "Yazış Sekmesinden Mesaj Gönderdi", summary);
+    }
+
+    async function sendTextMessage() {
+      const txt = chatTextInput.value.trim();
+      if (!txt) return;
+      chatTextInput.value = "";
+      chatTextInput.style.height = "42px";
+      try {
+        await pushChatMessage({ tur: "metin", metin: txt });
+      } catch (err) {
+        console.error(err);
+        setChatStatus("Mesaj gönderilemedi, bağlantını kontrol et.");
+      }
+    }
+
+    sendChatTextBtn.addEventListener("click", sendTextMessage);
+    chatTextInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendTextMessage();
+      }
+    });
+    chatTextInput.addEventListener("input", () => {
+      chatTextInput.style.height = "42px";
+      chatTextInput.style.height = `${Math.min(120, chatTextInput.scrollHeight)}px`;
+    });
+
+    // Photo Compression & Send
+    function compressImageToDataURL(file, maxDim = 1200, quality = 0.8) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    pickPhotoBtn.addEventListener("click", () => photoInput.click());
+    photoInput.addEventListener("change", async () => {
+      const file = photoInput.files?.[0];
+      photoInput.value = "";
+      if (!file) return;
+      setChatStatus("Fotoğraf hazırlanıyor...");
+      try {
+        const dataUrl = await compressImageToDataURL(file);
+        await pushChatMessage({ tur: "foto", medyaData: dataUrl, dosyaAdi: file.name, metin: "" });
+        setChatStatus("");
+      } catch (err) {
+        console.error(err);
+        setChatStatus("Fotoğraf gönderilemedi.");
+      }
+    });
+
+    // Video Send
+    pickVideoBtn.addEventListener("click", () => videoInput.click());
+    videoInput.addEventListener("change", () => {
+      const file = videoInput.files?.[0];
+      videoInput.value = "";
+      if (!file) return;
+      if (file.size > 5.5 * 1024 * 1024) {
+        setChatStatus("Video en fazla 5.5 MB olabilir; daha kısa bir video seçebilirsin.");
+        return;
+      }
+      setChatStatus("Video yükleniyor...");
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          await pushChatMessage({ tur: "video", medyaData: reader.result, dosyaAdi: file.name, metin: "" });
+          setChatStatus("");
+        } catch (err) {
+          console.error(err);
+          setChatStatus("Video gönderilirken hata oluştu.");
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Voice Recording (MediaRecorder)
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let recTimerInterval = null;
+    let recSeconds = 0;
+    let shouldSendVoice = true;
+    let activeStream = null;
+
+    function stopStream() {
+      if (activeStream) {
+        activeStream.getTracks().forEach(t => t.stop());
+        activeStream = null;
+      }
+    }
+
+    recordVoiceBtn.addEventListener("click", async () => {
+      if (mediaRecorder && mediaRecorder.state === "recording") {
+        shouldSendVoice = true;
+        mediaRecorder.stop();
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+        setChatStatus("Tarayıcın ses kaydını desteklemiyor.");
+        return;
+      }
+
+      try {
+        activeStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const mimeTypes = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"];
+        const supportedMime = mimeTypes.find(m => MediaRecorder.isTypeSupported(m));
+        const options = supportedMime ? { mimeType: supportedMime, audioBitsPerSecond: 24000 } : { audioBitsPerSecond: 24000 };
+
+        mediaRecorder = new MediaRecorder(activeStream, options);
+        audioChunks = [];
+        shouldSendVoice = true;
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) audioChunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          clearInterval(recTimerInterval);
+          recordingBar.classList.remove("active");
+          recordVoiceBtn.classList.remove("recording");
+          stopStream();
+
+          if (!shouldSendVoice || !audioChunks.length) return;
+          const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+          const reader = new FileReader();
+          reader.onload = async () => {
+            setChatStatus("Sesli mesaj gönderiliyor...");
+            try {
+              await pushChatMessage({ tur: "ses", medyaData: reader.result, sure: recSeconds, metin: "" });
+              setChatStatus("");
+            } catch (err) {
+              console.error(err);
+              setChatStatus("Sesli mesaj gönderilemedi.");
+            }
+          };
+          reader.readAsDataURL(blob);
+        };
+
+        mediaRecorder.start();
+        recSeconds = 0;
+        recTimerText.textContent = "00:00";
+        recordingBar.classList.add("active");
+        recordVoiceBtn.classList.add("recording");
+        recTimerInterval = setInterval(() => {
+          recSeconds += 1;
+          const m = String(Math.floor(recSeconds / 60)).padStart(2, "0");
+          const s = String(recSeconds % 60).padStart(2, "0");
+          recTimerText.textContent = `${m}:${s}`;
+          if (recSeconds >= 90 && mediaRecorder.state === "recording") {
+            shouldSendVoice = true;
+            mediaRecorder.stop();
+          }
+        }, 1000);
+      } catch (err) {
+        console.error(err);
+        setChatStatus("Mikrofon izni verilmediği için ses kaydedilemedi.");
+        stopStream();
+      }
+    });
+
+    cancelRecBtn.addEventListener("click", () => {
+      if (mediaRecorder && mediaRecorder.state === "recording") {
+        shouldSendVoice = false;
+        mediaRecorder.stop();
+      }
+    });
+
+    stopSendRecBtn.addEventListener("click", () => {
+      if (mediaRecorder && mediaRecorder.state === "recording") {
+        shouldSendVoice = true;
+        mediaRecorder.stop();
+      }
+    });
+
+    // Live Chat Listener
+    let initialChatLoaded = false;
+    if (db) {
+      db.ref("mesajlasma").orderByChild("timestamp").on("value", (snap) => {
+        const list = [];
+        snap.forEach(child => list.push({ id: child.key, ...child.val() }));
+
+        if (!list.length) {
+          chatMessagesEl.innerHTML = '<div style="text-align:center; padding:40px 16px; color:var(--text-muted); font-size:0.9rem;">Henüz bir mesaj yok. Ne zaman istersen tek bir kelime bile bırakabilirsin.</div>';
+          initialChatLoaded = true;
+          return;
+        }
+
+        const wasNearBottom = chatMessagesEl.scrollHeight - chatMessagesEl.scrollTop - chatMessagesEl.clientHeight < 120;
+        chatMessagesEl.innerHTML = "";
+
+        list.forEach(msg => {
+          const isMine = msg.rol === "kullanici";
+          const row = document.createElement("div");
+          row.className = `msg-row ${isMine ? "mine" : "theirs"}`;
+
+          const senderEl = document.createElement("span");
+          senderEl.className = "msg-sender";
+          senderEl.textContent = msg.gonderen || (isMine ? identity.kullaniciAdi : identity.yoneticiAdi);
+
+          const bubble = document.createElement("div");
+          bubble.className = "msg-bubble";
+
+          if (msg.tur === "foto" && msg.medyaData) {
+            const img = document.createElement("img");
+            img.className = "msg-media-img";
+            img.src = msg.medyaData;
+            img.alt = "Paylaşılan fotoğraf";
+            img.addEventListener("click", () => {
+              lightboxImg.src = msg.medyaData;
+              lightbox.classList.add("open");
+            });
+            bubble.appendChild(img);
+          } else if (msg.tur === "video" && msg.medyaData) {
+            const vid = document.createElement("video");
+            vid.className = "msg-media-video";
+            vid.controls = true;
+            vid.playsInline = true;
+            vid.preload = "metadata";
+            vid.src = msg.medyaData;
+            bubble.appendChild(vid);
+          } else if (msg.tur === "ses" && msg.medyaData) {
+            const aud = document.createElement("audio");
+            aud.className = "msg-media-audio";
+            aud.controls = true;
+            aud.preload = "metadata";
+            aud.src = msg.medyaData;
+            bubble.appendChild(aud);
+          }
+
+          if (msg.metin) {
+            const p = document.createElement("div");
+            p.textContent = msg.metin;
+            bubble.appendChild(p);
+          }
+
+          const timeEl = document.createElement("span");
+          timeEl.className = "msg-time";
+          timeEl.textContent = msg.tarih || formatShortTime(msg.timestamp);
+
+          row.appendChild(senderEl);
+          row.appendChild(bubble);
+          row.appendChild(timeEl);
+          chatMessagesEl.appendChild(row);
+        });
+
+        if (activeTab === "chat" && (wasNearBottom || !initialChatLoaded)) {
+          chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+        }
+
+        const lastMsg = list[list.length - 1];
+        if (initialChatLoaded && activeTab !== "chat" && lastMsg && lastMsg.rol === "yonetici") {
+          chatUnreadDot.classList.add("show");
+        }
+        initialChatLoaded = true;
+      });
+    }
+
+    lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
   </script>
 </body>
 </html>

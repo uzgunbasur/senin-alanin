@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Senin Alanın</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b1324;
+      --bg-card: rgba(23, 37, 66, 0.72);
+      --bg-card-hover: rgba(30, 49, 86, 0.9);
+      --border-soft: rgba(125, 211, 252, 0.16);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --success: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #132347 0%, var(--bg-dark) 65%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 28px 16px 60px;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 620px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+      animation: fadeIn 0.8s ease;
+    }
+
+    header h1 {
+      font-size: 1.65rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #e0f2fe;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.65);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 11px 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-family: inherit;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: #7dd3fc;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .panel {
+      display: none;
+      animation: fadeIn 0.45s ease;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .mood-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mood-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 15px 18px;
+      text-align: left;
+      color: var(--text-main);
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-family: inherit;
+    }
+
+    .mood-card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(125, 211, 252, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .mood-card.selected {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+    }
+
+    .response-box {
+      margin-top: 18px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 14px;
+      padding: 18px;
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .response-box p {
+      font-size: 0.94rem;
+      color: #bae6fd;
+      margin-bottom: 14px;
+    }
+
+    .btn-primary {
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #e0f2fe;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn-primary:hover {
+      background: rgba(56, 189, 248, 0.32);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn-ghost:hover {
+      color: var(--text-main);
+      border-color: rgba(148, 163, 184, 0.4);
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--success);
+      min-height: 20px;
+    }
+
+    .note-helper {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 180px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 16px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea::placeholder {
+      color: #64748b;
+    }
+
+    .note-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .breath-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 28px 20px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .breath-intro {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+    }
+
+    .circle-wrapper {
+      height: 165px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .breath-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.45), rgba(56, 189, 248, 0.12));
+      border: 1px solid rgba(125, 211, 252, 0.5);
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 4s ease-in-out;
+    }
+
+    .breath-circle.expand {
+      transform: scale(1.55);
+    }
+
+    .breath-text {
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: #bae6fd;
+    }
+
+    .reminder-box {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .reminder-quote {
+      font-size: 0.96rem;
+      color: #e0f2fe;
+      margin-bottom: 12px;
+      font-style: italic;
+    }
+
+    .open-when-title {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .open-when-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 500px) {
+      .open-when-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .envelope-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .envelope-card:hover {
+      border-color: rgba(125, 211, 252, 0.35);
+      background: var(--bg-card-hover);
+    }
+
+    .envelope-header {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #7dd3fc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .envelope-body {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+      font-size: 0.88rem;
+      color: var(--text-main);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .envelope-card.open .envelope-body {
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Burası senin alanın.</h1>
+      <p>Hiçbir şeyi anlatmak, açıklamak ya da toparlamak zorunda değilsin. Sadece nasıl hissediyorsan öyle kal.</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="switchTab('mood', this)">Bugün Nasıl?</button>
+      <button class="tab-btn" onclick="switchTab('notes', this)">İçimden Geçenler</button>
+      <button class="tab-btn" onclick="switchTab('calm', this)">Sakinleş</button>
+    </nav>
+
+    <!-- SEKME 1: BUGÜN NASIL? -->
+    <section id="panel-mood" class="panel active">
+      <div class="mood-list">
+        <button class="mood-card" onclick="selectMood(this, 'Bugün hiç konuşacak halim yok.', 'Anlaşıldı. Hiçbir şey yazmak zorunda değilsin, sessiz kalman tamamen normal.')">
+          Bugün hiç konuşacak halim yok.
+        </button>
+        <button class="mood-card" onclick="selectMood(this, 'Kafam çok dolu, sadece yanımda olduğunu bilmek istiyorum.', 'Buradayım. Açıklama yapmana gerek yok, yalnız değilsin.')">
+          Kafam çok dolu, sadece yanımda olduğunu bilmek istiyorum.
+        </button>
+        <button class="mood-card" onclick="selectMood(this, 'Evdekilerle / ailemle ilgili şeyler beni çok yordu.', 'Çok ağır geldiğini biliyorum. Şu an sadece dinlenmeye odaklan, kimseye bir şey borçlu değilsin.')">
+          Evdekilerle / ailemle ilgili şeyler beni çok yordu.
+        </button>
+        <button class="mood-card" onclick="selectMood(this, 'Anlatmak istiyorum ama nereden başlayacağımı bilmiyorum.', 'Tek bir kelime bile yeter, yarım bırakabilirsin. Hazır olduğunda ben buradayım.')">
+          Anlatmak istiyorum ama nereden başlayacağımı bilmiyorum.
+        </button>
+        <button class="mood-card" onclick="selectMood(this, 'Bugün biraz daha iyiyim.', 'Bunu bilmek güzel. Kendini hiç zorlamadan gününe devam et.')">
+          Bugün biraz daha iyiyim.
+        </button>
+      </div>
+
+      <div id="mood-response" class="response-box">
+        <p id="mood-reply-text"></p>
+        <button class="btn-primary" onclick="sendMoodToFirebase()">Bunu sana ilet</button>
+        <div id="mood-status" class="status-msg"></div>
+      </div>
+    </section>
+
+    <!-- SEKME 2: İÇİMDEN GEÇENLER -->
+    <section id="panel-notes" class="panel">
+      <p class="note-helper">
+        Cümle kurmak zorunda değilsin. Aklından geçen tek bir kelimeyi, yarım kalmış bir hissi ya da sadece bugünün tarihini bırakabilirsin.
+      </p>
+      <textarea id="note-input" placeholder="Buraya istediğini yaz... İstersen gönder, istersen sadece kendin için yazıp sil."></textarea>
+      <div class="note-actions">
+        <button class="btn-primary" onclick="sendNoteToFirebase()">Bana Gönder</button>
+        <button class="btn-ghost" onclick="clearNote()">Sadece İçimi Döktüm (Sil)</button>
+      </div>
+      <div id="note-status" class="status-msg"></div>
+    </section>
+
+    <!-- SEKME 3: SAKİNLEŞ -->
+    <section id="panel-calm" class="panel">
+      <div class="breath-card">
+        <p class="breath-intro">Şu an geçmişi de yarını da düşünme. Sadece önümüzdeki birkaç saniye buradasın ve güvendesin.</p>
+        <div class="circle-wrapper">
+          <div id="breath-circle" class="breath-circle"></div>
+        </div>
+        <div id="breath-text" class="breath-text">Derin bir nefes al...</div>
+      </div>
+
+      <div class="reminder-box">
+        <p id="reminder-quote" class="reminder-quote">"Beraber atlatacağız, tek başına taşımak zorunda değilsin."</p>
+        <button class="btn-ghost" onclick="nextQuote()">Başka bir not göster</button>
+      </div>
+
+      <div class="open-when-title">Kötü hissettiğinde birine dokun:</div>
+      <div class="open-when-grid">
+        <div class="envelope-card" onclick="this.classList.toggle('open')">
+          <div class="envelope-header"><span>Yalnız hissediyorsan aç</span><span>+</span></div>
+          <div class="envelope-body">Şu an tek başına değilsin. Ne zaman istersen mesaj atabilirsin, hiçbir şey demeden de yanında dururum.</div>
+        </div>
+        <div class="envelope-card" onclick="this.classList.toggle('open')">
+          <div class="envelope-header"><span>Çok bunaldıysan aç</span><span>+</span></div>
+          <div class="envelope-body">Her şeyi aynı anda düzeltmek zorunda değilsin. Derin bir nefes al, beraber atlatacağız.</div>
+        </div>
+        <div class="envelope-card" onclick="this.classList.toggle('open')">
+          <div class="envelope-header"><span>Kendini suçluyorsan aç</span><span>+</span></div>
+          <div class="envelope-body">Yaşadıkların senin suçun değil. Seni seviyorum ve değerini biliyorum, kendine haksızlık etme.</div>
+        </div>
+        <div class="envelope-card" onclick="this.classList.toggle('open')">
+          <div class="envelope-header"><span>Duymaya ihtiyacın varsa aç</span><span>+</span></div>
+          <div class="envelope-body">Yanındayım. İstediğin zaman, istediğin saatte orada olacağım.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      İstediğin an sayfayı kapatabilirsin. Hiçbir şey yarım kalmış sayılmaz.
+    </footer>
+  </div>
+
+  <!-- Firebase Bağlantısı -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, push } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCezqz7MxlrRDge4MqeRs8aey9zwsg099Q",
+      authDomain: "senin-alanin.firebaseapp.com",
+      databaseURL: "https://senin-alanin-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "senin-alanin",
+      storageBucket: "senin-alanin.firebasestorage.app",
+      messagingSenderId: "547489193451",
+      appId: "1:547489193451:web:4a26c280dc5eee5160cdae",
+      measurementId: "G-QR1JXY4K7S"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    window.saveToDb = async (path, payload) => {
+      try {
+        await push(ref(db, path), {
+          ...payload,
+          tarih: new Date().toLocaleString("tr-TR"),
+          zamanDamgasi: Date.now()
+        });
+        return true;
+      } catch (e) {
+        console.error(e);
+        return false;
+      }
+    };
+  </script>
+
+  <script>
+    let currentMood = "";
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + tabName).classList.add('active');
+    }
+
+    function selectMood(card, moodText, replyText) {
+      document.querySelectorAll('.mood-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      currentMood = moodText;
+
+      document.getElementById('mood-reply-text').textContent = replyText;
+      document.getElementById('mood-status').textContent = "";
+      document.getElementById('mood-response').style.display = 'block';
+    }
+
+    async function sendMoodToFirebase() {
+      if (!currentMood) return;
+      const ok = await window.saveToDb('durumlar', { secim: currentMood });
+      document.getElementById('mood-status').textContent = ok
+        ? "İletildi. Cevap vermek zorunda değilsin, sadece bil istedim."
+        : "Bir sorun oluştu ama sorun değil, buradayım.";
+    }
+
+    async function sendNoteToFirebase() {
+      const input = document.getElementById('note-input');
+      const text = input.value.trim();
+      const status = document.getElementById('note-status');
+      if (!text) {
+        status.textContent = "Boş olsa da sorun değil, ne zaman istersen.";
+        return;
+      }
+      const ok = await window.saveToDb('notlar', { mesaj: text });
+      if (ok) {
+        input.value = "";
+        status.textContent = "Mesajın ulaştı. Cevap beklemek zorunda değilsin, sadece bil istedim.";
+      }
+    }
+
+    function clearNote() {
+      document.getElementById('note-input').value = "";
+      document.getElementById('note-status').textContent = "Hepsi burada kaldı, biraz bile hafiflediyse ne ala.";
+    }
+
+    const circle = document.getElementById('breath-circle');
+    const breathText = document.getElementById('breath-text');
+
+    function runBreathCycle() {
+      breathText.textContent = "Derin bir nefes al...";
+      circle.classList.add('expand');
+
+      setTimeout(() => {
+        breathText.textContent = "Şimdi tut...";
+      }, 4000);
+
+      setTimeout(() => {
+        breathText.textContent = "Yavaşça bırak...";
+        circle.classList.remove('expand');
+      }, 8000);
+    }
+
+    runBreathCycle();
+    setInterval(runBreathCycle, 12000);
+
+    const quotes = [
+      "Beraber atlatacağız, tek başına taşımak zorunda değilsin.",
+      "İstediğin zaman yanında olacağım, açıklama yapmana gerek yok.",
+      "Seni seviyorum; bugün sadece dinlenmeni ve iyi olmanı istiyorum.",
+      "Hiçbir şeyi tek başına çözmek zorunda değilsin, buradayım.",
+      "Kötü günler geçecek, sen yeter ki kendine yüklenme.",
+      "Ne zaman istersen, konuşmasak bile yanındayım."
+    ];
+    let quoteIndex = 0;
+
+    function nextQuote() {
+      quoteIndex = (quoteIndex + 1) % quotes.length;
+      document.getElementById('reminder-quote').textContent = `"${quotes[quoteIndex]}"`;
+    }
+  </script>
+</body>
+</html>

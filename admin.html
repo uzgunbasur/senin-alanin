@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gelen Kayıtlar</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0b1324;
+      color: #f1f5f9;
+      padding: 24px 16px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    h1 { font-size: 1.35rem; color: #7dd3fc; margin-bottom: 18px; }
+    h2 { font-size: 1.05rem; color: #bae6fd; margin: 22px 0 10px; }
+    .login-box {
+      background: #172542;
+      padding: 24px;
+      border-radius: 14px;
+      max-width: 340px;
+      margin: 80px auto;
+      text-align: center;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    button {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .item {
+      background: #172542;
+      border: 1px solid rgba(125, 211, 252, 0.16);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .date { font-size: 0.78rem; color: #94a3b8; margin-bottom: 6px; }
+    .text { font-size: 0.95rem; white-space: pre-wrap; line-height: 1.5; }
+    .empty { color: #64748b; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div id="login" class="login-box">
+    <h1 style="margin-bottom:14px;">Giriş</h1>
+    <input type="password" id="pass" placeholder="Şifre" onkeydown="if(event.key==='Enter') checkPass()" />
+    <button onclick="checkPass()">Aç</button>
+  </div>
+
+  <div id="content" style="display:none;">
+    <h1>Gelen Durumlar ve Notlar</h1>
+    <h2>Seçilen Durumlar</h2>
+    <div id="moods-list" class="empty">Yükleniyor...</div>
+    <h2>İçinden Geçenler (Notlar)</h2>
+    <div id="notes-list" class="empty">Yükleniyor...</div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const SIFRE = "1905"; // Burayı istediğin şifreyle değiştirebilirsin
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCezqz7MxlrRDge4MqeRs8aey9zwsg099Q",
+      authDomain: "senin-alanin.firebaseapp.com",
+      databaseURL: "https://senin-alanin-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "senin-alanin",
+      storageBucket: "senin-alanin.firebasestorage.app",
+      messagingSenderId: "547489193451",
+      appId: "1:547489193451:web:4a26c280dc5eee5160cdae",
+      measurementId: "G-QR1JXY4K7S"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    window.checkPass = () => {
+      if (document.getElementById('pass').value === SIFRE) {
+        document.getElementById('login').style.display = 'none';
+        document.getElementById('content').style.display = 'block';
+        startListening();
+      } else {
+        alert("Yanlış şifre");
+      }
+    };
+
+    function renderList(elId, data, field) {
+      const el = document.getElementById(elId);
+      if (!data) {
+        el.innerHTML = '<div class="empty">Henüz kayıt yok.</div>';
+        return;
+      }
+      const items = Object.values(data).reverse();
+      el.innerHTML = items.map(item => `
+        <div class="item">
+          <div class="date">${item.tarih || ''}</div>
+          <div class="text">${escapeHtml(item[field] || '')}</div>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function startListening() {
+      onValue(ref(db, 'durumlar'), snap => renderList('moods-list', snap.val(), 'secim'));
+      onValue(ref(db, 'notlar'), snap => renderList('notes-list', snap.val(), 'mesaj'));
+    }
+  </script>
+</body>
+</html>

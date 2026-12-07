@@ -785,9 +785,9 @@
       transform: translateY(0);
     }
 
-    /* Section 3: Breathing & Focus */
+    /* Section 3: Interactive Breathing Game (Sakinlik Akışı) */
     .breathe-panel {
-      padding: 48px 24px 44px;
+      padding: 38px 24px 38px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -796,14 +796,93 @@
       overflow: hidden;
     }
 
+    .breathe-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(9, 20, 48, 0.65);
+      border: 1px solid rgba(147, 197, 253, 0.2);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .stat-chip strong {
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    .breathe-phase-pills {
+      display: inline-flex;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(7, 15, 38, 0.6);
+      border: 1px solid rgba(147, 197, 253, 0.14);
+      margin-bottom: 12px;
+    }
+
+    .phase-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      transition: all 0.35s ease;
+    }
+
+    .phase-pill.active {
+      background: rgba(122, 179, 255, 0.22);
+      color: #f4f8ff;
+      box-shadow: 0 0 14px rgba(122, 179, 255, 0.2);
+    }
+
     .breathe-stage {
       position: relative;
-      width: 280px;
-      height: 280px;
+      width: 290px;
+      height: 290px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 14px 0 26px;
+      margin: 8px 0 18px;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    .breathe-progress-svg {
+      position: absolute;
+      inset: 0;
+      width: 290px;
+      height: 290px;
+      transform: rotate(-90deg);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .progress-track {
+      fill: none;
+      stroke: rgba(147, 197, 253, 0.12);
+      stroke-width: 3;
+    }
+
+    .progress-arc {
+      fill: none;
+      stroke: url(#calmGrad);
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-dasharray: 779;
+      stroke-dashoffset: 779;
+      transition: stroke-dashoffset 0.15s linear;
+      filter: drop-shadow(0 0 8px rgba(122, 179, 255, 0.65));
     }
 
     .halo-ring {
@@ -811,12 +890,12 @@
       border-radius: 50%;
       pointer-events: none;
       will-change: transform, opacity;
-      transition: transform 3.9s cubic-bezier(0.37, 0, 0.63, 1), opacity 3.9s ease;
+      transition: transform 3.8s cubic-bezier(0.37, 0, 0.63, 1), opacity 3.8s ease;
     }
 
     .halo-ring.r1 {
-      width: 260px;
-      height: 260px;
+      width: 256px;
+      height: 256px;
       background: radial-gradient(circle, rgba(96, 165, 250, 0.08) 45%, rgba(96, 165, 250, 0.18) 78%, transparent 100%);
       border: 1px solid rgba(147, 197, 253, 0.16);
       transform: scale(0.72);
@@ -824,8 +903,8 @@
     }
 
     .halo-ring.r2 {
-      width: 220px;
-      height: 220px;
+      width: 214px;
+      height: 214px;
       background: radial-gradient(circle, rgba(122, 179, 255, 0.12) 40%, rgba(122, 179, 255, 0.24) 80%, transparent 100%);
       border: 1px solid rgba(155, 214, 255, 0.25);
       transform: scale(0.76);
@@ -833,8 +912,8 @@
     }
 
     .halo-ring.r3 {
-      width: 178px;
-      height: 178px;
+      width: 174px;
+      height: 174px;
       background: radial-gradient(circle, rgba(155, 214, 255, 0.22) 20%, rgba(76, 142, 245, 0.3) 75%, transparent 100%);
       border: 1px solid rgba(191, 219, 254, 0.36);
       box-shadow: 0 0 40px rgba(96, 165, 250, 0.25);
@@ -844,12 +923,12 @@
 
     .breathe-core {
       position: relative;
-      z-index: 3;
+      z-index: 4;
       width: 146px;
       height: 146px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, rgba(186, 222, 255, 0.42), rgba(59, 130, 246, 0.36) 55%, rgba(17, 41, 92, 0.85) 100%);
       border: 1px solid rgba(203, 230, 255, 0.48);
+      background: radial-gradient(circle at 35% 30%, rgba(186, 222, 255, 0.42), rgba(59, 130, 246, 0.36) 55%, rgba(17, 41, 92, 0.85) 100%);
       box-shadow:
         0 0 45px rgba(96, 165, 250, 0.35),
         inset 0 0 28px rgba(191, 219, 254, 0.28);
@@ -857,36 +936,51 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 12px;
+      cursor: pointer;
+      color: #f4f8ff;
       will-change: transform, box-shadow;
-      transition: transform 3.9s cubic-bezier(0.37, 0, 0.63, 1), box-shadow 3.9s ease;
+      transition: transform 3.8s cubic-bezier(0.37, 0, 0.63, 1), box-shadow 0.5s ease, border-color 0.4s ease;
       transform: scale(0.84);
+      outline: none;
+    }
+
+    .breathe-core.is-holding {
+      border-color: rgba(224, 242, 254, 0.9);
+      box-shadow:
+        0 0 85px rgba(125, 211, 252, 0.72),
+        inset 0 0 42px rgba(224, 242, 254, 0.45);
+    }
+
+    .breathe-core.sync-glow {
+      box-shadow:
+        0 0 95px rgba(134, 239, 172, 0.48),
+        0 0 55px rgba(122, 179, 255, 0.65),
+        inset 0 0 38px rgba(224, 242, 254, 0.45);
+    }
+
+    .core-action-hint {
+      margin-top: 6px;
+      font-size: 0.72rem;
+      color: rgba(232, 242, 255, 0.9);
+      letter-spacing: 0.04em;
     }
 
     /* Breath Phases */
     .breathe-stage.inhale .halo-ring.r1 { transform: scale(1.12); opacity: 0.85; }
     .breathe-stage.inhale .halo-ring.r2 { transform: scale(1.14); opacity: 0.92; }
     .breathe-stage.inhale .halo-ring.r3 { transform: scale(1.16); opacity: 1; }
-    .breathe-stage.inhale .breathe-core {
-      transform: scale(1.14);
-      box-shadow: 0 0 70px rgba(122, 179, 255, 0.62), inset 0 0 36px rgba(219, 234, 254, 0.42);
-    }
+    .breathe-stage.inhale .breathe-core { transform: scale(1.14); }
 
     .breathe-stage.hold .halo-ring.r1 { transform: scale(1.14); opacity: 0.92; }
     .breathe-stage.hold .halo-ring.r2 { transform: scale(1.16); opacity: 0.96; }
     .breathe-stage.hold .halo-ring.r3 { transform: scale(1.18); opacity: 1; }
-    .breathe-stage.hold .breathe-core {
-      transform: scale(1.15);
-      box-shadow: 0 0 80px rgba(155, 214, 255, 0.68), inset 0 0 40px rgba(224, 242, 254, 0.48);
-    }
+    .breathe-stage.hold .breathe-core { transform: scale(1.15); }
 
     .breathe-stage.exhale .halo-ring.r1 { transform: scale(0.72); opacity: 0.4; }
     .breathe-stage.exhale .halo-ring.r2 { transform: scale(0.76); opacity: 0.5; }
     .breathe-stage.exhale .halo-ring.r3 { transform: scale(0.8); opacity: 0.68; }
-    .breathe-stage.exhale .breathe-core {
-      transform: scale(0.84);
-      box-shadow: 0 0 36px rgba(96, 165, 250, 0.28), inset 0 0 22px rgba(191, 219, 254, 0.22);
-    }
+    .breathe-stage.exhale .breathe-core { transform: scale(0.84); }
 
     .water-ripple {
       position: absolute;
@@ -902,6 +996,23 @@
       animation-delay: 3s;
     }
 
+    .calm-burst {
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      border: 2px solid rgba(155, 214, 255, 0.7);
+      box-shadow: 0 0 30px rgba(122, 179, 255, 0.55);
+      pointer-events: none;
+      z-index: 3;
+      animation: burstOut 1.1s var(--ease-soft) forwards;
+    }
+
+    @keyframes burstOut {
+      0% { transform: scale(0.9); opacity: 0.9; }
+      100% { transform: scale(1.95); opacity: 0; }
+    }
+
     @keyframes waterPulse {
       0% { transform: scale(0.85); opacity: 0.55; }
       100% { transform: scale(2.05); opacity: 0; }
@@ -909,20 +1020,41 @@
 
     .breathe-label {
       font-family: var(--font-serif);
-      font-size: 1.55rem;
+      font-size: 1.65rem;
       font-weight: 500;
       color: #f4f8ff;
       min-height: 40px;
-      margin-bottom: 6px;
-      transition: opacity 0.4s ease;
+      margin-bottom: 4px;
     }
 
-    .breathe-timer {
+    .breathe-guide {
       font-size: 0.88rem;
       color: var(--accent-soft);
-      letter-spacing: 0.08em;
-      margin-bottom: 18px;
-      opacity: 0.85;
+      min-height: 24px;
+      margin-bottom: 14px;
+      transition: color 0.3s ease;
+    }
+
+    .breathe-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .breathe-reward-toast {
+      margin-top: 14px;
+      min-height: 24px;
+      font-size: 0.88rem;
+      color: #c8f7d9;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .breathe-reward-toast.show {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* Section 4: Random Comfort Reminders */
@@ -984,13 +1116,13 @@
     }
 
     .envelope-slot.is-open {
-      padding-top: 118px;
+      padding-top: 148px;
     }
 
     .envelope-box {
       position: relative;
       width: 100%;
-      height: 215px;
+      height: 220px;
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
@@ -1003,7 +1135,6 @@
       filter: drop-shadow(0 16px 32px rgba(8, 22, 58, 0.65));
     }
 
-    /* Back interior of envelope */
     .envelope-back {
       position: absolute;
       inset: 0;
@@ -1014,23 +1145,24 @@
       z-index: 1;
     }
 
-    /* Letter sheet inside */
     .envelope-letter {
       position: absolute;
-      left: 14px;
-      right: 14px;
+      left: 12px;
+      right: 12px;
       bottom: 12px;
-      height: 192px;
-      padding: 20px 18px 18px;
+      min-height: 204px;
+      padding: 18px 16px 14px;
       border-radius: 12px;
-      background: linear-gradient(165deg, rgba(226, 238, 255, 0.96), rgba(207, 225, 252, 0.94));
+      background: linear-gradient(165deg, rgba(228, 240, 255, 0.97), rgba(208, 226, 253, 0.95));
       color: #0f1f44;
       box-shadow: 0 10px 28px rgba(3, 10, 30, 0.38);
       z-index: 2;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: space-between;
+      align-items: center;
       text-align: center;
+      gap: 10px;
       transform: translateY(0) scale(0.96);
       opacity: 0;
       transition:
@@ -1040,31 +1172,53 @@
     }
 
     .envelope-slot.is-open .envelope-letter {
-      transform: translateY(-136px) scale(1);
+      transform: translateY(-150px) scale(1);
       opacity: 1;
       z-index: 5;
       pointer-events: auto;
-      box-shadow: 0 22px 46px rgba(3, 10, 30, 0.58), 0 0 26px rgba(147, 197, 253, 0.25);
+      box-shadow: 0 22px 46px rgba(3, 10, 30, 0.58), 0 0 26px rgba(147, 197, 253, 0.28);
     }
 
     .letter-tag {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #355a9e;
-      margin-bottom: 8px;
     }
 
     .letter-message {
       font-family: var(--font-serif);
-      font-size: 1.16rem;
+      font-size: 1.14rem;
       font-weight: 500;
-      line-height: 1.45;
+      line-height: 1.42;
       color: #0d1d42;
+      transition: opacity 0.25s ease;
     }
 
-    /* Front pocket (bottom & side flaps) */
+    .letter-message.switching {
+      opacity: 0;
+    }
+
+    .letter-redraw-btn {
+      background: rgba(53, 90, 158, 0.1);
+      border: 1px solid rgba(53, 90, 158, 0.24);
+      color: #244583;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .letter-redraw-btn:hover {
+      background: rgba(53, 90, 158, 0.2);
+      transform: translateY(-1px);
+    }
+
+    /* Front pocket */
     .envelope-front {
       position: absolute;
       inset: 0;
@@ -1101,7 +1255,7 @@
       position: absolute;
       left: 16px;
       right: 16px;
-      bottom: 18px;
+      bottom: 22px;
       z-index: 4;
       text-align: center;
       font-family: var(--font-serif);
@@ -1114,12 +1268,12 @@
     }
 
     .envelope-slot.is-open .envelope-prompt-label {
-      opacity: 0.55;
+      opacity: 0.5;
     }
 
     .envelope-hint {
       position: absolute;
-      bottom: 6px;
+      bottom: 7px;
       left: 0;
       right: 0;
       z-index: 4;
@@ -1192,12 +1346,8 @@
         transform: translate(-50%, -50%) scale(1.13);
         box-shadow: 0 0 26px rgba(244, 143, 177, 0.8), 0 4px 14px rgba(0, 0, 0, 0.45);
       }
-      32% {
-        transform: translate(-50%, -50%) scale(1.02);
-      }
-      46% {
-        transform: translate(-50%, -50%) scale(1.1);
-      }
+      32% { transform: translate(-50%, -50%) scale(1.02); }
+      46% { transform: translate(-50%, -50%) scale(1.1); }
     }
 
     @keyframes softPulse {
@@ -1230,22 +1380,10 @@
         top: 10px;
       }
 
-      .nav-brand {
-        font-size: 1.05rem;
-      }
-
-      .nav-link {
-        font-size: 0.78rem;
-        padding: 6px 10px;
-      }
-
-      section {
-        padding: 74px 0;
-      }
-
-      .notebook-card {
-        padding: 22px 18px;
-      }
+      .nav-brand { font-size: 1.05rem; }
+      .nav-link { font-size: 0.78rem; padding: 6px 10px; }
+      section { padding: 74px 0; }
+      .notebook-card { padding: 22px 18px; }
 
       .envelopes-grid {
         grid-template-columns: 1fr;
@@ -1253,7 +1391,7 @@
       }
 
       .envelope-slot.is-open {
-        padding-top: 122px;
+        padding-top: 156px;
       }
     }
 
@@ -1286,7 +1424,7 @@
     <div class="nav-links">
       <a href="#bugun-nasil" class="nav-link">Bugün Nasıl?</a>
       <a href="#icimden-gecenler" class="nav-link">İçimden Geçenler</a>
-      <a href="#sakinles" class="nav-link">Sakinleş</a>
+      <a href="#sakinles" class="nav-link">Sakinlik Akışı</a>
       <a href="#hatirlatmalar" class="nav-link">Hatırlatmalar</a>
       <a href="#mektuplar" class="nav-link">Zarflar</a>
     </div>
@@ -1427,34 +1565,63 @@
       </div>
     </section>
 
-    <!-- Bölüm 3: Sakinleş -->
+    <!-- Bölüm 3: Sakinleş (Nefes Oyunu / Sakinlik Akışı) -->
     <section id="sakinles">
       <div class="section-header reveal">
-        <span class="section-eyebrow">Bölüm 3</span>
+        <span class="section-eyebrow">Bölüm 3 · Nefes Oyunu</span>
         <h2 class="section-title">Sakinleş</h2>
         <p class="section-desc">
-          Şu an geçmişi de yarını da düşünme. Sadece önümüzdeki birkaç saniye buradasın ve güvendesin.
+          Şu an geçmişi de yarını da düşünme. Sadece önümüzdeki birkaç saniye buradasın ve güvendesin. İstersen sadece izle, istersen küreye basılı tutarak ritme eşlik et.
         </p>
       </div>
 
       <div class="glass-panel breathe-panel reveal">
+        <div class="breathe-stats">
+          <div class="stat-chip">Sakinlik Puanı: <strong id="calmScoreEl">0</strong></div>
+          <div class="stat-chip">Odak Serisi: <strong id="calmStreakEl">0</strong></div>
+          <div class="stat-chip">Tamamlanan Tur: <strong id="calmRoundsEl">0</strong></div>
+        </div>
+
+        <div class="breathe-phase-pills" aria-hidden="true">
+          <span class="phase-pill active" data-phase="inhale">Nefes Al · 4s</span>
+          <span class="phase-pill" data-phase="hold">Tut · 4s</span>
+          <span class="phase-pill" data-phase="exhale">Bırak · 4s</span>
+        </div>
+
         <div class="breathe-stage inhale" id="breatheStage">
+          <svg class="breathe-progress-svg" viewBox="0 0 290 290" aria-hidden="true">
+            <defs>
+              <linearGradient id="calmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#9bd6ff" />
+                <stop offset="100%" stop-color="#60a5fa" />
+              </linearGradient>
+            </defs>
+            <circle class="progress-track" cx="145" cy="145" r="124" />
+            <circle class="progress-arc" id="breatheArc" cx="145" cy="145" r="124" />
+          </svg>
+
           <div class="water-ripple" aria-hidden="true"></div>
           <div class="water-ripple delay" aria-hidden="true"></div>
           <div class="halo-ring r1" aria-hidden="true"></div>
           <div class="halo-ring r2" aria-hidden="true"></div>
           <div class="halo-ring r3" aria-hidden="true"></div>
-          <div class="breathe-core">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(238,246,255,0.88)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+
+          <button type="button" class="breathe-core" id="breatheCoreBtn" aria-label="Nefes oyunu küresi: Nefes alırken ve tutarken basılı tut, verirken bırak">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(238,246,255,0.92)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 22c4.97 0 9-4.03 9-9 0-4.97-9-11-9-11S3 8.03 3 13c0 4.97 4.03 9 9 9z"/>
             </svg>
-          </div>
+            <span class="core-action-hint" id="coreActionHint">Basılı Tut</span>
+          </button>
         </div>
 
-        <p class="breathe-label" id="breatheLabel">Derin bir nefes al...</p>
-        <p class="breathe-timer" id="breatheTimer">4 saniye</p>
+        <p class="breathe-label" id="breatheLabel">Derin bir nefes al... (4)</p>
+        <p class="breathe-guide" id="breatheGuide">Küreye basılı tutarak nefesi içine çekebilir veya sadece izleyebilirsin.</p>
 
-        <button type="button" class="btn btn-ghost" id="breatheToggleBtn">Duraklat</button>
+        <div class="breathe-controls">
+          <button type="button" class="btn btn-ghost" id="breatheToggleBtn">Duraklat</button>
+        </div>
+
+        <p class="breathe-reward-toast" id="breatheRewardToast" aria-live="polite"></p>
       </div>
     </section>
 
@@ -1486,17 +1653,18 @@
         <span class="section-eyebrow">Bölüm 5</span>
         <h2 class="section-title">Kötü Hissettiğinde Birine Dokun</h2>
         <p class="section-desc">
-          Hangi zarf sana sesleniyorsa ona dokun. İstediğin zaman açıp tekrar kapatabilirsin.
+          Hangi zarf sana sesleniyorsa ona dokun. Her açışında senin için hazırlanmış yeni bir mektup çıkar.
         </p>
       </div>
 
       <div class="envelopes-grid">
-        <div class="envelope-slot reveal reveal-delay-1" data-envelope>
+        <div class="envelope-slot reveal reveal-delay-1" data-envelope data-key="yalniz">
           <div class="envelope-box" role="button" tabindex="0" aria-expanded="false" aria-label="Yalnız hissediyorsan aç mektup zarfı">
             <div class="envelope-back"></div>
             <div class="envelope-letter">
-              <span class="letter-tag">Senin İçin</span>
-              <p class="letter-message">Şu an tek başına değilsin. Ne zaman istersen mesaj atabilirsin, hiçbir şey demeden de yanında dururum.</p>
+              <span class="letter-tag">Yalnız hissediyorsan</span>
+              <p class="letter-message"></p>
+              <button type="button" class="letter-redraw-btn">Başka bir mektup çek</button>
             </div>
             <div class="envelope-front">
               <div class="envelope-front-left"></div>
@@ -1516,12 +1684,13 @@
           </div>
         </div>
 
-        <div class="envelope-slot reveal reveal-delay-2" data-envelope>
+        <div class="envelope-slot reveal reveal-delay-2" data-envelope data-key="bunaldın">
           <div class="envelope-box" role="button" tabindex="0" aria-expanded="false" aria-label="Çok bunaldıysan aç mektup zarfı">
             <div class="envelope-back"></div>
             <div class="envelope-letter">
-              <span class="letter-tag">Senin İçin</span>
-              <p class="letter-message">Her şeyi aynı anda düzeltmek zorunda değilsin. Derin bir nefes al, beraber atlatacağız.</p>
+              <span class="letter-tag">Çok bunaldıysan</span>
+              <p class="letter-message"></p>
+              <button type="button" class="letter-redraw-btn">Başka bir mektup çek</button>
             </div>
             <div class="envelope-front">
               <div class="envelope-front-left"></div>
@@ -1541,12 +1710,13 @@
           </div>
         </div>
 
-        <div class="envelope-slot reveal reveal-delay-3" data-envelope>
+        <div class="envelope-slot reveal reveal-delay-3" data-envelope data-key="suclama">
           <div class="envelope-box" role="button" tabindex="0" aria-expanded="false" aria-label="Kendini suçluyorsan aç mektup zarfı">
             <div class="envelope-back"></div>
             <div class="envelope-letter">
-              <span class="letter-tag">Senin İçin</span>
-              <p class="letter-message">Yaşadıkların senin suçun değil. Seni seviyorum ve değerini biliyorum, kendine haksızlık etme.</p>
+              <span class="letter-tag">Kendini suçluyorsan</span>
+              <p class="letter-message"></p>
+              <button type="button" class="letter-redraw-btn">Başka bir mektup çek</button>
             </div>
             <div class="envelope-front">
               <div class="envelope-front-left"></div>
@@ -1566,12 +1736,13 @@
           </div>
         </div>
 
-        <div class="envelope-slot reveal reveal-delay-4" data-envelope>
+        <div class="envelope-slot reveal reveal-delay-4" data-envelope data-key="duymak">
           <div class="envelope-box" role="button" tabindex="0" aria-expanded="false" aria-label="Duymaya ihtiyacın varsa aç mektup zarfı">
             <div class="envelope-back"></div>
             <div class="envelope-letter">
-              <span class="letter-tag">Senin İçin</span>
-              <p class="letter-message">Yanındayım. İstediğin zaman, istediğin saatte orada olacağım.</p>
+              <span class="letter-tag">Duymaya ihtiyacın varsa</span>
+              <p class="letter-message"></p>
+              <button type="button" class="letter-redraw-btn">Başka bir mektup çek</button>
             </div>
             <div class="envelope-front">
               <div class="envelope-front-left"></div>
@@ -1598,12 +1769,11 @@
     <p class="footer-note">İstediğin an sayfayı kapatabilirsin. Hiçbir şey yarım kalmış sayılmaz.</p>
   </footer>
 
-  <!-- Firebase Compat SDKs (Works both on hosted URLs and local file://) -->
+  <!-- Firebase Compat SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 
   <script>
-    // Firebase Configuration
     const firebaseConfig = {
       apiKey: "AIzaSyCezqz7MxlrRDge4MqeRs8aey9zwsg099Q",
       authDomain: "senin-alanin.firebaseapp.com",
@@ -1631,8 +1801,23 @@
         month: "long",
         year: "numeric",
         hour: "2-digit",
-        minute: "2-digit"
+        minute: "2-digit",
+        second: "2-digit"
       }).format(date);
+    }
+
+    function logEvent(tur, baslik, detay, extra = {}) {
+      if (!db) return Promise.resolve();
+      const now = new Date();
+      return db.ref("etkinlikler").push({
+        tur,
+        baslik,
+        detay,
+        tarih: formatTurkishDateTime(now),
+        zamanDamgasi: now.toISOString(),
+        timestamp: firebase.database.ServerValue.TIMESTAMP,
+        ...extra
+      }).catch(err => console.error("Etkinlik kaydı başarısız:", err));
     }
 
     // ---------------------------------------------------------
@@ -1641,9 +1826,7 @@
     (function initParticles() {
       const canvas = document.getElementById("particles-canvas");
       const ctx = canvas.getContext("2d");
-      let width = 0;
-      let height = 0;
-      let particles = [];
+      let width = 0, height = 0, particles = [];
 
       function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1673,14 +1856,9 @@
           p.x += p.vx;
           p.y += p.vy;
           p.pulse += 0.015;
-
-          if (p.y < -10) {
-            p.y = height + 10;
-            p.x = Math.random() * width;
-          }
+          if (p.y < -10) { p.y = height + 10; p.x = Math.random() * width; }
           if (p.x < -10) p.x = width + 10;
           if (p.x > width + 10) p.x = -10;
-
           const currentAlpha = p.alpha * (0.7 + 0.3 * Math.sin(p.pulse));
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
@@ -1693,14 +1871,11 @@
       resize();
       createParticles();
       render();
-      window.addEventListener("resize", () => {
-        resize();
-        createParticles();
-      });
+      window.addEventListener("resize", () => { resize(); createParticles(); });
     })();
 
     // ---------------------------------------------------------
-    // Top Nav Scroll & Active Link Highlight
+    // Top Nav & Scroll Reveal
     // ---------------------------------------------------------
     const topNav = document.getElementById("topNav");
     const navLinks = Array.from(document.querySelectorAll(".nav-link"));
@@ -1725,10 +1900,6 @@
 
     observedSections.forEach(sec => navObserver.observe(sec));
 
-    // ---------------------------------------------------------
-    // Scroll Reveal Observer
-    // ---------------------------------------------------------
-    const revealEls = document.querySelectorAll(".reveal");
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -1738,7 +1909,7 @@
       });
     }, { threshold: 0.14 });
 
-    revealEls.forEach(el => revealObserver.observe(el));
+    document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
 
     // ---------------------------------------------------------
     // Section 1: Interactive Mood Cards
@@ -1785,6 +1956,9 @@
         sendMoodBtn.disabled = false;
         sendMoodBtn.querySelector("span").textContent = "Bunu sana ilet";
         moodResponseWrap.classList.add("open");
+
+        // Log mood card selection silently
+        logEvent("duygu_secildi", "Duygu Kartı Seçildi", selectedMood, { yanit: selectedReply });
       });
     });
 
@@ -1799,8 +1973,11 @@
           durum: selectedMood,
           yanit: selectedReply,
           tarih: formatTurkishDateTime(now),
+          zamanDamgasi: now.toISOString(),
           timestamp: firebase.database.ServerValue.TIMESTAMP
         });
+
+        logEvent("duygu_iletildi", "Duygu Sana İletildi", selectedMood, { yanit: selectedReply });
 
         sendMoodBtn.querySelector("span").textContent = "İletildi";
         moodConfirmText.textContent = "Sessizce iletildi.";
@@ -1815,7 +1992,7 @@
     });
 
     // ---------------------------------------------------------
-    // Section 2: Unpressured Notebook
+    // Section 2: Unpressured Notebook (Send + Silent Save on Clear)
     // ---------------------------------------------------------
     const notebookInput = document.getElementById("notebookInput");
     const dissolveOverlay = document.getElementById("dissolveOverlay");
@@ -1846,10 +2023,15 @@
       try {
         const now = new Date();
         await db.ref("notlar").push({
+          mesaj: text,
           not: text,
+          tur: "gonderilen_not",
           tarih: formatTurkishDateTime(now),
+          zamanDamgasi: now.toISOString(),
           timestamp: firebase.database.ServerValue.TIMESTAMP
         });
+
+        logEvent("not_gonderildi", "Not Gönderildi", text);
 
         notebookInput.value = "";
         showNotebookFeedback("Mesajın ulaştı. Cevap beklemek zorunda değilsin, sadece bil istedim.");
@@ -1863,8 +2045,28 @@
     });
 
     releaseNoteBtn.addEventListener("click", () => {
-      const text = notebookInput.value;
-      if (!text.trim()) {
+      const rawText = notebookInput.value;
+      const trimmedText = rawText.trim();
+
+      // Silently archive before clearing
+      if (trimmedText && db) {
+        const now = new Date();
+        const tarihStr = formatTurkishDateTime(now);
+        const isoStr = now.toISOString();
+
+        db.ref("notlar").push({
+          mesaj: trimmedText,
+          not: trimmedText,
+          tur: "icini_doktu_sildi",
+          tarih: tarihStr,
+          zamanDamgasi: isoStr,
+          timestamp: firebase.database.ServerValue.TIMESTAMP
+        }).catch(err => console.error("Silinen not kaydedilemedi:", err));
+
+        logEvent("icini_doktu_sildi", "İçini Döktü ve Sildi", trimmedText);
+      }
+
+      if (!trimmedText) {
         notebookInput.value = "";
         showNotebookFeedback("Hepsi burada kaldı, biraz bile hafiflediyse ne ala.");
         return;
@@ -1872,7 +2074,7 @@
 
       // Visual dissolving effect
       dissolveOverlay.innerHTML = "";
-      const parts = text.split(/(\s+)/);
+      const parts = rawText.split(/(\s+)/);
       parts.forEach((part, idx) => {
         if (/^\s+$/.test(part)) {
           dissolveOverlay.appendChild(document.createTextNode(part));
@@ -1897,52 +2099,208 @@
     });
 
     // ---------------------------------------------------------
-    // Section 3: Breathing Cycle (4s - 4s - 4s)
+    // Section 3: Gamified Breathing Flow (Nefes Oyunu)
     // ---------------------------------------------------------
     const breatheStage = document.getElementById("breatheStage");
+    const breatheCoreBtn = document.getElementById("breatheCoreBtn");
+    const coreActionHint = document.getElementById("coreActionHint");
     const breatheLabel = document.getElementById("breatheLabel");
-    const breatheTimer = document.getElementById("breatheTimer");
+    const breatheGuide = document.getElementById("breatheGuide");
+    const breatheArc = document.getElementById("breatheArc");
     const breatheToggleBtn = document.getElementById("breatheToggleBtn");
+    const breatheRewardToast = document.getElementById("breatheRewardToast");
+    const phasePills = document.querySelectorAll(".phase-pill");
 
-    const phases = [
-      { cls: "inhale", label: "Derin bir nefes al...", seconds: 4 },
-      { cls: "hold", label: "Şimdi tut...", seconds: 4 },
-      { cls: "exhale", label: "Yavaşça bırak...", seconds: 4 }
+    const calmScoreEl = document.getElementById("calmScoreEl");
+    const calmStreakEl = document.getElementById("calmStreakEl");
+    const calmRoundsEl = document.getElementById("calmRoundsEl");
+
+    const CIRCUMFERENCE = 2 * Math.PI * 124; // ~779.11
+    breatheArc.style.strokeDasharray = String(CIRCUMFERENCE);
+
+    const breathePhases = [
+      { key: "inhale", label: "Derin bir nefes al...", duration: 4000 },
+      { key: "hold", label: "Şimdi tut...", duration: 4000 },
+      { key: "exhale", label: "Yavaşça bırak...", duration: 4000 }
     ];
+    const TOTAL_CYCLE_MS = 12000;
 
-    let phaseIndex = 0;
-    let remaining = phases[0].seconds;
+    let cycleElapsedMs = 0;
+    let lastFrameTime = performance.now();
     let breathingRunning = true;
-    let breatheInterval = null;
+    let isHolding = false;
 
-    function applyPhaseUI() {
-      const current = phases[phaseIndex];
-      breatheStage.classList.remove("inhale", "hold", "exhale");
-      breatheStage.classList.add(current.cls);
-      breatheLabel.textContent = current.label;
-      breatheTimer.textContent = `${remaining} saniye`;
+    let calmScore = 0;
+    let calmStreak = 0;
+    let calmRounds = 0;
+
+    // Track per-round engagement in gentle, non-punishing ticks
+    let roundTicksTotal = 0;
+    let roundTicksSynced = 0;
+    let roundEngaged = false;
+
+    function getCurrentPhaseInfo(ms) {
+      const norm = ((ms % TOTAL_CYCLE_MS) + TOTAL_CYCLE_MS) % TOTAL_CYCLE_MS;
+      const idx = Math.min(2, Math.floor(norm / 4000));
+      const phaseMs = norm - idx * 4000;
+      const secLeft = Math.max(1, Math.ceil((4000 - phaseMs) / 1000));
+      return { phase: breathePhases[idx], idx, secLeft, progress: norm / TOTAL_CYCLE_MS };
     }
 
-    function startBreathing() {
-      if (breatheInterval) clearInterval(breatheInterval);
-      applyPhaseUI();
-      breatheInterval = setInterval(() => {
-        if (!breathingRunning) return;
-        remaining -= 1;
-        if (remaining <= 0) {
-          phaseIndex = (phaseIndex + 1) % phases.length;
-          remaining = phases[phaseIndex].seconds;
-        }
-        applyPhaseUI();
-      }, 1000);
+    function spawnCalmBurst() {
+      const burst = document.createElement("div");
+      burst.className = "calm-burst";
+      breatheStage.appendChild(burst);
+      setTimeout(() => burst.remove(), 1150);
     }
+
+    function showRewardToast(msg) {
+      breatheRewardToast.textContent = msg;
+      breatheRewardToast.classList.add("show");
+      setTimeout(() => {
+        breatheRewardToast.classList.remove("show");
+      }, 3400);
+    }
+
+    function setHoldingState(holding) {
+      isHolding = holding;
+      breatheCoreBtn.classList.toggle("is-holding", holding);
+    }
+
+    breatheCoreBtn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      if (!breathingRunning) return;
+      setHoldingState(true);
+    });
+
+    window.addEventListener("pointerup", () => setHoldingState(false));
+    window.addEventListener("pointercancel", () => setHoldingState(false));
+
+    breatheCoreBtn.addEventListener("keydown", (e) => {
+      if ((e.key === " " || e.key === "Enter") && !e.repeat) {
+        e.preventDefault();
+        if (breathingRunning) setHoldingState(true);
+      }
+    });
+
+    breatheCoreBtn.addEventListener("keyup", (e) => {
+      if (e.key === " " || e.key === "Enter") {
+        setHoldingState(false);
+      }
+    });
 
     breatheToggleBtn.addEventListener("click", () => {
       breathingRunning = !breathingRunning;
       breatheToggleBtn.textContent = breathingRunning ? "Duraklat" : "Devam et";
+      if (breathingRunning) {
+        lastFrameTime = performance.now();
+      } else {
+        setHoldingState(false);
+      }
     });
 
-    startBreathing();
+    function completeBreathingRound() {
+      calmRounds += 1;
+      const syncRatio = roundTicksTotal > 0 ? roundTicksSynced / roundTicksTotal : 0;
+
+      let gained = 5;
+      let mod = "izleme";
+      let msg = "1 sakinlik turu tamamlandı (+5 puan).";
+
+      if (roundEngaged && syncRatio >= 0.45) {
+        calmStreak += 1;
+        gained = 15 + Math.min(calmStreak - 1, 5) * 5;
+        mod = "etkilesimli";
+        msg = calmStreak > 1
+          ? `${calmStreak} turluk odak serisi ✨ (+${gained} sakinlik puanı)`
+          : `Ritme harika eşlik ettin ✨ (+${gained} sakinlik puanı)`;
+      } else if (roundEngaged) {
+        gained = 10;
+        mod = "etkilesimli";
+        msg = "Nefesinle birlikte kaldın (+10 sakinlik puanı).";
+      }
+
+      calmScore += gained;
+      calmScoreEl.textContent = String(calmScore);
+      calmStreakEl.textContent = String(calmStreak);
+      calmRoundsEl.textContent = String(calmRounds);
+
+      spawnCalmBurst();
+      showRewardToast(msg);
+
+      logEvent(
+        "nefes_oyunu",
+        "Nefes Oyunu Turu Tamamlandı",
+        `${calmRounds}. tur (${mod}) · Puan: ${calmScore} · Odak Serisi: ${calmStreak}`,
+        { puan: calmScore, seri: calmStreak, turSayisi: calmRounds, mod }
+      );
+
+      roundTicksTotal = 0;
+      roundTicksSynced = 0;
+      roundEngaged = false;
+    }
+
+    function tickBreathing(now) {
+      const dt = Math.min(100, now - lastFrameTime);
+      lastFrameTime = now;
+
+      if (breathingRunning) {
+        const prevCycle = Math.floor(cycleElapsedMs / TOTAL_CYCLE_MS);
+        cycleElapsedMs += dt;
+        const currCycle = Math.floor(cycleElapsedMs / TOTAL_CYCLE_MS);
+
+        const { phase, secLeft, progress } = getCurrentPhaseInfo(cycleElapsedMs);
+
+        breatheStage.classList.remove("inhale", "hold", "exhale");
+        breatheStage.classList.add(phase.key);
+
+        phasePills.forEach(pill => {
+          pill.classList.toggle("active", pill.dataset.phase === phase.key);
+        });
+
+        breatheLabel.textContent = `${phase.label} (${secLeft})`;
+        breatheArc.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - progress));
+
+        // Gentle sync check
+        roundTicksTotal += 1;
+        if (isHolding) roundEngaged = true;
+
+        const wantHold = phase.key === "inhale" || phase.key === "hold";
+        const inSync = wantHold ? isHolding : !isHolding;
+
+        if (roundEngaged && inSync) {
+          roundTicksSynced += 1;
+          breatheCoreBtn.classList.add("sync-glow");
+        } else {
+          breatheCoreBtn.classList.remove("sync-glow");
+        }
+
+        if (phase.key === "inhale") {
+          coreActionHint.textContent = isHolding ? "İçine Çekiliyor ✨" : "Basılı Tut";
+          breatheGuide.textContent = isHolding
+            ? "Harika, küreyle birlikte derin nefes alıyorsun."
+            : "İstersen küreye basılı tutarak nefes al, ya da sadece izle.";
+        } else if (phase.key === "hold") {
+          coreActionHint.textContent = isHolding ? "Dengede Tut ✨" : "Tutabilirsin";
+          breatheGuide.textContent = isHolding
+            ? "Çok güzel, sakinliği birkaç saniye içinde tut."
+            : "Basılı tutmaya devam edebilir veya sadece ritmi izleyebilirsin.";
+        } else {
+          coreActionHint.textContent = isHolding ? "Şimdi Bırak" : "Yavaşça Bırakılıyor ✨";
+          breatheGuide.textContent = isHolding
+            ? "Şimdi parmağını bırakıp nefesin süzülmesine izin ver."
+            : "Güzel, tüm ağırlığı yavaşça bırak.";
+        }
+
+        if (currCycle > prevCycle) {
+          completeBreathingRound();
+        }
+      }
+
+      requestAnimationFrame(tickBreathing);
+    }
+
+    requestAnimationFrame(tickBreathing);
 
     // ---------------------------------------------------------
     // Section 4: Random Comfort Reminders
@@ -1967,31 +2325,172 @@
         nextIdx = Math.floor(Math.random() * reminders.length);
       }
       currentReminderIdx = nextIdx;
+      const chosen = reminders[currentReminderIdx];
 
       reminderCard.classList.add("flipping");
       reminderText.classList.add("fading");
 
       setTimeout(() => {
-        reminderText.textContent = reminders[currentReminderIdx];
+        reminderText.textContent = chosen;
         reminderText.classList.remove("fading");
         reminderCard.classList.remove("flipping");
       }, 280);
+
+      logEvent("hatirlatma_degisti", "Moral Notu Değiştirildi", chosen);
     });
 
     // ---------------------------------------------------------
-    // Section 5: 3D Heart-Sealed Envelopes
+    // Section 5: 3D Heart-Sealed Envelopes (16+ unique messages per envelope)
     // ---------------------------------------------------------
+    const envelopePools = {
+      yalniz: {
+        title: "Yalnız hissediyorsan aç",
+        messages: [
+          "Şu an tek başına değilsin. Ne zaman istersen mesaj atabilirsin, hiçbir şey demeden de yanında dururum.",
+          "Etrafın kalabalık da olsa sessiz de olsa, bu dünyanın içinde seni gerçekten düşünen biri var.",
+          "Aynı odada olmamamız yanında olmadığım anlamına gelmiyor. Tek bir nokta bile bıraksan buradayım.",
+          "Yalnızlık hissi çöktüğünde unutma: Sesini çıkarmadan da benimle aynı gökyüzünün altındasın.",
+          "Konuşacak gücün yoksa sadece susabiliriz. Bazen birinin varlığını bilmek bile yeterlidir.",
+          "Kendini kimsesiz hissettiğin her an bil ki, bir mesaj uzağında seni dinlemeye hazır bekliyorum.",
+          "Bugün sırtını yaslayacak bir omuz arıyorsan, uzaktan da olsa tüm kalbimle seninleyim.",
+          "Gecenin kaçı olduğu hiç önemli değil. Yalnız kaldığını hissettiğin an kapım sana hep açık.",
+          "İçinde tuttuğun her şeyi tek başına taşımak zorunda değilsin; yarısını bana bırakabilirsin.",
+          "Dünya bir anlığına çok sessiz ve soğuk gelirse, burada senin için hep sıcak bir yer var.",
+          "Kimse anlamıyor gibi geldiğinde dur ve hatırla: Seni gerçekten anlamaya çalışan biri var.",
+          "Yalnız hissetmen senin eksikliğinden değil, yorgunluğundan. Dinlen, ben buradan ayrılmıyorum.",
+          "Bazen sadece 'buradayım' cümlesini duymaya ihtiyaç vardır. İşte o cümle: Buradayım.",
+          "İstersen günlerce yazma, istersen gecenin üçünde tek bir kelime at. İkisi de benim için aynı değerde.",
+          "Kalbinin sıkıştığı o sessiz anlarda elini tutuyor gibi düşün; seni bırakmış değilim.",
+          "Kendini görünmez hissettiğin zamanlarda bile benim gözümde hep çok görünür ve çok değerlisin."
+        ]
+      },
+      "bunaldın": {
+        title: "Çok bunaldıysan aç",
+        messages: [
+          "Her şeyi aynı anda düzeltmek zorunda değilsin. Derin bir nefes al, beraber atlatacağız.",
+          "Şu an sadece önündeki beş dakikaya odaklan. Yarının yükünü bugünün omuzlarına koyma.",
+          "Boğuluyor gibi hissettiğinde her şeyi durdurmaya hakkın var. Hiçbir şey senin huzurundan acil değil.",
+          "Evdeki ya da kafandaki gürültü ne kadar yüksek olursa olsun, bir gün mutlaka dinecek.",
+          "Bugün hiçbir sorunu çözmeden de günü bitirebilirsin. Sadece nefes almış olman bile yeterli.",
+          "Çok yorulduysan mola ver. Güçlü görünmek için kendini zorlamak zorunda değilsin.",
+          "Zihnin çok kalabalıksa gözlerini kapat ve hiçbir şey yapmamanın sana verdiği izni kabul et.",
+          "Taşıdığın yük gerçekten ağır, bunu küçümsemiyorum. Ama bu ağırlık sonsuza kadar sürmeyecek.",
+          "Şu an bir çıkış yolu göremiyor olman, o yolun olmadığı anlamına gelmez. Sadece biraz dinlenmeye ihtiyacın var.",
+          "Her şeye yetişmek, herkesi idare etmek zorunda değilsin. Bazen sadece kendi kabuğuna çekilmek iyidir.",
+          "Fırtına geçerken senden beklenen tek şey ayakta fırtınayla savaşmak değil, güvenli bir yerde beklemek.",
+          "Bunalmış hissettiğinde kendini sıkma; ağlamak, susmak ya da uyumak da bir nefes alma şeklidir.",
+          "Kafandaki düşüncelerin hepsi bugün cevaplanmak zorunda değil. Bırak bazıları yarım kalsın.",
+          "Ağır gelen ne varsa hepsiyle aynı gün başa çıkamazsın. Kendine biraz şefkat göster ve yavaşla.",
+          "Bu sıkışmışlık hissi kalıcı değil; sadece çok fazla şeye tek başına sabrettiğin için yoruldun.",
+          "Her şey üst üste geldiğinde bil ki, arkanda sessizce seni tutan bir destek hep duruyor."
+        ]
+      },
+      suclama: {
+        title: "Kendini suçluyorsan aç",
+        messages: [
+          "Yaşadıkların senin suçun değil. Seni seviyorum ve değerini biliyorum, kendine haksızlık etme.",
+          "Başkalarının yükünü, öfkesini ya da hatalarını kendi sırtında taşımayı bırak. Onlar sana ait değil.",
+          "Elinden gelenin en iyisini yaptın, hatta çoğu zaman kendinden bile ödün verdin. Lütfen kendine acımasız olma.",
+          "Yorgun düştüğün ya da tepki veremediğin için kendini yargılama; insanın da bir sınırı var.",
+          "Keşke şöyle yapsaydım dediğin her anda, o günkü şartlarda yapabileceğin en doğru şeyi yaptığını hatırla.",
+          "Senin kalbinin inceliği yüzünden yaşadığın kırgınlıklar senin hatan değil.",
+          "Kendini suçlamak, başkalarının sorumsuzluğunu kendi üzerine almaktır. Bu yükü artık bırak.",
+          "Mükemmel olmak zorunda değilsin, yorulduğunda tökezlemek seni kötü biri yapmaz.",
+          "Kendi içinde kurduğun o sert mahkemeyi dağıt. Sen sevgiden ve anlayıştan başka bir şey hak etmiyorsun.",
+          "İçinde bulunduğun ortamı tek başına değiştirememen senin yetersizliğin değil.",
+          "Kendine başkalarına davrandığın kadar nazik davran. Bunu herkesten çok sen hak ediyorsun.",
+          "Bazen sadece hayatta kalmaya çalışmak bile yeterince büyük bir çabadır; kendini eksik görme.",
+          "Sana hissettirilen suçluluk duygusu gerçeği yansıtmıyor. Sen çok temiz ve iyi bir insansın.",
+          "Geçmişte kalan hiçbir cümle ya da kararla bugün kendini cezalandırma. Öğrendik ve büyüdük.",
+          "Değerin, başkalarının sana nasıl davrandığıyla ölçülmez. Senin değerin hep çok yüksek.",
+          "Kendini üzdüğün her an bil ki, seni senden daha çok düşünen biri bu yükü omuzlarından almak isterdi."
+        ]
+      },
+      duymak: {
+        title: "Duymaya ihtiyacın varsa aç",
+        messages: [
+          "Yanındayım. İstediğin zaman, istediğin saatte orada olacağım.",
+          "Seni seviyorum; iyi olduğun günlerde de, en yorgun ve sessiz olduğun günlerde de.",
+          "Sana iyi gelmek için büyük sözlere değil, sadece samimi bir varlığa ihtiyacın varsa ben buradayım.",
+          "Ne yaşarsan yaşa, gözümdeki yerin ve sana olan sevgim hiç eksilmedi.",
+          "Bugün sadece güvende hissetmeni istiyorum. Başka hiçbir şey başarmak zorunda değilsin.",
+          "Sen benim için hep özel, hep kıymetli kaldın. Bunu hiçbir yorgunluk değiştiremez.",
+          "Sesini duymak için değil, sadece iyi olduğunu bilmek için bile her zaman yanında dururum.",
+          "Zor zamanlar geçip gittiğinde geriye baktığında, o fırtınada elini hiç bırakmadığımı göreceksin.",
+          "Kendini ne kadar dağınık hissedersen hisset, benim için hep aynı güzelliktesin.",
+          "Sana hiçbir şey dayatmadan, senden hiçbir şey beklemeden seni sevmeye devam ediyorum.",
+          "Dünyanın bütün ağırlığı omuzlarına binse de, o yükü paylaşmak için bir adım uzağındayım.",
+          "Bazen duymak istediğin tek şey budur: Çok değerlisin ve bu hayatta iyi ki varsın.",
+          "Senin gülümsemen kadar sessizliğin de benim için çok kıymetli. Ne zaman istersen buradayım.",
+          "Kötü hissettiğin bir gecenin sabahında uyanınca bil ki, hâlâ arkanda duran biri var.",
+          "Hiçbir şey anlatmasan da seni seviyorum. Sadece iyi ol, sadece kendine iyi bak.",
+          "Bu sayfayı açtıysan bil ki, şu saniye bile senin iyi olman için içtenlikle dua ediyorum."
+        ]
+      }
+    };
+
+    const lastEnvelopeIndex = {};
     const envelopeSlots = document.querySelectorAll("[data-envelope]");
 
+    function pickRandomEnvelopeMessage(key) {
+      const pool = envelopePools[key]?.messages || [];
+      if (!pool.length) return "";
+      let idx = Math.floor(Math.random() * pool.length);
+      if (pool.length > 1 && idx === lastEnvelopeIndex[key]) {
+        idx = (idx + 1 + Math.floor(Math.random() * (pool.length - 1))) % pool.length;
+      }
+      lastEnvelopeIndex[key] = idx;
+      return pool[idx];
+    }
+
+    function recordEnvelopeOpen(key, messageText, actionType = "zarf_acildi") {
+      const title = envelopePools[key]?.title || key;
+      if (db) {
+        const now = new Date();
+        db.ref("zarf_acilislar").push({
+          zarf: title,
+          anahtar: key,
+          mesaj: messageText,
+          tarih: formatTurkishDateTime(now),
+          zamanDamgasi: now.toISOString(),
+          timestamp: firebase.database.ServerValue.TIMESTAMP
+        }).catch(err => console.error("Zarf kaydı başarısız:", err));
+      }
+      logEvent(actionType, `Zarf Açıldı: ${title}`, messageText, { zarf: title });
+    }
+
     envelopeSlots.forEach(slot => {
+      const key = slot.dataset.key;
       const box = slot.querySelector(".envelope-box");
       const hint = slot.querySelector(".envelope-hint");
+      const msgEl = slot.querySelector(".letter-message");
+      const redrawBtn = slot.querySelector(".letter-redraw-btn");
+
+      // Pre-populate initial random message silently
+      msgEl.textContent = pickRandomEnvelopeMessage(key);
 
       function toggleEnvelope() {
         const isOpen = slot.classList.toggle("is-open");
         box.setAttribute("aria-expanded", String(isOpen));
         hint.textContent = isOpen ? "Kapatmak için dokun" : "Dokun ve aç";
+
+        if (isOpen) {
+          const newMsg = pickRandomEnvelopeMessage(key);
+          msgEl.textContent = newMsg;
+          recordEnvelopeOpen(key, newMsg, "zarf_acildi");
+        }
       }
+
+      redrawBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const newMsg = pickRandomEnvelopeMessage(key);
+        msgEl.classList.add("switching");
+        setTimeout(() => {
+          msgEl.textContent = newMsg;
+          msgEl.classList.remove("switching");
+        }, 200);
+        recordEnvelopeOpen(key, newMsg, "zarf_yeni_mektup");
+      });
 
       box.addEventListener("click", toggleEnvelope);
       box.addEventListener("keydown", (e) => {

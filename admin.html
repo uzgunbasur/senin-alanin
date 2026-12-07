@@ -59,7 +59,6 @@
       box-shadow: 0 22px 54px rgba(2, 6, 20, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
 
-    /* Login */
     .login-view { position: relative; z-index: 2; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
     .login-card { width: min(100%, 420px); padding: 40px 32px; text-align: center; animation: fadeUp 0.8s var(--ease-soft); }
     .login-card.shake { animation: shake 0.45s ease; }
@@ -83,7 +82,6 @@
     .btn-primary:hover { transform: translateY(-1px); }
     .login-error { margin-top: 14px; min-height: 20px; font-size: 0.86rem; color: var(--danger-soft); }
 
-    /* Dashboard */
     .dashboard-view { position: relative; z-index: 2; width: min(95%, 1200px); margin: 0 auto; padding: 28px 0 72px; display: none; }
     .dashboard-view.active { display: block; animation: fadeUp 0.7s var(--ease-soft); }
 
@@ -98,7 +96,6 @@
     .btn-ghost { padding: 8px 15px; border-radius: 999px; background: rgba(15, 31, 68, 0.6); border: 1px solid rgba(147, 197, 253, 0.22); color: var(--text-secondary); font-family: var(--font-sans); font-size: 0.84rem; cursor: pointer; text-decoration: none; transition: all 0.25s ease; }
     .btn-ghost:hover { background: rgba(25, 48, 98, 0.78); color: #fff; border-color: rgba(147, 197, 253, 0.42); }
 
-    /* Top Priority Relationship Envelope Banner */
     .rel-alert-banner {
       padding: 18px 22px;
       margin-bottom: 18px;
@@ -116,7 +113,6 @@
     .rel-alert-headline { font-size: 1rem; font-weight: 500; color: #fff; }
     .rel-alert-time { font-size: 0.8rem; color: var(--text-secondary); }
 
-    /* Main Admin Navigation Tabs */
     .admin-tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
     .admin-tab {
       padding: 9px 16px; border-radius: 999px;
@@ -130,7 +126,6 @@
     .panel-section { display: none; }
     .panel-section.active { display: block; animation: fadeUp 0.4s var(--ease-soft); }
 
-    /* Settings & Letter Editor Cards */
     .editor-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; align-items: start; }
     .card-box { padding: 24px; }
     .card-title { font-family: var(--font-serif); font-size: 1.55rem; font-weight: 500; margin-bottom: 6px; }
@@ -147,7 +142,6 @@
     .field-input:focus, .field-textarea:focus { border-color: rgba(122, 179, 255, 0.65); }
     .save-feedback { margin-top: 10px; font-size: 0.84rem; color: var(--live-green); min-height: 20px; }
 
-    /* Chat Box in Admin */
     .chat-shell { display: flex; flex-direction: column; height: 68vh; min-height: 480px; overflow: hidden; }
     .chat-header { padding: 14px 20px; border-bottom: 1px solid rgba(147, 197, 253, 0.14); display: flex; align-items: center; justify-content: space-between; }
     .chat-messages { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
@@ -181,7 +175,6 @@
     .send-circle-btn { flex-shrink: 0; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(173, 213, 255, 0.4); background: linear-gradient(135deg, rgba(84, 148, 245, 0.92), rgba(56, 114, 218, 0.92)); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .chat-status-line { font-size: 0.76rem; color: var(--text-muted); min-height: 16px; }
 
-    /* Feeds Grid */
     .columns-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
     .feed-section { padding: 22px; }
     .feed-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(147, 197, 253, 0.12); }
@@ -227,7 +220,6 @@
   </div>
   <canvas id="particles-canvas" aria-hidden="true"></canvas>
 
-  <!-- Password Gate -->
   <section class="login-view" id="loginView">
     <div class="glass-panel login-card" id="loginCard">
       <div class="lock-badge" aria-hidden="true">
@@ -255,7 +247,6 @@
     </div>
   </section>
 
-  <!-- Dashboard -->
   <main class="dashboard-view" id="dashboardView">
     <header class="glass-panel dash-header">
       <div class="dash-title-group">
@@ -271,7 +262,6 @@
       </div>
     </header>
 
-    <!-- Priority Relationship Envelope Step Notification Banner -->
     <div class="glass-panel rel-alert-banner" id="relAlertBanner">
       <div class="rel-alert-left">
         <span class="rel-alert-eyebrow">İlişki Zarfı Son Durumu</span>
@@ -281,14 +271,12 @@
       <button type="button" class="btn-ghost" id="jumpRelLogsBtn">Tüm Onay Adımlarını Gör</button>
     </div>
 
-    <!-- Main Admin Tabs -->
     <div class="admin-tabs" role="tablist">
       <button type="button" class="admin-tab active" data-panel="panelLogs">Kayıtlar &amp; Canlı Akış</button>
       <button type="button" class="admin-tab" data-panel="panelChat">Yazış (<span id="adminChatPeerLabel">Sude</span>)</button>
       <button type="button" class="admin-tab" data-panel="panelSettings">İlişki Mektubu &amp; İsimler</button>
     </div>
 
-    <!-- PANEL 1: Logs & Live Feeds -->
     <div class="panel-section active" id="panelLogs">
       <div class="columns-grid">
         <section class="glass-panel feed-section" id="relLogsSection">
@@ -341,7 +329,6 @@
       </div>
     </div>
 
-    <!-- PANEL 2: Two-Way Real-Time Chat -->
     <div class="panel-section" id="panelChat">
       <div class="glass-panel chat-shell">
         <div class="chat-header">
@@ -391,7 +378,6 @@
       </div>
     </div>
 
-    <!-- PANEL 3: Relationship Letter Editor & Name Customization -->
     <div class="panel-section" id="panelSettings">
       <div class="editor-grid">
         <section class="glass-panel card-box">
@@ -430,12 +416,10 @@
     </div>
   </main>
 
-  <!-- Image Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
     <img id="lightboxImg" src="" alt="Büyütülmüş fotoğraf" />
   </div>
 
-  <!-- Firebase Compat SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 
@@ -465,7 +449,6 @@
       sekmeAdi: "Yazış"
     };
 
-    // Particles
     (function initParticles() {
       const canvas = document.getElementById("particles-canvas");
       const ctx = canvas.getContext("2d");
@@ -498,7 +481,6 @@
       window.addEventListener("resize", () => { resize(); create(); });
     })();
 
-    // Auth Elements
     const loginView = document.getElementById("loginView");
     const loginCard = document.getElementById("loginCard");
     const loginForm = document.getElementById("loginForm");
@@ -509,7 +491,6 @@
     const logoutBtn = document.getElementById("logoutBtn");
     const lastUpdateText = document.getElementById("lastUpdateText");
 
-    // Admin Tabs
     const adminTabs = document.querySelectorAll(".admin-tab");
     const panelSections = document.querySelectorAll(".panel-section");
     const jumpRelLogsBtn = document.getElementById("jumpRelLogsBtn");
@@ -589,7 +570,7 @@
       const items = [];
       snapshot.forEach(child => {
         const val = child.val() || {};
-        items.push({ id: child.key, ...val, _sortTime: typeof val.timestamp === "number" ? val.timestamp : 0 });
+        items.push({ id: child.key, ...val, _sortTime: typeof val.timestamp === "number" ? val.timestamp : (Date.parse(val.zamanDamgasi || "") || 0) });
       });
       items.sort((a, b) => (b._sortTime !== a._sortTime ? b._sortTime - a._sortTime : b.id.localeCompare(a.id)));
       return items;
@@ -722,7 +703,6 @@
       activeRefs.push(ref);
     }
 
-    // Settings & Relationship Letter Editor
     const relLetterEditor = document.getElementById("relLetterEditor");
     const saveRelLetterBtn = document.getElementById("saveRelLetterBtn");
     const relLetterSaveMsg = document.getElementById("relLetterSaveMsg");
@@ -760,7 +740,6 @@
       setTimeout(() => { namesSaveMsg.textContent = ""; }, 4000);
     });
 
-    // Admin Two-Way Chat
     const adminChatMessages = document.getElementById("adminChatMessages");
     const adminChatInput = document.getElementById("adminChatInput");
     const sendAdminChatBtn = document.getElementById("sendAdminChatBtn");
@@ -801,7 +780,12 @@
       if (!txt) return;
       adminChatInput.value = "";
       adminChatInput.style.height = "42px";
-      await pushAdminChatMessage({ tur: "metin", metin: txt });
+      try {
+        await pushAdminChatMessage({ tur: "metin", metin: txt });
+      } catch (err) {
+        console.error(err);
+        setAdminChatStatus("Mesaj gönderilemedi.");
+      }
     }
 
     sendAdminChatBtn.addEventListener("click", sendAdminText);
@@ -925,7 +909,6 @@
       if (listenersAttached) return;
       listenersAttached = true;
 
-      // 1. Relationship envelope logs + top banner
       const relLatestHeadline = document.getElementById("relLatestHeadline");
       const relLatestTime = document.getElementById("relLatestTime");
       watchCollection(
@@ -945,7 +928,6 @@
         }
       );
 
-      // 2. Relationship replies ("Sen ne düşünüyorsun?")
       watchCollection(
         "iliski_yanitlari",
         document.getElementById("relRepliesList"),
@@ -953,13 +935,11 @@
         "Henüz ilişki mektubuna yazılmış bir yanıt yok."
       );
 
-      // 3. All events, notes, moods, heart envelopes
       watchCollection("etkinlikler", document.getElementById("etkinliklerList"), document.getElementById("etkinlikCount"), "Henüz bir etkileşim yok.");
       watchCollection("notlar", document.getElementById("notlarList"), document.getElementById("notCount"), "Henüz not ya da silinen metin yok.");
       watchCollection("durumlar", document.getElementById("durumlarList"), document.getElementById("durumCount"), "Henüz iletilen durum yok.");
       watchCollection("zarf_acilislar", document.getElementById("zarflarList"), document.getElementById("zarfCount"), "Henüz açılan kalpli zarf yok.");
 
-      // 4. Identity settings sync
       const namesRef = db.ref("ayarlar/isimler");
       namesRef.on("value", (snap) => {
         const val = snap.val();
@@ -975,7 +955,6 @@
       });
       activeRefs.push(namesRef);
 
-      // 5. Relationship letter content sync
       const letterRef = db.ref("iliski_mektubu/icerik");
       letterRef.on("value", (snap) => {
         const val = snap.val();
@@ -983,11 +962,19 @@
       });
       activeRefs.push(letterRef);
 
-      // 6. Live Chat messages
-      const chatRef = db.ref("mesajlasma").orderByChild("timestamp");
+      const chatRef = db.ref("mesajlasma");
       chatRef.on("value", (snap) => {
         const list = [];
-        snap.forEach(c => list.push({ id: c.key, ...c.val() }));
+        snap.forEach(c => {
+          const val = c.val() || {};
+          list.push({
+            id: c.key,
+            ...val,
+            _ts: typeof val.timestamp === "number" ? val.timestamp : (Date.parse(val.zamanDamgasi || "") || 0)
+          });
+        });
+        list.sort((a, b) => (a._ts !== b._ts ? a._ts - b._ts : a.id.localeCompare(b.id)));
+
         if (!list.length) {
           adminChatMessages.innerHTML = '<div class="empty-state">Henüz mesaj yok.</div>';
           return;

@@ -274,6 +274,7 @@
     <div class="admin-tabs" role="tablist">
       <button type="button" class="admin-tab active" data-panel="panelLogs">Kayıtlar &amp; Canlı Akış</button>
       <button type="button" class="admin-tab" data-panel="panelChat">Yazış (<span id="adminChatPeerLabel">Sude</span>)</button>
+      <button type="button" class="admin-tab" data-panel="panelGames">Oyunlar &amp; Skorlar</button>
       <button type="button" class="admin-tab" data-panel="panelSettings">İlişki Mektubu &amp; İsimler</button>
     </div>
 
@@ -378,6 +379,14 @@
       </div>
     </div>
 
+    <div class="panel-section" id="panelGames">
+      <section class="glass-panel card-box">
+        <h2 class="card-title">Oyunlar</h2>
+        <p class="card-sub">Burada oynadığın skorlar <span id="gamesPeerName">Sude</span>'nin sitesindeki ortak skor tablosunda da görünür.</p>
+        <div id="gamesMount"><div class="empty-state">Yükleniyor...</div></div>
+      </section>
+    </div>
+
     <div class="panel-section" id="panelSettings">
       <div class="editor-grid">
         <section class="glass-panel card-box">
@@ -422,6 +431,7 @@
 
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="ekstra.js"></script>
 
   <script>
     const ADMIN_PASSWORD = "1611";
@@ -608,6 +618,10 @@
         case "iliski_yanit_gonderildi": return { label: "İlişki Yanıtı", cls: "badge-mint" };
         case "iliski_yanit_sildi": return { label: "İlişki Yanıtı (Sildi)", cls: "badge-violet" };
         case "mesaj_gonderdi": return { label: "Yazış Mesajı", cls: "badge-blue" };
+        case "oyun_skoru": return { label: "Oyun Skoru", cls: "badge-amber" };
+        case "iliski_yanit_alani": return { label: "Yanıt Alanı Açıldı", cls: "badge-gold" };
+        case "iliski_yanit_yaziyor": return { label: "Yanıt Kutusuna Tıkladı", cls: "badge-gold" };
+        case "iliski_mektup_kapatti": return { label: "Mektubu Kapattı", cls: "badge-gold" };
         default: return { label: item.baslik || "Etkinlik", cls: "badge-blue" };
       }
     }
@@ -717,6 +731,8 @@
 
     function updateIdentityLabels() {
       adminChatPeerLabel.textContent = identity.kullaniciAdi;
+      const gp = document.getElementById("gamesPeerName");
+      if (gp) gp.textContent = identity.kullaniciAdi;
       chatHeaderTitle.textContent = `${identity.yoneticiAdi} → ${identity.kullaniciAdi}`;
     }
 
@@ -765,6 +781,8 @@
 
     async function pushAdminChatMessage(payload) {
       const now = new Date();
+      const yanitlanan = window.Ekstra ? Ekstra.takeReply() : null;
+      if (yanitlanan) payload = { ...payload, yanitlanan };
       await db.ref("mesajlasma").push({
         gonderen: identity.yoneticiAdi,
         rol: "yonetici",
@@ -905,9 +923,36 @@
 
     lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
 
+    let ekstraReady = false;
+    function initEkstra() {
+      if (ekstraReady || !window.Ekstra) return;
+      ekstraReady = true;
+      const meInfo = () => ({ ad: identity.yoneticiAdi, rol: "yonetici" });
+      Ekstra.initChat({
+        db,
+        me: meInfo,
+        messagesEl: adminChatMessages,
+        composerEl: document.querySelector("#panelChat .chat-composer"),
+        rowEl: document.querySelector("#panelChat .composer-row"),
+        inputEl: adminChatInput,
+        attachButtons: [pickPhotoBtn, pickVideoBtn],
+        send: (payload) => pushAdminChatMessage(payload),
+        status: setAdminChatStatus
+      });
+      Ekstra.mountGames({
+        db,
+        container: document.getElementById("gamesMount"),
+        me: meInfo,
+        names: () => ({ kullanici: identity.kullaniciAdi, yonetici: identity.yoneticiAdi }),
+        sendChat: (text) => pushAdminChatMessage({ tur: "metin", metin: text }),
+        canDelete: true
+      });
+    }
+
     function attachFirebaseListeners() {
       if (listenersAttached) return;
       listenersAttached = true;
+      initEkstra();
 
       const relLatestHeadline = document.getElementById("relLatestHeadline");
       const relLatestTime = document.getElementById("relLatestTime");
@@ -1029,6 +1074,7 @@
           row.appendChild(senderEl);
           row.appendChild(bubble);
           row.appendChild(footer);
+          if (window.Ekstra) Ekstra.decorate(msg, row, bubble, footer);
           adminChatMessages.appendChild(row);
         });
         adminChatMessages.scrollTop = adminChatMessages.scrollHeight;

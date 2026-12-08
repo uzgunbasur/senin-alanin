@@ -1877,6 +1877,7 @@
     <a class="nav-link" href="#defter">İçini Dök</a>
     <a class="nav-link" href="#nefes">Nefes</a>
     <a class="nav-link" href="#hatirlatma">Notlar</a>
+    <a class="nav-link" href="#oyunlar">Oyunlar</a>
     <a class="nav-link" href="#zarflar">Zarflar</a>
     <a class="nav-link" href="#iliski-mektubu">Sana Dair</a>
   </div>
@@ -2134,6 +2135,17 @@
         </div>
       </section>
 
+      <section id="oyunlar">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Sıkıldığında</span>
+          <h2 class="section-title">Biraz oyalanalım mı?</h2>
+          <p class="section-subtitle">
+            Küçük oyunlar. Skorların ortak tabloda <span id="gamesPeerName">Enes</span>'in skorlarıyla birlikte görünür; bakalım kim daha iyi.
+          </p>
+        </div>
+        <div class="reveal" id="gamesMount"></div>
+      </section>
+
       <section id="zarflar">
         <div class="section-header reveal">
           <span class="section-eyebrow">5 · Küçük Mektuplar</span>
@@ -2263,7 +2275,7 @@
           </div>
         </div>
 
-        <div class="glass-panel rel-reply-card reveal">
+        <div class="glass-panel rel-reply-card reveal" id="relReplyCard" hidden>
           <h3 class="rel-reply-title">Sen ne düşünüyorsun?</h3>
           <p class="rel-reply-sub">
             İçinden geçenleri yazabilir, gönderebilir ya da yalnızca buraya döküp silebilirsin. Hiçbir cevap zorunluluğun yok.
@@ -2405,6 +2417,7 @@
 
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="ekstra.js"></script>
 
   <script>
     const firebaseConfig = {
@@ -3022,7 +3035,47 @@
       "Seni seviyorum; bugün sadece dinlenmeni ve iyi olmanı istiyorum.",
       "Hiçbir şeyi tek başına çözmek zorunda değilsin, buradayım.",
       "Kötü günler geçecek, sen yeter ki kendine yüklenme.",
-      "Ne zaman istersen, konuşmasak bile yanındayım."
+      "Ne zaman istersen, konuşmasak bile yanındayım.",
+      "Bugün kendine biraz yumuşak davran, gerisini beraber hallederiz.",
+      "Yorulduysan dur. Dinlenmek de bir şey yapmaktır.",
+      "Sen iyi olunca benim de içim rahatlıyor, o yüzden önce kendine bak.",
+      "Her şeyi bugün çözmek zorunda değilsin, yarın da bir gün.",
+      "Seni olduğun gibi seviyorum, değişmen gereken hiçbir şey yok.",
+      "Canın sıkıldığında bana yazmana gerek yok, buraya bakman bile yeter.",
+      "Ağlamak istiyorsan ağla, bu seni zayıf yapmaz.",
+      "Sessiz kaldığın günlerde de aklımdasın.",
+      "Bir şeyleri yanlış yaptığını düşündüğün an bile ben senin tarafındayım.",
+      "Kötü bir gün, kötü bir hayat demek değil.",
+      "Bugün sadece su iç, bir şeyler ye ve biraz uyu. Bu kadarı yeter.",
+      "Kafan karışıksa sorun değil, her şey zamanla netleşir.",
+      "Seni yoran şeyler geçecek, sen kalacaksın.",
+      "İstediğin kadar uzak dur, ben buradan bir yere gitmiyorum.",
+      "Güçlü olmak zorunda değilsin, sadece nefes almaya devam et.",
+      "Sana kızgın değilim, olmadım da. Bunu bil.",
+      "Başkalarının ne dediği senin kim olduğunu değiştirmez.",
+      "Bugün kendinle gurur duyabileceğin küçük bir şey bul, o yeter.",
+      "Evdeki gürültü senin içindeki sesi bastırmasın.",
+      "Bazen hiçbir şey yapmadan geçen bir gün de iyileştirir.",
+      "Seninle konuşmak bana hep iyi geliyor, ne konuşursak konuşalım.",
+      "Sen hiçbir zaman fazla değilsin, ne duygularınla ne de sorularınla.",
+      "Bir gün bunları beraber gülerek hatırlayacağız.",
+      "Dertlerini bana anlatmak yük değil, güven. Ve ben buna değer veriyorum.",
+      "Hata yapabilirsin, ben yine buradayım.",
+      "Kendini kaybolmuş hissettiğinde bu sayfa senin için duruyor.",
+      "Geceleri düşünceler büyür, sabah her şey biraz daha küçük görünür.",
+      "Sen istemedikçe hiçbir şeyi açıklamak zorunda değilsin.",
+      "Moralin bozuksa mesaj at, istersen tek bir harf.",
+      "Seni düşünen, seni merak eden biri var. Bu benim.",
+      "İyi ki varsın, bunu sık söylemiyor olabilirim ama hep öyle düşünüyorum.",
+      "Bugün zor geçtiyse yarın biraz daha kolay olacak, söz.",
+      "Hissettiklerin saçma değil, hepsi anlamlı.",
+      "Kendine 'yeter' demeyi öğrenmen benim için çok kıymetli.",
+      "Seni kırmak isteyen olursa önce bana gelsin.",
+      "Uzaklarda olsan da aynı aya bakıyoruz.",
+      "Küçük şeylerden mutlu olmana bayılıyorum, onları kaybetme.",
+      "Birlikte yavaş gidebiliriz, acelemiz yok.",
+      "Bu da geçecek. Geçene kadar yanındayım.",
+      "Ne olursa olsun, sana olan bakışım değişmiyor."
     ];
     const reminderCard = document.getElementById("reminderCard");
     const reminderText = document.getElementById("reminderText");
@@ -3065,7 +3118,23 @@
           "Bazen sadece 'buradayım' cümlesini duymaya ihtiyaç vardır. İşte o cümle: Buradayım.",
           "İstersen günlerce yazma, istersen gecenin üçünde tek bir kelime at. İkisi de benim için aynı değerde.",
           "Kalbinin sıkıştığı o sessiz anlarda elini tutuyor gibi düşün; seni bırakmış değilim.",
-          "Kendini görünmez hissettiğin zamanlarda bile benim gözümde hep çok görünür ve çok değerlisin."
+          "Kendini görünmez hissettiğin zamanlarda bile benim gözümde hep çok görünür ve çok değerlisin.",
+          "Şu an bunu okuyorsan, seni düşündüğüm bir anın içindesin. Çünkü seni hep düşünüyorum.",
+          "Bir mesaj at, sadece nokta bile olsa. Gerisini ben anlarım.",
+          "Yalnız hissettiğin her gece için bir kez daha söylüyorum: buradayım.",
+          "Telefonun sessiz olabilir ama aklım hep sende.",
+          "Kimsenin seni görmediğini düşündüğün an bile ben seni görüyorum.",
+          "İstediğin an arayabilirsin, açamasam bile hemen dönerim.",
+          "Odanda tek başına olabilirsin ama hayatta tek başına değilsin.",
+          "Biri seni merak ediyor şu an. O biri benim.",
+          "Yalnızlık bazen sadece dinlenme isteğidir. Dinlen, ben bekliyorum.",
+          "Bir gün bu sessiz gecelerin yerine beraber güldüğümüz geceler gelecek.",
+          "Kimseye anlatamadığın ne varsa bana anlatabilirsin, yargılamadan dinlerim.",
+          "Seni sevdiğimi unutma, özellikle de kendini sevilmez hissettiğinde.",
+          "Uzakta olmam ilgisiz olduğum anlamına gelmiyor, tam tersi.",
+          "Sana yazmak için bahane aramıyorum, sadece iyi misin diye merak ediyorum.",
+          "Bu zarfı açtığın için teşekkür ederim. Demek ki bana biraz da olsa güveniyorsun.",
+          "Sana sarılamıyorum ama bu satırları bir sarılma gibi düşün."
         ]
       },
       "bunaldın": {
@@ -3086,7 +3155,23 @@
           "Kafandaki düşüncelerin hepsi bugün cevaplanmak zorunda değil. Bırak bazıları yarım kalsın.",
           "Ağır gelen ne varsa hepsiyle aynı gün başa çıkamazsın. Kendine biraz şefkat göster ve yavaşla.",
           "Bu sıkışmışlık hissi kalıcı değil; sadece çok fazla şeye tek başına sabrettiğin için yoruldun.",
-          "Her şey üst üste geldiğinde bil ki, arkanda sessizce seni tutan bir destek hep duruyor."
+          "Her şey üst üste geldiğinde bil ki, arkanda sessizce seni tutan bir destek hep duruyor.",
+          "Dur. Bir nefes al. Sonra bir tane daha. Şimdilik sadece bu.",
+          "Kafandaki listeyi bugünlük kapat, yarın beraber bakarız.",
+          "Bunaldığında bana yazman şart değil ama yazarsan her şeyi bırakırım.",
+          "Telefonu bırak, pencereyi aç, biraz hava al. Gerisi bekleyebilir.",
+          "Yetişemediğin şeyler yüzünden kendini kötü hissetme, kimse her şeye yetişemiyor.",
+          "Şu an her şey çok fazla geliyorsa, sadece bir şeyi seç ve diğerlerini unut.",
+          "Bunalmak senin zayıf olduğunu değil, çok uzun süre güçlü kaldığını gösteriyor.",
+          "Bir müzik aç, gözlerini kapat, üç dakikalığına dünyayı dışarıda bırak.",
+          "Kimseye 'hayır' demekten çekinme, önce sen gelirsin.",
+          "Her şey üstüne geliyorsa biraz geri çekil, bu kaçmak değil, nefes almak.",
+          "İnsanların beklentileri senin sorumluluğun değil.",
+          "Bugün kötü geçtiyse bunu düzeltmek zorunda değilsin, sadece bitmesine izin ver.",
+          "Sıkıştığında beni hatırla: kızmam, sorgulamam, sadece dinlerim.",
+          "Her şey yoluna girecek demiyorum, ama yalnız uğraşmayacaksın diyorum.",
+          "Bir bardak su iç, yüzünü yıka, sonra devam edersin. Ya da etmezsin, o da olur.",
+          "Ne kadar karışık olursa olsun, beraber teker teker çözeriz."
         ]
       },
       suclama: {
@@ -3107,7 +3192,23 @@
           "Sana hissettirilen suçluluk duygusu gerçeği yansıtmıyor. Sen çok temiz ve iyi bir insansın.",
           "Geçmişte kalan hiçbir cümle ya da kararla bugün kendini cezalandırma. Öğrendik ve büyüdük.",
           "Değerin, başkalarının sana nasıl davrandığıyla ölçülmez. Senin değerin hep çok yüksek.",
-          "Kendini üzdüğün her an bil ki, seni senden daha çok düşünen biri bu yükü omuzlarından almak isterdi."
+          "Kendini üzdüğün her an bil ki, seni senden daha çok düşünen biri bu yükü omuzlarından almak isterdi.",
+          "Senin suçun olmayan şeyler için özür dilemeyi bırak.",
+          "Hata yapmış olsan bile, bu senin kötü biri olduğunu göstermez.",
+          "Kendine söylediğin sert cümleleri ben sana asla söylemezdim.",
+          "Seni üzen insanların davranışı onların meselesi, senin değil.",
+          "Geçmişte yaptığın bir şey bugünkü seni tanımlamıyor.",
+          "Elinden gelmeyen şeyler için kendini cezalandırma.",
+          "Herkesi mutlu edemezsin, ve bu senin görevin değil.",
+          "Kendini suçladığın o konuyu bana anlat, eminim sandığın kadar kötü değildir.",
+          "Bazen yanlış giden şeylerin kimsenin suçu olmaz. Sadece olur.",
+          "Sana öğretilen suçluluk duygusunu bırakmayı hak ediyorsun.",
+          "Bir arkadaşın aynı şeyi yaşasa ona ne derdin? Şimdi aynısını kendine söyle.",
+          "Kusurlarınla birlikte seviyorum seni, onlar da senin bir parçan.",
+          "Kendine kızgın olduğun her an ben sana biraz daha şefkat duyuyorum.",
+          "Yorgun olduğun için yaptığın hatalar affedilir, en çok da senin tarafından.",
+          "Sen kendini suçlarken ben sadece senin ne kadar uğraştığını görüyorum.",
+          "Yeter artık kendine yüklendiğin, biraz da kendine sarıl."
         ]
       },
       duymak: {
@@ -3128,7 +3229,23 @@
           "Senin gülümsemen kadar sessizliğin de benim için çok kıymetli. Ne zaman istersen buradayım.",
           "Kötü hissettiğin bir gecenin sabahında uyanınca bil ki, hâlâ arkanda duran biri var.",
           "Hiçbir şey anlatmasan da seni seviyorum. Sadece iyi ol, sadece kendine iyi bak.",
-          "Bu sayfayı açtıysan bil ki, şu saniye bile senin iyi olman için içtenlikle dua ediyorum."
+          "Bu sayfayı açtıysan bil ki, şu saniye bile senin iyi olman için içtenlikle dua ediyorum.",
+          "Seni seviyorum. Başka bir açıklaması yok.",
+          "İyi ki hayatımdasın, bunu bilmeni istiyorum.",
+          "Seninle olan her an benim için değerli, sıradan olanlar bile.",
+          "Gülüşünü özlüyorum, ama acele etme, iyi olduğunda gelir.",
+          "Sen benim en güvendiğim insansın.",
+          "Bana iyi geldiğini biliyor musun? Gerçekten çok iyi geliyorsun.",
+          "Senin adın geçince yüzüm gülüyor.",
+          "Ne kadar zaman geçerse geçsin, sana olan hislerim yerinde duruyor.",
+          "Senin yanında olmak benim için bir seçim değil, istek.",
+          "Bir gün kötü hissedersen bu zarfı tekrar aç, aynı şeyi tekrar söyleyeceğim: seni seviyorum.",
+          "Senin için endişeleniyorum çünkü önemsiyorum, kontrol etmek için değil.",
+          "Seninle konuşmadığım günler bile seni düşünerek geçiyor.",
+          "Sana söyleyemediğim çok güzel şey var, bu zarf onlardan biri.",
+          "Bugün kendini nasıl hissedersen hisset, benim gözümde çok güzelsin.",
+          "Seninle tanıştığım için şanslıyım.",
+          "Sen iste yeter, ben hep buradayım."
         ]
       }
     };
@@ -3295,6 +3412,7 @@
         relModal.classList.remove("open");
         relSealedTrigger.style.display = "none";
         relLetterBody.classList.add("open");
+        showRelReplyCard();
       }
     });
 
@@ -3309,10 +3427,23 @@
       if (e.target === relModal) cancelRelModal();
     });
 
+    const relReplyCard = document.getElementById("relReplyCard");
+    function showRelReplyCard() {
+      if (!relReplyCard.hidden) return;
+      relReplyCard.hidden = false;
+      relReplyCard.classList.add("visible");
+      logEvent("iliski_yanit_alani", "\"Sen ne düşünüyorsun?\" alanı açıldı", "Mektubu açtıktan sonra yanıt alanı göründü.");
+    }
+
     closeRelLetterBtn.addEventListener("click", () => {
       relLetterBody.classList.remove("open");
       relSealedTrigger.style.display = "flex";
+      logEvent("iliski_mektup_kapatti", "İlişki Mektubunu Kapattı", "Mektubu okuduktan sonra zarfı kapattı.");
     });
+
+    document.getElementById("relReplyInput").addEventListener("focus", () => {
+      logEvent("iliski_yanit_yaziyor", "\"Sen ne düşünüyorsun?\" kutusuna tıkladı", "Yanıt alanına yazmak için tıkladı.");
+    }, { once: true });
 
     const relReplyInput = document.getElementById("relReplyInput");
     const relDissolveOverlay = document.getElementById("relDissolveOverlay");
@@ -3402,6 +3533,8 @@
         return;
       }
       const now = new Date();
+      const yanitlanan = window.Ekstra ? Ekstra.takeReply() : null;
+      if (yanitlanan) payload = { ...payload, yanitlanan };
       await db.ref("mesajlasma").push({
         gonderen: identity.kullaniciAdi,
         rol: "kullanici",
@@ -3412,7 +3545,7 @@
       });
       const summary = payload.tur === "metin"
         ? payload.metin
-        : `[${payload.tur === "ses" ? "Sesli Mesaj" : payload.tur === "foto" ? "Fotoğraf" : "Video"}]`;
+        : `[${payload.tur === "ses" ? "Sesli Mesaj" : payload.tur === "foto" ? "Fotoğraf" : payload.tur === "sticker" ? "Sticker " + (payload.emoji || "") : "Video"}]`;
       logEvent("mesaj_gonderdi", "Yazış Sekmesinden Mesaj Gönderdi", summary);
     }
 
@@ -3680,10 +3813,14 @@
           const timeEl = document.createElement("span");
           timeEl.className = "msg-time";
           timeEl.textContent = msg.tarih || formatShortTime(msg._ts);
+          const metaEl = document.createElement("div");
+          metaEl.className = "ek-meta";
+          metaEl.appendChild(timeEl);
 
           row.appendChild(senderEl);
           row.appendChild(bubble);
-          row.appendChild(timeEl);
+          row.appendChild(metaEl);
+          if (window.Ekstra) Ekstra.decorate(msg, row, bubble, metaEl);
           chatMessagesEl.appendChild(row);
         });
 
@@ -3700,6 +3837,31 @@
     }
 
     lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+
+    if (window.Ekstra) {
+      const meInfo = () => ({ ad: identity.kullaniciAdi, rol: "kullanici" });
+      Ekstra.initChat({
+        db,
+        me: meInfo,
+        messagesEl: chatMessagesEl,
+        composerEl: document.querySelector("#chatView .chat-composer"),
+        rowEl: document.querySelector("#chatView .composer-row"),
+        inputEl: chatTextInput,
+        attachButtons: [document.getElementById("pickPhotoBtn"), document.getElementById("pickVideoBtn")],
+        send: (payload) => pushChatMessage(payload),
+        status: setChatStatus
+      });
+      Ekstra.mountGames({
+        db,
+        container: document.getElementById("gamesMount"),
+        me: meInfo,
+        names: () => ({ kullanici: identity.kullaniciAdi, yonetici: identity.yoneticiAdi }),
+        sendChat: (text) => pushChatMessage({ tur: "metin", metin: text }),
+        onScore: (g, skor, detay) => logEvent("oyun_skoru", "Oyun Skoru", `${g.ikon} ${g.ad}: ${skor} ${g.birim}${detay ? " · " + detay : ""}`)
+      });
+      const gamesPeerName = document.getElementById("gamesPeerName");
+      if (db) db.ref("ayarlar/isimler/yoneticiAdi").on("value", (snap) => { gamesPeerName.textContent = snap.val() || identity.yoneticiAdi; });
+    }
   </script>
 </body>
 </html>

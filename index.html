@@ -2418,6 +2418,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script src="ekstra.js"></script>
+  <script src="oyunlar.js"></script>
 
   <script>
     const firebaseConfig = {
@@ -3857,6 +3858,7 @@
         me: meInfo,
         names: () => ({ kullanici: identity.kullaniciAdi, yonetici: identity.yoneticiAdi }),
         sendChat: (text) => pushChatMessage({ tur: "metin", metin: text }),
+        onLog: (baslik, detay) => logEvent("oyun_acildi", baslik, detay),
         onScore: (g, skor, detay) => logEvent("oyun_skoru", "Oyun Skoru", `${g.ikon} ${g.ad}: ${skor} ${g.birim}${detay ? " · " + detay : ""}`)
       });
       const gamesPeerName = document.getElementById("gamesPeerName");

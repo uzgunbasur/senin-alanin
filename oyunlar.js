@@ -279,6 +279,7 @@
     x.addEventListener("click", () => { games.dismissed.add(cand.id); t.hidden = true; });
     t.append(join, x);
     t.hidden = false;
+    if (games.opts.onInvite) games.opts.onInvite(`${nameOf(otherRol(me.rol))} seni ${cand.ikon} ${cand.ad} oynamaya çağırıyor`);
   }
 
   function gameCard(g) {

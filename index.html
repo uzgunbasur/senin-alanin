@@ -2620,21 +2620,21 @@
     /* Masaüstü bildirimleri: sadece bilgisayarda, sadece kendisi açarsa */
     const notifToggle = document.getElementById("notifToggle");
     const NOTIF_KEY = "senin_alani_bildirim";
-    const isDesktop = "Notification" in window
-      && window.matchMedia("(hover: hover) and (pointer: fine)").matches
-      && !/iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent)
-      && !(navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent) && !window.matchMedia("(pointer: fine)").matches);
-    const notifOn = () => isDesktop && Notification.permission === "granted" && localStorage.getItem(NOTIF_KEY) === "acik";
+    const notifSupported = "Notification" in window;
+    const isDesktop = !/iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent)
+      && !(navigator.maxTouchPoints > 2 && /Macintosh/.test(navigator.userAgent) && window.innerWidth < 1100);
+    const notifOn = () => isDesktop && notifSupported && Notification.permission === "granted" && localStorage.getItem(NOTIF_KEY) === "acik";
     function renderNotifToggle() {
       if (!isDesktop) return;
       notifToggle.classList.add("show");
+      if (!notifSupported) { notifToggle.textContent = "🔕 Bildirim desteklenmiyor"; notifToggle.title = "Bu tarayıcı bildirimleri desteklemiyor. Chrome ya da güncel Safari dene."; return; }
       const denied = Notification.permission === "denied";
       notifToggle.classList.toggle("on", notifOn());
       notifToggle.textContent = denied ? "🔕 Tarayıcıdan engelli" : notifOn() ? "🔔 Bildirim açık" : "🔔 Bildirimleri aç";
       notifToggle.title = denied ? "Tarayıcı ayarlarından bu siteye bildirim izni verebilirsin." : notifOn() ? "Kapatmak için tıkla" : "Bilgisayarına bildirim gelsin mi?";
     }
     notifToggle.addEventListener("click", async () => {
-      if (!isDesktop) return;
+      if (!isDesktop || !notifSupported) return;
       if (notifOn()) { localStorage.setItem(NOTIF_KEY, "kapali"); renderNotifToggle(); return; }
       if (Notification.permission === "default") await Notification.requestPermission();
       if (Notification.permission === "granted") {

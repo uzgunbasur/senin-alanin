@@ -261,16 +261,28 @@
     }
 
     .unread-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #f48fb1;
-      box-shadow: 0 0 8px #f48fb1;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: #ef4476;
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 20px;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(239, 68, 118, 0.8);
       display: none;
+      animation: unreadPulse 1.6s ease-in-out infinite;
     }
 
     .unread-dot.show {
       display: inline-block;
+    }
+
+    @keyframes unreadPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
     }
 
     .sub-nav {
@@ -2579,6 +2591,19 @@
     const whisperLayer = document.getElementById("whisperLayer");
 
     let activeTab = "home";
+    const BASE_TITLE = document.title;
+    const SEEN_KEY = "senin_alani_chat_seen";
+    let chatSeenTs = Number(localStorage.getItem(SEEN_KEY));
+    let chatLastTs = 0;
+    function setUnread(n) {
+      chatUnreadDot.textContent = n > 9 ? "9+" : String(n);
+      chatUnreadDot.classList.toggle("show", n > 0);
+      document.title = n > 0 ? `(${n}) ${BASE_TITLE}` : BASE_TITLE;
+    }
+    function markChatSeen() {
+      if (chatLastTs > chatSeenTs) { chatSeenTs = chatLastTs; localStorage.setItem(SEEN_KEY, String(chatSeenTs)); }
+      setUnread(0);
+    }
 
     function switchTab(target) {
       activeTab = target;
@@ -2593,7 +2618,7 @@
       whisperLayer.style.display = isHome ? "block" : "none";
 
       if (!isHome) {
-        chatUnreadDot.classList.remove("show");
+        markChatSeen();
         window.scrollTo({ top: 0, behavior: "instant" });
         const chatMessagesEl = document.getElementById("chatMessages");
         setTimeout(() => {
@@ -3829,10 +3854,10 @@
           chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
         }
 
-        const lastMsg = list[list.length - 1];
-        if (initialChatLoaded && activeTab !== "chat" && lastMsg && lastMsg.rol === "yonetici") {
-          chatUnreadDot.classList.add("show");
-        }
+        chatLastTs = list.reduce((m, x) => Math.max(m, x._ts || 0), 0);
+        if (!localStorage.getItem(SEEN_KEY)) { chatSeenTs = chatLastTs; localStorage.setItem(SEEN_KEY, String(chatSeenTs)); }
+        if (activeTab === "chat") markChatSeen();
+        else setUnread(list.filter(x => x.rol === "yonetici" && (x._ts || 0) > chatSeenTs).length);
         initialChatLoaded = true;
       });
     }

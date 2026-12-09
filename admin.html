@@ -258,6 +258,7 @@
       </div>
       <div class="dash-controls">
         <a href="index.html" class="btn-ghost">Ana Sayfayı Gör</a>
+        <button type="button" class="btn-ghost" id="notifBtn">🔔 Bildirimleri aç</button>
         <button type="button" class="btn-ghost" id="logoutBtn">Kilitle</button>
       </div>
     </header>
@@ -532,6 +533,40 @@
       loginView.style.display = "none";
       dashboardView.classList.add("active");
       attachFirebaseListeners();
+    }
+
+    const notifBtn = document.getElementById("notifBtn");
+    function notifState() {
+      notifBtn.textContent = !("Notification" in window) ? "🔔 Desteklenmiyor"
+        : Notification.permission === "granted" ? "🔔 Bildirim açık"
+        : Notification.permission === "denied" ? "🔕 Tarayıcıdan engelli" : "🔔 Bildirimleri aç";
+    }
+    notifState();
+    notifBtn.addEventListener("click", async () => {
+      if (!("Notification" in window)) return;
+      if (Notification.permission === "default") await Notification.requestPermission();
+      notifState();
+      if (Notification.permission === "granted") adminNotify("Bildirimler açık ✅", "Sude bir şey yaptığında sağ altta haber vereceğim.", "test");
+    });
+    function adminNotify(title, body, tag) {
+      if (!("Notification" in window) || Notification.permission !== "granted") return;
+      try {
+        const n = new Notification(title, { body: String(body || "").slice(0, 200), tag: tag || undefined });
+        n.onclick = () => { window.focus(); n.close(); };
+        setTimeout(() => n.close(), 9000);
+      } catch (e) { console.warn(e); }
+    }
+    function attachDesktopNotifs() {
+      let ready = false;
+      const ref = db.ref("etkinlikler");
+      ref.on("child_added", (snap) => {
+        if (!ready) return;
+        const v = snap.val() || {};
+        if (v.tur === "nefes_oyunu") return;
+        adminNotify(`${identity.kullaniciAdi}: ${v.baslik || "Etkileşim"}`, v.detay, snap.key);
+      });
+      ref.once("value", () => { ready = true; });
+      activeRefs.push(ref);
     }
 
     function lockDashboard() {
@@ -982,6 +1017,7 @@
         "Henüz ilişki mektubuna yazılmış bir yanıt yok."
       );
 
+      attachDesktopNotifs();
       watchCollection("etkinlikler", document.getElementById("etkinliklerList"), document.getElementById("etkinlikCount"), "Henüz bir etkileşim yok.");
       watchCollection("notlar", document.getElementById("notlarList"), document.getElementById("notCount"), "Henüz not ya da silinen metin yok.");
       watchCollection("durumlar", document.getElementById("durumlarList"), document.getElementById("durumCount"), "Henüz iletilen durum yok.");

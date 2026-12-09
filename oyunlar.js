@@ -177,8 +177,8 @@
       let w = sw, h = sh;
       if (aspect) { if (sw / sh > aspect) { h = sh; w = h * aspect; } else { w = sw; h = w / aspect; } }
       w = Math.floor(w); h = Math.floor(h);
-      if (o.W === w && o.H === h && o.dpr === Math.min(window.devicePixelRatio || 1, 2)) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (o.W === w && o.H === h && o.dpr === Math.min(window.devicePixelRatio || 1, 1.5)) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
       c.style.width = w + "px"; c.style.height = h + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -670,8 +670,12 @@
     let items = [], pops = [], over = false, flash = 0, raf = 0, endTimer = 0, last = performance.now();
     const G = 26;
 
-    const hud = () => ui.hud(`🏃 ${Math.floor(dist)}  💖 ${coins}`);
+    let lastHud = "";
+    const hud = () => { const t = `🏃 ${Math.floor(dist)}  💖 ${coins}`; if (t !== lastHud) { lastHud = t; ui.hud(t); } };
     hud();
+    const spr = (ch) => { const z = 96, cc = document.createElement("canvas"); cc.width = cc.height = z; const x = cc.getContext("2d"); x.font = "74px serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(ch, z / 2, z / 2 + 4); return cc; };
+    const SP = { heart: spr("💖"), bunny: spr("🐰"), moon: spr("🌙") };
+    let gc = null;
 
     function act(a) {
       if (over) return;
@@ -709,26 +713,19 @@
     function drawObs(o) {
       const p = P(o.lane, o.z, 0), w = laneW * p.s * 0.82, x = p.x - w / 2;
       ctx.save();
-      ctx.shadowBlur = 14 * p.s;
       if (o.type === "low") {
         const h = unit * 0.5 * p.s;
-        ctx.shadowColor = "#f472b6";
-        const g = ctx.createLinearGradient(0, p.y - h, 0, p.y); g.addColorStop(0, "#f9a8d4"); g.addColorStop(1, "#be185d");
-        ctx.fillStyle = g; ctx.fillRect(x, p.y - h, w, h);
+        ctx.fillStyle = "#ec4899"; ctx.fillRect(x, p.y - h, w, h);
         ctx.fillStyle = "rgba(255,255,255,.35)";
         for (let i = 0; i < 4; i++) ctx.fillRect(x + (i + 0.3) * w / 4, p.y - h, w / 10, h);
       } else if (o.type === "high") {
         const top = unit * 1.55 * p.s, low = unit * 0.85 * p.s, post = w * 0.08;
-        ctx.shadowColor = "#38bdf8";
         ctx.fillStyle = "#0ea5e9";
         ctx.fillRect(x, p.y - top, post, top); ctx.fillRect(x + w - post, p.y - top, post, top);
-        const g = ctx.createLinearGradient(0, p.y - top, 0, p.y - low); g.addColorStop(0, "#bae6fd"); g.addColorStop(1, "#0284c7");
-        ctx.fillStyle = g; ctx.fillRect(x, p.y - top, w, top - low);
+        ctx.fillStyle = "#7dd3fc"; ctx.fillRect(x, p.y - top, w, top - low);
       } else {
         const h = unit * 1.7 * p.s;
-        ctx.shadowColor = "#a78bfa";
-        const g = ctx.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, "#7c3aed"); g.addColorStop(0.5, "#c4b5fd"); g.addColorStop(1, "#6d28d9");
-        ctx.fillStyle = g;
+        ctx.fillStyle = "#8b5cf6";
         ctx.beginPath(); ctx.moveTo(x, p.y); ctx.lineTo(x + w * 0.1, p.y - h); ctx.lineTo(x + w * 0.9, p.y - h); ctx.lineTo(x + w, p.y); ctx.closePath(); ctx.fill();
       }
       ctx.restore();
@@ -736,18 +733,19 @@
 
     function draw() {
       ctx.clearRect(0, 0, W, H);
-      const sky = ctx.createLinearGradient(0, 0, 0, horizon);
-      sky.addColorStop(0, "#050b1f"); sky.addColorStop(1, "#1e2a5c");
-      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, horizon + 2);
+      if (!gc || gc.H !== H) {
+        const sky = ctx.createLinearGradient(0, 0, 0, horizon); sky.addColorStop(0, "#050b1f"); sky.addColorStop(1, "#1e2a5c");
+        const road = ctx.createLinearGradient(0, horizon, 0, H); road.addColorStop(0, "#1b2b63"); road.addColorStop(1, "#24387a");
+        gc = { H, sky, road };
+      }
+      ctx.fillStyle = gc.sky; ctx.fillRect(0, 0, W, horizon + 2);
       stars.forEach(s => { ctx.fillStyle = `rgba(220,235,255,${0.35 + 0.5 * Math.abs(Math.sin(s.a + elapsed))})`; ctx.fillRect(s.x, s.y, s.r, s.r); });
-      ctx.font = `${unit * 0.4}px serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText("🌙", W * 0.82, horizon * 0.35);
+      ctx.drawImage(SP.moon, W * 0.82 - unit * 0.22, horizon * 0.35 - unit * 0.22, unit * 0.44, unit * 0.44);
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.fillStyle = "#081230"; ctx.fillRect(0, horizon, W, H - horizon);
 
       const a = P(-1.5, FAR, 0), b = P(1.5, FAR, 0), c2 = P(1.5, -0.6, 0), d = P(-1.5, -0.6, 0);
-      const road = ctx.createLinearGradient(0, horizon, 0, H);
-      road.addColorStop(0, "#1b2b63"); road.addColorStop(1, "#24387a");
-      ctx.fillStyle = road;
+      ctx.fillStyle = gc.road;
       ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.lineTo(c2.x, c2.y); ctx.lineTo(d.x, d.y); ctx.closePath(); ctx.fill();
       ctx.strokeStyle = "rgba(155,214,255,.55)"; ctx.lineWidth = 2;
       [[-1.5], [1.5]].forEach(([lx]) => { const f = P(lx, FAR, 0), n = P(lx, -0.6, 0); ctx.beginPath(); ctx.moveTo(f.x, f.y); ctx.lineTo(n.x, n.y); ctx.stroke(); });
@@ -765,8 +763,8 @@
         if (o.kind === "obs") drawObs(o);
         else {
           const p = P(o.lane, o.z, o.h + Math.sin(elapsed * 5 + o.z) * 0.06);
-          ctx.font = `${unit * 0.42 * p.s}px serif`;
-          ctx.fillText("💖", p.x, p.y);
+          const q = unit * 0.46 * p.s;
+          ctx.drawImage(SP.heart, p.x - q / 2, p.y - q / 2, q, q);
         }
       });
 
@@ -778,8 +776,7 @@
       ctx.translate(pp.x, pp.y + (slideT > 0 ? unit * 0.2 : 0));
       const bob = jumpH > 0 || slideT > 0 ? 0 : Math.sin(elapsed * 18) * 0.05;
       ctx.scale(1, slideT > 0 ? 0.55 : 1 + bob);
-      ctx.font = `${unit * 0.72}px serif`;
-      ctx.fillText("🐰", 0, 0);
+      ctx.drawImage(SP.bunny, -unit * 0.42, -unit * 0.42, unit * 0.84, unit * 0.84);
       ctx.restore();
 
       ctx.font = `bold ${Math.round(unit * 0.16)}px sans-serif`;
@@ -1080,7 +1077,7 @@
         }
         return it.y < H + 30;
       });
-      const d = Math.min(window.devicePixelRatio || 1, 2);
+      const d = cv.dpr || 1;
       ctx.setTransform(d, 0, 0, d, 0, 0);
       ctx.globalAlpha = 1;
       ctx.clearRect(0, 0, W, H);
@@ -1108,6 +1105,26 @@
 
   /* --- Tatlı Yılan --- */
   function startYilan(st, ui) {
+    const MODES = [
+      { ad: "Kolay", ikon: "🌱", info: "duvardan geçersin, yavaş", wrap: true, base: 0.2, min: 0.12, step: 0.002, mult: 1 },
+      { ad: "Orta", ikon: "🔥", info: "duvar çarpar, normal hız", wrap: false, base: 0.15, min: 0.065, step: 0.003, mult: 2 },
+      { ad: "Zor", ikon: "⚡", info: "duvar çarpar, çok hızlı", wrap: false, base: 0.105, min: 0.045, step: 0.004, mult: 3 }
+    ];
+    let inner = null, dead = false;
+    st.innerHTML = "";
+    const box = el("div", "ek-center");
+    box.appendChild(el("div", "ek-big", "🐍"));
+    box.appendChild(el("div", "", "Zorluğu seç (puan çarpanı: Kolay ×1, Orta ×2, Zor ×3)"));
+    MODES.forEach(M => {
+      const b = el("button", "ek-btn ek-btn-pri", `${M.ikon} ${M.ad} · ${M.info}`);
+      b.type = "button";
+      b.addEventListener("click", () => { if (!dead && !inner) inner = yilanRun(st, ui, M); });
+      box.appendChild(b);
+    });
+    st.appendChild(box);
+    return () => { dead = true; if (inner) inner(); };
+  }
+  function yilanRun(st, ui, M) {
     const N = 18;
     let dirFn = () => {};
     const area = playArea(st, dpad((d) => dirFn(d)));
@@ -1120,28 +1137,32 @@
     dirFn = (a) => { const v = D[a]; if (!v || (v[0] === -d.x && v[1] === -d.y)) return; nd = { x: v[0], y: v[1] }; };
     const offKeys = onKeys({ ArrowLeft: () => dirFn("left"), ArrowRight: () => dirFn("right"), ArrowUp: () => dirFn("up"), ArrowDown: () => dirFn("down"), a: () => dirFn("left"), d: () => dirFn("right"), w: () => dirFn("up"), s: () => dirFn("down") });
     onSwipe(cv.c, dirFn, null, 18);
-    const hudDraw = () => ui.hud(`🍎 ${score}`);
+    const hudDraw = () => ui.hud(`${M.ikon} ${M.ad} · 🍎 ${score}`);
     hudDraw();
     function tick() {
       d = nd;
       const h = { x: snake[0].x + d.x, y: snake[0].y + d.y };
+      if (M.wrap) { h.x = (h.x + N) % N; h.y = (h.y + N) % N; }
       if (h.x < 0 || h.y < 0 || h.x >= N || h.y >= N || snake.some(s => s.x === h.x && s.y === h.y)) {
         over = true;
-        endT = setTimeout(() => ui.finish(score, `${snake.length} boyunda kaldın`), 600);
+        endT = setTimeout(() => ui.finish(score * M.mult, `${M.ad} · ${score} elma · ${snake.length} boyunda`), 600);
         return;
       }
       snake.unshift(h);
       if (h.x === food.x && h.y === food.y) { score++; hudDraw(); place(); } else snake.pop();
     }
     const stop = loop((dt) => {
-      if (!over) { acc += dt; const iv = Math.max(0.065, 0.15 - score * 0.003); while (acc >= iv && !over) { acc -= iv; tick(); } }
+      if (!over) { acc += dt; const iv = Math.max(M.min, M.base - score * M.step); while (acc >= iv && !over) { acc -= iv; tick(); } }
       const S = cv.W, cs = S / N;
       ctx.clearRect(0, 0, S, S);
-      ctx.fillStyle = "rgba(8,18,44,.9)"; ctx.fillRect(0, 0, S, S);
-      ctx.fillStyle = "rgba(147,197,253,.06)";
+      ctx.fillStyle = "#0a1630"; ctx.fillRect(0, 0, S, S);
+      ctx.fillStyle = "rgba(147,197,253,.08)";
       for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if ((i + j) % 2) ctx.fillRect(i * cs, j * cs, cs, cs);
-      ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = `${cs * 0.85}px serif`;
-      ctx.fillText("🍎", (food.x + 0.5) * cs, (food.y + 0.55) * cs);
+      { const fx = (food.x + 0.5) * cs, fy = (food.y + 0.55) * cs, fr = cs * 0.38;
+        ctx.fillStyle = "#ef4444"; ctx.beginPath(); ctx.arc(fx, fy, fr, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.beginPath(); ctx.arc(fx - fr * 0.35, fy - fr * 0.35, fr * 0.22, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#a16207"; ctx.lineWidth = Math.max(2, cs * 0.07); ctx.beginPath(); ctx.moveTo(fx, fy - fr * 0.85); ctx.lineTo(fx + fr * 0.15, fy - fr * 1.3); ctx.stroke();
+        ctx.fillStyle = "#4ade80"; ctx.beginPath(); ctx.ellipse(fx + fr * 0.5, fy - fr * 1.1, fr * 0.4, fr * 0.2, -0.5, 0, Math.PI * 2); ctx.fill(); }
       snake.forEach((s, i) => {
         ctx.fillStyle = over ? "#f87171" : i === 0 ? "#fde68a" : `hsl(${160 - Math.min(i, 30) * 2},70%,${58 - Math.min(i, 30) * 0.5}%)`;
         rrect(ctx, s.x * cs + 1, s.y * cs + 1, cs - 2, cs - 2, cs * 0.3); ctx.fill();

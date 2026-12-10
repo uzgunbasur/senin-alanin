@@ -176,6 +176,15 @@
       }).catch(() => {});
     }
 
+    // Hazırlanırken doğrudan linkle gelinirse de tadilat ekranı (önizleme hariç)
+    const TADILATTA = true;
+    if (TADILATTA && !isAdmin) {
+      document.body.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:inherit;color:#e8eefc">'
+        + '<div style="max-width:380px"><div style="font-size:3rem">🛠️</div><h1 style="font-size:1.4rem;margin:12px 0 8px">Şu an tadilatta</h1>'
+        + '<p style="color:#b9c8e6;line-height:1.6">Bu sayfayı senin için hazırlıyorum. Çok yakında burada olacak 💌</p>'
+        + '<a href="index.html" style="display:inline-block;margin-top:18px;color:#0d1b3e;background:#fce7f3;border-radius:999px;padding:10px 24px;text-decoration:none;font-weight:600">Siteye dön</a></div></div>';
+      throw new Error("tadilat");
+    }
     const H = window.HATIRA;
     const $ = (s) => document.querySelector(s);
     const wait = (ms) => new Promise(r => setTimeout(r, ms));

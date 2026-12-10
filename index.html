@@ -1885,6 +1885,21 @@
     .hikaye-sub { color: var(--text-secondary, #b9c8e6); font-size: 0.9rem; line-height: 1.55; }
     .hikaye-go { margin-left: auto; flex: none; font-size: 0.85rem; color: #fce7f3; border: 1px solid rgba(249, 168, 212, 0.4); border-radius: 999px; padding: 8px 14px; white-space: nowrap; }
     @media (max-width: 560px) { .hikaye-card { flex-direction: column; text-align: center; } .hikaye-go { margin: 6px auto 0; } }
+    .tadilat-bg { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px;
+      background: rgba(3, 8, 24, 0.72); backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity .3s; }
+    .tadilat-bg.open { opacity: 1; pointer-events: auto; }
+    .tadilat-box { max-width: 380px; width: 100%; text-align: center; padding: 30px 26px 24px; border-radius: 26px;
+      border: 1px solid rgba(249, 168, 212, 0.35); background: radial-gradient(circle at 50% 0%, rgba(249, 168, 212, 0.18), transparent 65%), #0d1b3e;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5); transform: translateY(16px) scale(.96); transition: transform .35s cubic-bezier(.2,.9,.3,1.2); }
+    .tadilat-bg.open .tadilat-box { transform: none; }
+    .tadilat-icon { font-size: 2.8rem; display: inline-block; animation: tadilatSwing 1.6s ease-in-out infinite; transform-origin: 70% 80%; }
+    @keyframes tadilatSwing { 0%,100% { transform: rotate(-12deg); } 50% { transform: rotate(14deg); } }
+    .tadilat-title { font-size: 1.2rem; font-weight: 600; margin: 10px 0 8px; }
+    .tadilat-text { color: var(--text-secondary, #b9c8e6); font-size: 0.92rem; line-height: 1.6; }
+    .tadilat-bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; margin: 18px 0 20px; }
+    .tadilat-bar span { display: block; height: 100%; width: 40%; border-radius: 99px; background: linear-gradient(90deg, #f9a8d4, #93c5fd); animation: tadilatBar 1.8s ease-in-out infinite; }
+    @keyframes tadilatBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+    .tadilat-ok { border: 0; cursor: pointer; font: inherit; color: #0d1b3e; background: #fce7f3; border-radius: 999px; padding: 10px 26px; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -2524,7 +2539,26 @@
       return new Intl.DateTimeFormat("tr-TR", { hour: "2-digit", minute: "2-digit" }).format(d);
     }
 
-    document.getElementById("hikayeLink").addEventListener("click", () => {
+    // Hatıra sayfası hazırlanırken true kalsın; tüm mesajlar eklenince false yap.
+    const HIKAYE_TADILATTA = true;
+    document.getElementById("hikayeLink").addEventListener("click", (ev) => {
+      if (HIKAYE_TADILATTA) {
+        ev.preventDefault();
+        try { logEvent("hatira_sayfasi", "Bizim Hikayemiz Kartına Tıkladı", "Tadilatta yazısını gördü"); } catch (e) {}
+        let bg = document.getElementById("tadilatBg");
+        if (!bg) {
+          bg = document.createElement("div");
+          bg.id = "tadilatBg"; bg.className = "tadilat-bg";
+          bg.innerHTML = '<div class="tadilat-box" role="dialog" aria-modal="true"><span class="tadilat-icon">🛠️</span>'
+            + '<div class="tadilat-title">Şu an tadilatta</div>'
+            + '<div class="tadilat-text">Bu sayfayı senin için hazırlıyorum. İlk konuştuğumuz günden beri bütün mesajlarımızı ekliyorum, çok yakında burada olacak 💌</div>'
+            + '<div class="tadilat-bar"><span></span></div><button class="tadilat-ok" type="button">Tamam</button></div>';
+          document.body.appendChild(bg);
+          bg.addEventListener("click", (e) => { if (e.target === bg || e.target.classList.contains("tadilat-ok")) bg.classList.remove("open"); });
+        }
+        requestAnimationFrame(() => bg.classList.add("open"));
+        return;
+      }
       try { logEvent("hatira_sayfasi", "Bizim Hikayemiz Kartına Tıkladı", "Hatıra sayfasını açtı"); } catch (e) {}
     });
     function logEvent(tur, baslik, detay, extra = {}) {

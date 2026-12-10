@@ -299,6 +299,17 @@
 
         <section class="glass-panel feed-section">
           <div class="feed-header">
+            <h2 class="feed-title">💌 Bizim Hikayemiz ve Kalbine Bir Söz</h2>
+            <span class="count-badge" id="hikayeCount">0</span>
+          </div>
+          <p style="margin:0 0 12px;font-size:.85rem;opacity:.8">Sude'nin onay ekranlarında, hikaye sayfasında ve sözlerde yaptığı her şey.
+            <a href="index.html?onizleme#hikayemiz" target="_blank" rel="noopener" style="color:#f9a8d4;font-weight:600;margin-left:6px">Sude'nin gördüğünü önizle ↗</a>
+            <span style="opacity:.7">(önizlemedeki tıklamaların buraya düşmez)</span></p>
+          <div class="entries-list" id="hikayeList"><div class="empty-state">Yükleniyor...</div></div>
+        </section>
+
+        <section class="glass-panel feed-section">
+          <div class="feed-header">
             <h2 class="feed-title">Canlı Akış (Tüm Etkileşimler)</h2>
             <span class="count-badge" id="etkinlikCount">0</span>
           </div>
@@ -1024,7 +1035,11 @@
       );
 
       attachDesktopNotifs();
-      watchCollection("etkinlikler", document.getElementById("etkinliklerList"), document.getElementById("etkinlikCount"), "Henüz bir etkileşim yok.");
+      watchCollection("etkinlikler", document.getElementById("etkinliklerList"), document.getElementById("etkinlikCount"), "Henüz bir etkileşim yok.", (items) => {
+        const h = items.filter(x => x.tur === "hatira_sayfasi" || x.tur === "dini_soz");
+        document.getElementById("hikayeCount").textContent = String(h.length);
+        renderList(document.getElementById("hikayeList"), h, "etkinlikler", "Henüz Bizim Hikayemiz ile ilgili bir hareket yok.");
+      });
       watchCollection("notlar", document.getElementById("notlarList"), document.getElementById("notCount"), "Henüz not ya da silinen metin yok.");
       watchCollection("durumlar", document.getElementById("durumlarList"), document.getElementById("durumCount"), "Henüz iletilen durum yok.");
       watchCollection("zarf_acilislar", document.getElementById("zarflarList"), document.getElementById("zarfCount"), "Henüz açılan kalpli zarf yok.");

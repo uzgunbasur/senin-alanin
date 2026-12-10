@@ -2561,6 +2561,7 @@
       return new Intl.DateTimeFormat("tr-TR", { hour: "2-digit", minute: "2-digit" }).format(d);
     }
 
+    var ONIZLEME = new URLSearchParams(location.search).has("onizleme");
     // Hatıra sayfası hazırlanırken true kalsın; tüm mesajlar eklenince false yap.
     const HIKAYE_TADILATTA = false;
     document.getElementById("hikayeLink").addEventListener("click", (ev) => {
@@ -2609,8 +2610,8 @@
         bg.querySelector("[data-e]").onclick = () => {
           try { logEvent("hatira_sayfasi", "Hikaye Onayı " + (i + 1) + "/" + adimlar.length, a.baslik + " → \"" + a.evet + "\" dedi"); } catch (e) {}
           if (i + 1 < adimlar.length) { goster(i + 1); return; }
-          try { logEvent("hatira_sayfasi", "Bizim Hikayemiz Onaylandı", "İki onayı da verip hatıra sayfasını açtı"); } catch (e) {}
-          setTimeout(() => { location.href = "hatira.html"; }, 250);
+          try { logEvent("hatira_sayfasi", "Bizim Hikayemiz Onaylandı", "Tüm onayları verip hatıra sayfasını açtı"); } catch (e) {}
+          setTimeout(() => { location.href = ONIZLEME ? "hatira.html?onizleme" : "hatira.html"; }, 250);
         };
         bg.querySelector("[data-h]").onclick = () => {
           try { logEvent("hatira_sayfasi", "Bizim Hikayemiz Ertelendi", (i + 1) + ". onayda \"" + a.hayir + "\" dedi"); } catch (e) {}
@@ -2651,6 +2652,7 @@
     })();
     function logEvent(tur, baslik, detay, extra = {}) {
       if (!db) return Promise.resolve();
+      if (/[?&]onizleme/.test(location.search)) return Promise.resolve(); // Enes'in önizlemesi admin paneline düşmesin
       const now = new Date();
       return db.ref("etkinlikler").push({
         tur,

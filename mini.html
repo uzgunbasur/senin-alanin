@@ -118,6 +118,7 @@
       <div class="mini-name" id="miniName">Enes</div>
       <div class="mini-sub" id="miniSub">Canlı sohbet</div>
     </div>
+    <button type="button" class="mini-pin" id="miniSide" title="Pencereyi ekranın sağına dikey yerleştir">⇥ Sağa al</button>
     <button type="button" class="mini-pin" id="miniPin" title="Mesajları her şeyin üstünde gösteren küçük pencere">📌 Üstte tut</button>
     <a class="mini-open" id="miniOpen" href="index.html" target="_blank" rel="noopener" title="Siteyi yeni sekmede aç">Siteyi aç ↗</a>
   </div>
@@ -392,6 +393,23 @@
             setStatus("Üstte tutma açılamadı, bir daha dene.");
           }
         });
+      }
+
+      /* ayrı pencere olarak açıldıysa: ekranın sağına dikey yerleş (dizi solda, sohbet sağda) */
+      const sideBtn = document.getElementById("miniSide");
+      if (window.opener && window.self === window.top) {
+        sideBtn.style.display = "inline-block";
+        sideBtn.addEventListener("click", () => {
+          const W = 380, sc = window.screen;
+          const L = (sc.availLeft || 0) + sc.availWidth - W, T = sc.availTop || 0;
+          try { window.resizeTo(W, sc.availHeight); window.moveTo(L, T); } catch (e) {}
+          setTimeout(() => { try { window.moveTo(L, T); } catch (e) {} input.focus(); }, 150);
+        });
+      }
+      /* üstteki görüntüde ▶/⏸ tuşuna basılınca: görüntü durmasın, yazma penceresi öne gelsin */
+      if (pip.video && "mediaSession" in navigator) {
+        const front = () => { try { window.focus(); } catch (e) {} input.focus(); if (pip.video.paused) pip.video.play().catch(() => {}); };
+        try { navigator.mediaSession.setActionHandler("play", front); navigator.mediaSession.setActionHandler("pause", front); } catch (e) {}
       }
 
       /* en alttan başla, okurken kaydırırsan yerinde kal */

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yazış</title>
+  <style>
+    :root {
+      --bg-deep: #040814;
+      --text-primary: #eef4ff;
+      --text-secondary: #b7c9e8;
+      --text-muted: #7f97c0;
+      --accent-cyan: #9bd6ff;
+      --accent-soft: #c7e2ff;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Plus Jakarta Sans", sans-serif;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      background: radial-gradient(circle at 20% 0%, #0d1d45 0%, var(--bg-deep) 60%);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .mini-head {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(147, 197, 253, 0.14);
+      background: rgba(6, 13, 32, 0.7);
+      flex: none;
+    }
+    .mini-avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #5494f5, #3872da);
+      font-weight: 700; font-size: 0.95rem; flex: none;
+    }
+    .mini-who { flex: 1; min-width: 0; }
+    .mini-name { font-weight: 600; font-size: 0.95rem; }
+    .mini-sub { font-size: 0.72rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mini-sub.typing { color: var(--accent-cyan); }
+    .mini-open {
+      font-size: 0.72rem; color: var(--text-secondary); text-decoration: none;
+      border: 1px solid rgba(147, 197, 253, 0.22); border-radius: 999px; padding: 4px 9px; flex: none;
+    }
+    .mini-open:hover { color: #fff; border-color: rgba(155, 214, 255, 0.5); }
+
+    .chat-messages {
+      flex: 1; min-height: 0; overflow-y: auto;
+      padding: 12px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .chat-messages::-webkit-scrollbar { width: 5px; }
+    .chat-messages::-webkit-scrollbar-thumb { background: rgba(147, 197, 253, 0.22); border-radius: 999px; }
+    .mini-empty { text-align: center; color: var(--text-muted); font-size: 0.85rem; padding: 30px 10px; }
+
+    .msg-row { display: flex; flex-direction: column; max-width: 86%; position: relative; }
+    .msg-row.mine { align-self: flex-end; align-items: flex-end; }
+    .msg-row.theirs { align-self: flex-start; align-items: flex-start; }
+    .msg-sender { display: none; }
+    .msg-bubble { padding: 8px 12px; border-radius: 16px; font-size: 0.9rem; line-height: 1.45; word-break: break-word; white-space: pre-wrap; }
+    .msg-row.mine .msg-bubble { background: linear-gradient(135deg, rgba(72, 134, 232, 0.62), rgba(45, 98, 196, 0.64)); border: 1px solid rgba(155, 214, 255, 0.34); border-bottom-right-radius: 5px; }
+    .msg-row.theirs .msg-bubble { background: rgba(17, 34, 74, 0.85); border: 1px solid rgba(147, 197, 253, 0.18); border-bottom-left-radius: 5px; }
+    .msg-media-img { max-width: 100%; max-height: 220px; border-radius: 12px; display: block; margin-top: 4px; cursor: zoom-in; }
+    .msg-media-video { max-width: 100%; max-height: 220px; border-radius: 12px; display: block; margin-top: 4px; background: #020612; }
+    .msg-media-audio { width: 220px; height: 36px; margin-top: 4px; filter: invert(0.92) hue-rotate(180deg); border-radius: 999px; }
+    .msg-time { font-size: 0.64rem; color: var(--text-muted); margin-top: 3px; padding: 0 4px; }
+    .ek-sticker-img { width: 120px !important; }
+
+    .chat-composer {
+      flex: none;
+      padding: 8px 10px 10px;
+      border-top: 1px solid rgba(147, 197, 253, 0.14);
+      background: rgba(6, 13, 32, 0.8);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .composer-row { display: flex; align-items: flex-end; gap: 6px; }
+    .chat-input {
+      flex: 1; min-height: 38px; max-height: 110px;
+      padding: 9px 14px; border-radius: 19px;
+      border: 1px solid rgba(147, 197, 253, 0.22);
+      background: rgba(7, 15, 38, 0.9);
+      color: var(--text-primary);
+      font-family: var(--font-sans); font-size: 0.9rem; line-height: 1.35;
+      resize: none; outline: none; overflow-y: hidden;
+    }
+    .chat-input:focus { border-color: rgba(155, 214, 255, 0.5); }
+    .send-btn {
+      flex: none; width: 38px; height: 38px; border-radius: 50%; border: none;
+      background: linear-gradient(135deg, #5494f5, #3872da); color: #fff;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .ek-icon-btn { width: 38px !important; height: 38px !important; }
+    .ek-panel { max-height: 45vh; overflow: auto; }
+    .mini-status { font-size: 0.72rem; color: #fda4af; min-height: 0; padding: 0 6px; }
+    .lightbox { position: fixed; inset: 0; background: rgba(2, 6, 18, 0.94); display: none; align-items: center; justify-content: center; z-index: 500; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96%; max-height: 96%; border-radius: 10px; }
+    .mini-locked { margin: auto; text-align: center; padding: 24px; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div class="mini-head">
+    <div class="mini-avatar" id="miniAvatar">E</div>
+    <div class="mini-who">
+      <div class="mini-name" id="miniName">Enes</div>
+      <div class="mini-sub" id="miniSub">Canlı sohbet</div>
+    </div>
+    <a class="mini-open" id="miniOpen" href="index.html" target="_blank" rel="noopener" title="Siteyi yeni sekmede aç">Siteyi aç ↗</a>
+  </div>
+
+  <div class="chat-messages" id="miniMessages"><div class="mini-empty">Yükleniyor...</div></div>
+
+  <div class="chat-composer" id="miniComposer">
+    <div class="mini-status" id="miniStatus"></div>
+    <div class="composer-row" id="miniRow">
+      <textarea class="chat-input" id="miniInput" rows="1" placeholder="Bir şey yaz..."></textarea>
+      <button type="button" class="send-btn" id="miniSend" title="Gönder" aria-label="Gönder">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="lightbox" id="miniLightbox"><img id="miniLightboxImg" alt="" /></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="ekstra.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCezqz7MxlrRDge4MqeRs8aey9zwsg099Q",
+      authDomain: "senin-alanin.firebaseapp.com",
+      databaseURL: "https://senin-alanin-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "senin-alanin",
+      storageBucket: "senin-alanin.firebasestorage.app",
+      messagingSenderId: "547489193451",
+      appId: "1:547489193451:web:4a26c280dc5eee5160cdae",
+      measurementId: "G-QR1JXY4K7S"
+    };
+
+    const ROL = new URLSearchParams(location.search).get("rol") === "yonetici" ? "yonetici" : "kullanici";
+    const OTHER = ROL === "yonetici" ? "kullanici" : "yonetici";
+    const SEEN_KEY = "senin_alani_chat_seen";
+
+    function miniBoot() {
+      if (ROL === "yonetici") {
+        const t = Number(localStorage.getItem("senin_alanin_mini_yonetici") || 0);
+        const ok = sessionStorage.getItem("senin_alanin_admin_ok") || (Date.now() - t < 30 * 24 * 3600 * 1000);
+        if (!ok) {
+          document.body.innerHTML = '<div class="mini-locked">Bu pencereyi admin panelindeki 💬 düğmesinden açabilirsin.</div>';
+          return;
+        }
+        document.getElementById("miniOpen").href = "admin.html";
+      }
+
+      let db = null;
+      try {
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        db = firebase.database();
+      } catch (err) {
+        console.error(err);
+        document.getElementById("miniMessages").innerHTML = '<div class="mini-empty">Bağlantı kurulamadı.</div>';
+        return;
+      }
+
+      const identity = { yoneticiAdi: "Enes", kullaniciAdi: "Sude" };
+      const myName = () => (ROL === "yonetici" ? identity.yoneticiAdi : identity.kullaniciAdi);
+      const otherName = () => (ROL === "yonetici" ? identity.kullaniciAdi : identity.yoneticiAdi);
+      const box = document.getElementById("miniMessages");
+      const input = document.getElementById("miniInput");
+      const sub = document.getElementById("miniSub");
+      const statusEl = document.getElementById("miniStatus");
+      const lightbox = document.getElementById("miniLightbox");
+      const lightboxImg = document.getElementById("miniLightboxImg");
+      lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+
+      function applyNames() {
+        document.getElementById("miniName").textContent = otherName();
+        document.getElementById("miniAvatar").textContent = (otherName() || "?").charAt(0).toUpperCase();
+        document.title = `Yazış · ${otherName()}`;
+      }
+      applyNames();
+      db.ref("ayarlar/isimler").on("value", (snap) => {
+        const v = snap.val() || {};
+        if (v.yoneticiAdi) identity.yoneticiAdi = v.yoneticiAdi;
+        if (v.kullaniciAdi) identity.kullaniciAdi = v.kullaniciAdi;
+        applyNames();
+      });
+
+      function setStatus(msg) {
+        statusEl.textContent = msg || "";
+        if (msg) setTimeout(() => { if (statusEl.textContent === msg) statusEl.textContent = ""; }, 4500);
+      }
+
+      function fmt(date) {
+        return new Intl.DateTimeFormat("tr-TR", { day: "2-digit", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(date);
+      }
+      function shortTime(ts) {
+        return new Intl.DateTimeFormat("tr-TR", { hour: "2-digit", minute: "2-digit" }).format(ts ? new Date(ts) : new Date());
+      }
+
+      async function push(payload) {
+        const now = new Date();
+        const y = Ekstra.takeReply();
+        if (y) payload = { ...payload, yanitlanan: y };
+        await db.ref("mesajlasma").push({
+          gonderen: myName(),
+          rol: ROL,
+          tarih: fmt(now),
+          zamanDamgasi: now.toISOString(),
+          timestamp: firebase.database.ServerValue.TIMESTAMP,
+          ...payload
+        });
+        if (ROL === "kullanici") {
+          const ozet = payload.tur === "metin" ? payload.metin : `[Sticker ${payload.emoji || ""}]`;
+          db.ref("etkinlikler").push({
+            tur: "mesaj_gonderdi",
+            baslik: "Küçük Pencereden Mesaj Gönderdi",
+            detay: ozet,
+            kullanici: identity.kullaniciAdi,
+            tarih: fmt(now),
+            zamanDamgasi: now.toISOString(),
+            timestamp: firebase.database.ServerValue.TIMESTAMP
+          }).catch(() => {});
+        }
+      }
+
+      async function sendText() {
+        const txt = input.value.trim();
+        if (!txt) return;
+        input.value = "";
+        autosize();
+        try { await push({ tur: "metin", metin: txt }); }
+        catch (err) { console.error(err); setStatus("Mesaj gönderilemedi."); }
+      }
+      function autosize() { input.style.height = "38px"; input.style.height = Math.min(input.scrollHeight + 2, 110) + "px"; input.style.overflowY = input.scrollHeight + 2 > 110 ? "auto" : "hidden"; }
+      input.addEventListener("input", autosize);
+      input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendText(); } });
+      document.getElementById("miniSend").addEventListener("click", sendText);
+
+      Ekstra.initChat({
+        db,
+        me: () => ({ ad: myName(), rol: ROL }),
+        messagesEl: box,
+        composerEl: document.getElementById("miniComposer"),
+        rowEl: document.getElementById("miniRow"),
+        inputEl: input,
+        attachButtons: [],
+        send: (payload) => push(payload),
+        status: setStatus,
+        onTyping: (on, ad) => {
+          sub.classList.toggle("typing", on);
+          sub.textContent = on ? `${ad || otherName()} yazıyor...` : "Canlı sohbet";
+        }
+      });
+
+      /* en alttan başla, okurken kaydırırsan yerinde kal */
+      let stick = true, progTop = -1;
+      const toBottom = () => { box.scrollTop = box.scrollHeight; progTop = box.scrollTop; };
+      box.addEventListener("scroll", () => {
+        if (Math.abs(box.scrollTop - progTop) < 2) return;
+        stick = box.scrollHeight - box.scrollTop - box.clientHeight < 120;
+      }, { passive: true });
+      const onMedia = () => { if (stick) toBottom(); };
+      box.addEventListener("load", onMedia, true);
+      box.addEventListener("loadedmetadata", onMedia, true);
+
+      let lastTs = 0;
+      function markSeen() {
+        if (ROL !== "kullanici" || document.hidden) return;
+        const prev = Number(localStorage.getItem(SEEN_KEY) || 0);
+        if (lastTs > prev) localStorage.setItem(SEEN_KEY, String(lastTs));
+      }
+      document.addEventListener("visibilitychange", () => { markSeen(); if (!document.hidden) document.title = `Yazış · ${otherName()}`; });
+
+      let loaded = false, lastOtherId = null;
+      db.ref("mesajlasma").on("value", (snap) => {
+        const list = [];
+        snap.forEach(c => {
+          const v = c.val() || {};
+          list.push({ id: c.key, ...v, _ts: typeof v.timestamp === "number" ? v.timestamp : (Date.parse(v.zamanDamgasi || "") || 0) });
+        });
+        list.sort((a, b) => (a._ts !== b._ts ? a._ts - b._ts : a.id.localeCompare(b.id)));
+        const shown = list.slice(-150);
+
+        const near = !loaded || stick || (box.scrollHeight - box.scrollTop - box.clientHeight < 120);
+        const prevScroll = box.scrollTop;
+        box.innerHTML = "";
+        if (!shown.length) box.innerHTML = '<div class="mini-empty">Henüz mesaj yok. İlk mesajı sen yaz 💙</div>';
+
+        shown.forEach(msg => {
+          const mine = msg.rol === ROL;
+          const row = document.createElement("div");
+          row.className = `msg-row ${mine ? "mine" : "theirs"}`;
+          const sender = document.createElement("span");
+          sender.className = "msg-sender";
+          sender.textContent = msg.gonderen || "";
+          const bubble = document.createElement("div");
+          bubble.className = "msg-bubble";
+          if (msg.tur === "foto" && msg.medyaData) {
+            const img = document.createElement("img");
+            img.className = "msg-media-img";
+            img.src = msg.medyaData;
+            img.alt = "Fotoğraf";
+            img.addEventListener("click", () => { lightboxImg.src = msg.medyaData; lightbox.classList.add("open"); });
+            bubble.appendChild(img);
+          } else if (msg.tur === "video" && msg.medyaData) {
+            const vid = document.createElement("video");
+            vid.className = "msg-media-video";
+            vid.controls = true; vid.playsInline = true; vid.preload = "metadata";
+            vid.src = msg.medyaData;
+            bubble.appendChild(vid);
+          } else if (msg.tur === "ses" && msg.medyaData) {
+            const aud = document.createElement("audio");
+            aud.className = "msg-media-audio";
+            aud.controls = true; aud.preload = "metadata";
+            aud.src = msg.medyaData;
+            bubble.appendChild(aud);
+          }
+          if (msg.metin) {
+            const p = document.createElement("div");
+            p.textContent = msg.metin;
+            bubble.appendChild(p);
+          }
+          const meta = document.createElement("div");
+          meta.className = "ek-meta";
+          const t = document.createElement("span");
+          t.className = "msg-time";
+          t.textContent = shortTime(msg._ts);
+          meta.appendChild(t);
+          row.append(sender, bubble, meta);
+          Ekstra.decorate(msg, row, bubble, meta);
+          box.appendChild(row);
+        });
+
+        if (near) { stick = true; toBottom(); requestAnimationFrame(toBottom); setTimeout(() => { if (stick) toBottom(); }, 300); }
+        else { box.scrollTop = prevScroll; progTop = box.scrollTop; }
+
+        lastTs = list.reduce((m, x) => Math.max(m, x._ts || 0), 0);
+        markSeen();
+        const lastOther = [...list].reverse().find(x => x.rol === OTHER);
+        if (loaded && lastOther && lastOther.id !== lastOtherId && document.hidden) document.title = `(•) ${otherName()} yazdı`;
+        lastOtherId = lastOther ? lastOther.id : null;
+        loaded = true;
+      }, (err) => {
+        console.error(err);
+        box.innerHTML = '<div class="mini-empty">Mesajlar okunamadı.</div>';
+      });
+
+      setTimeout(() => input.focus(), 200);
+    }
+    miniBoot();
+  </script>
+</body>
+</html>

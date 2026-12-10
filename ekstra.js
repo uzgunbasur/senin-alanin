@@ -83,6 +83,21 @@
   @keyframes ekFlash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px rgba(155,214,255,.75)}}
   .ek-swipe-icon{position:absolute;left:-30px;top:50%;transform:translateY(-50%);opacity:0;color:var(--accent-cyan,#9bd6ff);font-size:1.1rem}
 
+  /* yazıyor göstergesi */
+  .ek-typing{display:none;align-items:center;gap:8px;font-size:.8rem;color:var(--accent-cyan,#9bd6ff);padding:0 6px;min-height:18px}
+  .ek-typing.on{display:flex}
+  .ek-dots{display:inline-flex;gap:3px}
+  .ek-dots i{width:6px;height:6px;border-radius:50%;background:currentColor;display:block;animation:ekDot 1.1s infinite ease-in-out}
+  .ek-dots i:nth-child(2){animation-delay:.15s}.ek-dots i:nth-child(3){animation-delay:.3s}
+  @keyframes ekDot{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+
+  /* sağ alttaki mini sohbet düğmesi */
+  .ek-mini-fab{position:fixed;right:20px;bottom:20px;z-index:250;display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:999px;border:1px solid rgba(155,214,255,.4);background:linear-gradient(135deg,rgba(72,134,232,.92),rgba(45,98,196,.95));color:#fff;font:600 .88rem var(--font-sans,sans-serif);box-shadow:0 12px 32px rgba(1,4,14,.55);cursor:pointer;transition:transform .2s}
+  .ek-mini-fab:hover{transform:translateY(-2px)}
+  .ek-mini-fab .ek-mini-badge{min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#ef4476;font-size:.7rem;line-height:18px;text-align:center;display:none}
+  .ek-mini-fab .ek-mini-badge.show{display:inline-block}
+  @media (hover:none),(pointer:coarse),(max-width:720px){.ek-mini-fab{display:none}}
+
   `;
 
   function injectCSS() {
@@ -191,6 +206,7 @@
     injectCSS();
     chat.opts = opts;
     const { composerEl, rowEl, inputEl, attachButtons = [] } = opts;
+    initTyping(opts);
 
     // yanıt çubuğu
     const bar = el("div", "ek-reply-bar");
@@ -527,6 +543,85 @@
     (emoji ? ref.set(emoji) : ref.remove()).catch(err => { console.error(err); status("Tepki kaydedilemedi."); });
   }
 
-  window.Ekstra = { initChat, decorate, takeReply, clearReply, ozetle,
+  /* --- "yazıyor..." göstergesi: yaziyor/<rol> = { ts, ad } --- */
+  function initTyping(opts) {
+    const db = opts.db, input = opts.inputEl;
+    if (!db || !input || !window.firebase) return;
+    const typing = el("div", "ek-typing");
+    typing.innerHTML = '<span class="ek-dots"><i></i><i></i><i></i></span><span class="ek-typing-t"></span>';
+    if (opts.typingHost) opts.typingHost.appendChild(typing);
+    else opts.composerEl.insertBefore(typing, opts.composerEl.firstChild);
+    let offset = 0, other = null, active = false, lastSent = 0;
+    db.ref(".info/serverTimeOffset").on("value", (s) => { offset = s.val() || 0; });
+    const me = () => opts.me();
+    const myRef = () => db.ref("yaziyor/" + me().rol);
+    const stop = () => { if (active) { active = false; myRef().remove().catch(() => {}); } lastSent = 0; };
+    input.addEventListener("input", () => {
+      if (!input.value.trim()) { stop(); return; }
+      const now = Date.now();
+      if (now - lastSent < 2500) return;
+      lastSent = now; active = true;
+      const r = myRef();
+      r.set({ ts: firebase.database.ServerValue.TIMESTAMP, ad: me().ad }).catch(() => {});
+      r.onDisconnect().remove();
+    });
+    input.addEventListener("blur", stop);
+    window.addEventListener("pagehide", stop);
+    const otherRol = () => (me().rol === "yonetici" ? "kullanici" : "yonetici");
+    function render() {
+      const on = !!(other && other.ts && (Date.now() + offset - other.ts) < 6000);
+      typing.classList.toggle("on", on);
+      if (on) typing.querySelector(".ek-typing-t").textContent = `${other.ad || "Karşı taraf"} yazıyor...`;
+      if (opts.onTyping) opts.onTyping(on, other && other.ad);
+    }
+    db.ref("yaziyor/" + otherRol()).on("value", (s) => { other = s.val(); render(); });
+    setInterval(() => { if (active && !input.value.trim()) stop(); render(); }, 1000);
+  }
+
+  /* --- mini sohbet penceresi: Chrome/Edge'de her şeyin üstünde duran pencere, değilse küçük ayrı pencere --- */
+  async function openMini(rol) {
+    const url = new URL("mini.html", location.href);
+    url.searchParams.set("rol", rol);
+    if (rol === "yonetici") localStorage.setItem("senin_alanin_mini_yonetici", String(Date.now()));
+    const dpip = window.documentPictureInPicture;
+    if (dpip) {
+      try {
+        if (dpip.window) { dpip.window.focus(); return "pip"; }
+        const pip = await dpip.requestWindow({ width: 370, height: 560 });
+        pip.document.title = "Yazış";
+        pip.document.body.style.cssText = "margin:0;background:#040814;height:100vh;overflow:hidden";
+        const f = pip.document.createElement("iframe");
+        f.src = url.href;
+        f.allow = "autoplay";
+        f.style.cssText = "border:0;width:100%;height:100%;display:block";
+        pip.document.body.appendChild(f);
+        return "pip";
+      } catch (e) { console.warn("PiP açılamadı, pencereye geçiliyor", e); }
+    }
+    const w = 380, h = 620;
+    const left = (screen.availLeft || 0) + screen.availWidth - w - 16;
+    const top = (screen.availTop || 0) + screen.availHeight - h - 48;
+    const win = window.open(url.href, "senin_alanin_mini", `popup=yes,width=${w},height=${h},left=${left},top=${top}`);
+    if (!win) { alert("Tarayıcı açılır pencereyi engelledi. Adres çubuğundaki uyarıdan bu siteye izin ver."); return null; }
+    win.focus();
+    return "popup";
+  }
+
+  function mountMiniLauncher(rol, label) {
+    injectCSS();
+    const b = el("button", "ek-mini-fab");
+    b.type = "button";
+    b.title = "Sohbeti küçük pencerede aç (dizi izlerken üstte kalır)";
+    b.innerHTML = '<span>💬</span><span class="ek-mini-label"></span><span class="ek-mini-badge"></span>';
+    b.querySelector(".ek-mini-label").textContent = label || "Yazış";
+    b.addEventListener("click", () => openMini(rol));
+    document.body.appendChild(b);
+    return {
+      el: b,
+      setBadge(n) { const x = b.querySelector(".ek-mini-badge"); x.textContent = n > 9 ? "9+" : String(n); x.classList.toggle("show", n > 0); }
+    };
+  }
+
+  window.Ekstra = { initChat, decorate, takeReply, clearReply, ozetle, openMini, mountMiniLauncher,
     util: { el, shuffle, clamp, trDate, shortTime, injectCSS } };
 })();

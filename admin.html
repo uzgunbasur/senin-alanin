@@ -510,6 +510,7 @@
     function activateAdminPanel(panelId) {
       adminTabs.forEach(t => t.classList.toggle("active", t.dataset.panel === panelId));
       panelSections.forEach(p => p.classList.toggle("active", p.id === panelId));
+      if (window.miniFab) window.miniFab.el.style.display = panelId === "panelChat" ? "none" : "";
       if (panelId === "panelChat") {
         const box = document.getElementById("adminChatMessages");
         setTimeout(() => { box.scrollTop = box.scrollHeight; }, 40);
@@ -533,6 +534,7 @@
       loginView.style.display = "none";
       dashboardView.classList.add("active");
       attachFirebaseListeners();
+      if (window.Ekstra && Ekstra.mountMiniLauncher && !window.miniFab) window.miniFab = Ekstra.mountMiniLauncher("yonetici", "Yazış");
     }
 
     const notifBtn = document.getElementById("notifBtn");
@@ -571,6 +573,8 @@
 
     function lockDashboard() {
       sessionStorage.removeItem(SESSION_KEY);
+      localStorage.removeItem("senin_alanin_mini_yonetici");
+      if (window.miniFab) { window.miniFab.el.remove(); window.miniFab = null; }
       detachFirebaseListeners();
       dashboardView.classList.remove("active");
       loginView.style.display = "flex";

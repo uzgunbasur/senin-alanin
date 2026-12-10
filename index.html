@@ -2618,6 +2618,7 @@
       chatUnreadDot.textContent = n > 9 ? "9+" : String(n);
       chatUnreadDot.classList.toggle("show", n > 0);
       document.title = n > 0 ? `(${n}) ${BASE_TITLE}` : BASE_TITLE;
+      if (window.miniFab) window.miniFab.setBadge(n);
     }
     /* Masaüstü bildirimleri: sadece bilgisayarda, sadece kendisi açarsa */
     const notifToggle = document.getElementById("notifToggle");
@@ -2672,6 +2673,7 @@
       tabChatBtn.setAttribute("aria-selected", String(!isHome));
       subNav.classList.toggle("hidden", !isHome);
       whisperLayer.style.display = isHome ? "block" : "none";
+      if (window.miniFab) window.miniFab.el.style.display = isHome ? "" : "none";
 
       if (!isHome) {
         markChatSeen();
@@ -3968,6 +3970,7 @@
         send: (payload) => pushChatMessage(payload),
         status: setChatStatus
       });
+      window.miniFab = Ekstra.mountMiniLauncher("kullanici", "Yazış");
       Ekstra.mountGames({
         db,
         container: document.getElementById("gamesMount"),

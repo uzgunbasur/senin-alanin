@@ -1871,6 +1871,20 @@
         font-size: 0.96rem;
       }
     }
+    .hikaye-card {
+      display: flex; align-items: center; gap: 18px; text-decoration: none; color: inherit;
+      padding: 24px 24px; border-radius: 24px; position: relative; overflow: hidden;
+      border: 1px solid rgba(249, 168, 212, 0.3);
+      background: radial-gradient(circle at 0% 0%, rgba(249, 168, 212, 0.16), transparent 60%), rgba(13, 27, 62, 0.72);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35); transition: transform .25s, border-color .25s;
+    }
+    .hikaye-card:hover { transform: translateY(-3px); border-color: rgba(249, 168, 212, 0.55); }
+    .hikaye-icon { font-size: 2.4rem; flex: none; animation: hikayeFloat 3.2s ease-in-out infinite; }
+    @keyframes hikayeFloat { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-7px) rotate(4deg); } }
+    .hikaye-title { font-size: 1.15rem; font-weight: 600; margin-bottom: 5px; }
+    .hikaye-sub { color: var(--text-secondary, #b9c8e6); font-size: 0.9rem; line-height: 1.55; }
+    .hikaye-go { margin-left: auto; flex: none; font-size: 0.85rem; color: #fce7f3; border: 1px solid rgba(249, 168, 212, 0.4); border-radius: 999px; padding: 8px 14px; white-space: nowrap; }
+    @media (max-width: 560px) { .hikaye-card { flex-direction: column; text-align: center; } .hikaye-go { margin: 6px auto 0; } }
   </style>
 </head>
 <body>
@@ -2277,6 +2291,21 @@
         </div>
       </section>
 
+      <section id="hikayemiz">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Silinen Mesajlar Burada</span>
+          <h2 class="section-title">Bizim Hikayemiz</h2>
+        </div>
+        <a class="hikaye-card reveal" href="hatira.html" id="hikayeLink">
+          <span class="hikaye-icon" aria-hidden="true">💌</span>
+          <span>
+            <span class="hikaye-title" style="display:block">Önemli anlarımız, ilk günden beri</span>
+            <span class="hikaye-sub" style="display:block">Ablan yüzünden mesajlarımızı silmek zorunda kaldığını söylemiştin. Ben hiçbir şeyi silmedim; senin için burada sakladım.</span>
+          </span>
+          <span class="hikaye-go">Aç ↗</span>
+        </a>
+      </section>
+
       <section id="iliski-mektubu">
         <div class="section-header reveal">
           <span class="section-eyebrow">En Alttaki Mühürlü Zarf</span>
@@ -2495,6 +2524,9 @@
       return new Intl.DateTimeFormat("tr-TR", { hour: "2-digit", minute: "2-digit" }).format(d);
     }
 
+    document.getElementById("hikayeLink").addEventListener("click", () => {
+      try { logEvent("hatira_sayfasi", "Bizim Hikayemiz Kartına Tıkladı", "Hatıra sayfasını açtı"); } catch (e) {}
+    });
     function logEvent(tur, baslik, detay, extra = {}) {
       if (!db) return Promise.resolve();
       const now = new Date();

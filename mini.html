@@ -98,6 +98,16 @@
     .lightbox { position: fixed; inset: 0; background: rgba(2, 6, 18, 0.94); display: none; align-items: center; justify-content: center; z-index: 500; cursor: zoom-out; }
     .lightbox.open { display: flex; }
     .lightbox img { max-width: 96%; max-height: 96%; border-radius: 10px; }
+    .mini-pin {
+      font-size: 0.72rem; color: #fff; cursor: pointer; flex: none; display: none;
+      border: 1px solid rgba(155, 214, 255, 0.45); border-radius: 999px; padding: 4px 9px;
+      background: linear-gradient(135deg, rgba(84, 148, 245, 0.55), rgba(56, 114, 218, 0.55));
+      font-family: var(--font-sans);
+    }
+    .mini-pin.on { background: rgba(16, 185, 129, 0.45); border-color: rgba(110, 231, 183, 0.6); }
+    .mini-pip-video { position: fixed; left: 0; bottom: 0; width: 4px; height: 4px; opacity: 0.01; pointer-events: none; }
+    .mini-pip-hint { display: none; font-size: 0.72rem; color: var(--text-secondary); padding: 6px 12px; background: rgba(84, 148, 245, 0.12); border-bottom: 1px solid rgba(147, 197, 253, 0.14); line-height: 1.4; }
+    .mini-pip-hint.show { display: block; }
     .mini-locked { margin: auto; text-align: center; padding: 24px; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; }
   </style>
 </head>
@@ -108,9 +118,11 @@
       <div class="mini-name" id="miniName">Enes</div>
       <div class="mini-sub" id="miniSub">Canlı sohbet</div>
     </div>
+    <button type="button" class="mini-pin" id="miniPin" title="Mesajları her şeyin üstünde gösteren küçük pencere">📌 Üstte tut</button>
     <a class="mini-open" id="miniOpen" href="index.html" target="_blank" rel="noopener" title="Siteyi yeni sekmede aç">Siteyi aç ↗</a>
   </div>
 
+  <div class="mini-pip-hint" id="miniPipHint">📌 Mesajlar artık her şeyin üstünde duran küçük pencerede. Cevap yazmak için bu pencereye tıklaman yeterli.</div>
   <div class="chat-messages" id="miniMessages"><div class="mini-empty">Yükleniyor...</div></div>
 
   <div class="chat-composer" id="miniComposer">
@@ -240,6 +252,7 @@
       input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendText(); } });
       document.getElementById("miniSend").addEventListener("click", sendText);
 
+      const pip = { list: [], typing: "", video: null, canvas: null, active: false };
       Ekstra.initChat({
         db,
         me: () => ({ ad: myName(), rol: ROL }),
@@ -253,8 +266,133 @@
         onTyping: (on, ad) => {
           sub.classList.toggle("typing", on);
           sub.textContent = on ? `${ad || otherName()} yazıyor...` : "Canlı sohbet";
+          pip.typing = on ? `${ad || otherName()} yazıyor...` : "";
+          pipDraw();
         }
       });
+
+      /* ---- Safari vb.: her şeyin üstünde duran mesaj görünümü (video resim içinde resim) ---- */
+      const pinBtn = document.getElementById("miniPin");
+      const pipHint = document.getElementById("miniPipHint");
+      const PW = 360, PH = 480, PS = 2;
+      function pipSupported() {
+        const v = document.createElement("video");
+        return !!((document.pictureInPictureEnabled && v.requestPictureInPicture) || (v.webkitSupportsPresentationMode && typeof v.webkitSetPresentationMode === "function"));
+      }
+      function pipLines(ctx, text, maxW) {
+        const out = [];
+        String(text).split("\n").forEach(par => {
+          let line = "";
+          Array.from(par).forEach(ch => {
+            const test = line + ch;
+            if (ctx.measureText(test).width > maxW && line) {
+              const sp = line.lastIndexOf(" ");
+              if (sp > 0 && sp > line.length - 14) { out.push(line.slice(0, sp)); line = line.slice(sp + 1) + ch; }
+              else { out.push(line); line = ch; }
+            } else line = test;
+          });
+          out.push(line);
+        });
+        return out;
+      }
+      function pipRound(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+      }
+      function pipText(m) {
+        if (m.tur === "sticker") return "[Sticker " + (m.emoji || "") + "]";
+        let t = m.metin || "";
+        if (m.tur === "foto") t = "📷 Fotoğraf" + (t ? " · " + t : "");
+        else if (m.tur === "video") t = "🎬 Video" + (t ? " · " + t : "");
+        else if (m.tur === "ses") t = "🎤 Sesli mesaj";
+        return t || "…";
+      }
+      function pipDraw() {
+        if (!pip.canvas) return;
+        const ctx = pip.canvas.getContext("2d");
+        ctx.setTransform(PS, 0, 0, PS, 0, 0);
+        const g = ctx.createLinearGradient(0, 0, 0, PH);
+        g.addColorStop(0, "#0d1d45"); g.addColorStop(1, "#040a1c");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, PW, PH);
+        const font = '-apple-system, "Segoe UI", system-ui, sans-serif';
+        // başlık
+        ctx.fillStyle = "rgba(6,13,32,0.85)"; ctx.fillRect(0, 0, PW, 54);
+        ctx.fillStyle = "#4a86e8"; ctx.beginPath(); ctx.arc(28, 27, 16, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#fff"; ctx.font = "700 15px " + font; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText((otherName() || "?").charAt(0).toUpperCase(), 28, 28);
+        ctx.textAlign = "left"; ctx.font = "600 15px " + font; ctx.fillText(otherName(), 54, 20);
+        ctx.font = "12px " + font; ctx.fillStyle = pip.typing ? "#67e8f9" : "#8ea3c7";
+        ctx.fillText(pip.typing || "Canlı sohbet", 54, 38);
+        // mesajlar (alttan yukarı)
+        ctx.font = "14px " + font; ctx.textBaseline = "alphabetic";
+        let y = PH - 12;
+        const maxW = PW * 0.72;
+        for (let i = pip.list.length - 1; i >= 0 && y > 66; i--) {
+          const m = pip.list[i];
+          const mine = m.rol === ROL;
+          const lines = pipLines(ctx, pipText(m), maxW - 24).slice(0, 6);
+          const w = Math.min(maxW, Math.max(...lines.map(l => ctx.measureText(l).width)) + 24);
+          const h = lines.length * 19 + 14;
+          ctx.font = "10px " + font; ctx.fillStyle = "#8ea3c7";
+          ctx.textAlign = mine ? "right" : "left";
+          ctx.fillText(shortTime(m._ts), mine ? PW - 14 : 14, y);
+          y -= 14;
+          const x = mine ? PW - 12 - w : 12;
+          pipRound(ctx, x, y - h, w, h, 14);
+          ctx.fillStyle = mine ? "rgba(60,120,220,0.9)" : "rgba(22,40,84,0.95)"; ctx.fill();
+          ctx.strokeStyle = mine ? "rgba(155,214,255,0.4)" : "rgba(147,197,253,0.2)"; ctx.lineWidth = 1; ctx.stroke();
+          ctx.font = "14px " + font; ctx.fillStyle = "#f1f5ff"; ctx.textAlign = "left";
+          lines.forEach((l, k) => ctx.fillText(l, x + 12, y - h + 22 + k * 19));
+          y -= h + 10;
+        }
+        if (!pip.list.length) { ctx.fillStyle = "#8ea3c7"; ctx.textAlign = "center"; ctx.fillText("Henüz mesaj yok", PW / 2, PH / 2); }
+        // her çizimde küçük değişiklik: akış donmasın
+        ctx.fillStyle = "rgba(0,0,0," + (Date.now() % 2 ? 0.01 : 0.02) + ")"; ctx.fillRect(PW - 2, PH - 2, 2, 2);
+        const tr = pip.video && pip.video.srcObject && pip.video.srcObject.getVideoTracks()[0];
+        if (tr && tr.requestFrame) tr.requestFrame();
+      }
+      function pipSetup() {
+        if (pip.video) return;
+        pip.canvas = document.createElement("canvas");
+        pip.canvas.width = PW * PS; pip.canvas.height = PH * PS;
+        pipDraw();
+        const v = document.createElement("video");
+        v.className = "mini-pip-video";
+        v.muted = true; v.playsInline = true; v.autoplay = true;
+        v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+        v.srcObject = pip.canvas.captureStream(30);
+        document.body.appendChild(v);
+        pip.video = v;
+        v.play().catch(() => {});
+        const onOn = () => { pip.active = true; pinBtn.classList.add("on"); pinBtn.textContent = "📌 Üstte"; pipHint.classList.add("show"); };
+        const onOff = () => { pip.active = false; pinBtn.classList.remove("on"); pinBtn.textContent = "📌 Üstte tut"; pipHint.classList.remove("show"); };
+        v.addEventListener("enterpictureinpicture", onOn);
+        v.addEventListener("leavepictureinpicture", onOff);
+        v.addEventListener("webkitpresentationmodechanged", () => (v.webkitPresentationMode === "picture-in-picture" ? onOn() : onOff()));
+        setInterval(pipDraw, 1000);
+      }
+      if (!window.documentPictureInPicture && window.self === window.top && pipSupported() && typeof HTMLCanvasElement.prototype.captureStream === "function") {
+        pinBtn.style.display = "inline-block";
+        pipSetup();
+        pinBtn.addEventListener("click", async () => {
+          const v = pip.video;
+          try {
+            if (pip.active) {
+              if (document.pictureInPictureElement) await document.exitPictureInPicture();
+              else if (v.webkitSetPresentationMode) v.webkitSetPresentationMode("inline");
+              return;
+            }
+            pipDraw();
+            if (v.paused) v.play().catch(() => {});
+            if (document.pictureInPictureEnabled && v.requestPictureInPicture) await v.requestPictureInPicture();
+            else v.webkitSetPresentationMode("picture-in-picture");
+          } catch (err) {
+            console.error(err);
+            setStatus("Üstte tutma açılamadı, bir daha dene.");
+          }
+        });
+      }
 
       /* en alttan başla, okurken kaydırırsan yerinde kal */
       let stick = true, progTop = -1;
@@ -284,6 +422,8 @@
         });
         list.sort((a, b) => (a._ts !== b._ts ? a._ts - b._ts : a.id.localeCompare(b.id)));
         const shown = list.slice(-150);
+        pip.list = list.slice(-20);
+        pipDraw();
 
         const near = !loaded || stick || (box.scrollHeight - box.scrollTop - box.clientHeight < 120);
         const prevScroll = box.scrollTop;

@@ -8,6 +8,8 @@ window.HATIRA = {
   ],
 
   bolumler: [
+    { tur: "soz", metin: "İlk konuştuğumuz 15 Mayıs'tan bu yana olan anlarımız da çok yakında burada olacak. Şimdilik son haftalarımızdan birkaç an..." },
+
     {
       etiket: "Gece yarısı",
       baslik: "\"Özledim\"",
@@ -202,7 +204,7 @@ window.HATIRA = {
       ]
     },
 
-    { tur: "soz", metin: "İstanbul'a gelsem, bir sonraki gelişimin özlemi bile bana yeter." },
+    { tur: "soz", metin: "İstanbul'a bir kere gelsem, bir sonraki gelişime kadar birbirimizi özlemek bile ikimize yeter." },
 
 
     { tur: "soz", metin: "Seni aşka geri inandırana kadar devam edeceğim. Aşka inandığın gün, orada ben olacağım." }
@@ -230,8 +232,9 @@ window.HATIRA = {
     baslik: "Ve şimdi...",
     metin: [
       "Bu sayfada sadece birkaç anımız var. Gerisi telefonumda, bir de kalbimde duruyor.",
+      "İlk konuşmamız, numaranı almak için uğraştığım günler, sevgili olduğumuz an... Hepsi yakında buraya eklenecek. Devamı gelecek 💌",
       "Biz birbirimizi bir kere bile görüntülü görmeden 6 ay sevdik. Bunu herkes yapamaz, biz yaptık.",
-      "İstanbul'a gelsem, bir sonraki gelişimin özlemi bile bana yeter. Ama bu konuda bir şey demeyeceğim.",
+      "İstanbul'a bir kere gelsem, bir sonraki gelişime kadar birbirimizi özlemek bile ikimize yeter. Sen beni beklersin, ben sana gelmenin hayalini kurarım. Ama bu konuda bir şey demeyeceğim... (sana aşkımızı geri hatırlatana kadar)",
       "Nasibi zorlamazsan senin olmaz, çünkü kader gayrete aşıktır. Ben de gayret etmeye devam edeceğim.",
       "Senden bir şey istemiyorum. Reddetme, şimdi bir şey düşünme de. Sadece inan; bu benim için yeterli.",
       "İnanırsan her şey olur. Merak etme, seni yarı yolda bırakmayacağım.",

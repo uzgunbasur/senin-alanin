@@ -138,7 +138,7 @@
       <button class="start" id="startBtn" type="button">Hikayeye başla ↓</button>
     </section>
     <div id="chapters"></div>
-    <section class="dua" id="dua" role="button" tabindex="0" aria-label="Yeni söz göster">
+    <section class="dua" id="dua" role="button" tabindex="0" aria-label="Yeni söz göster" hidden>
       <div class="ic">🤲</div><div class="lbl">Kalbine bir söz</div><p id="duaText"></p><div class="hint">Dokundukça değişir ✨</div>
     </section>
     <section class="final" id="final" style="display:none"></section>
@@ -177,7 +177,7 @@
     }
 
     // Hazırlanırken doğrudan linkle gelinirse de tadilat ekranı (önizleme hariç)
-    const TADILATTA = true;
+    const TADILATTA = false;
     if (TADILATTA && !isAdmin) {
       document.body.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:inherit;color:#e8eefc">'
         + '<div style="max-width:380px"><div style="font-size:3rem">🛠️</div><h1 style="font-size:1.4rem;margin:12px 0 8px">Şu an tadilatta</h1>'
@@ -318,6 +318,7 @@
 
     /* dokundukça değişen sözler */
     (function () {
+      return; // sözler artık ana sayfada ayrı bölüm
       const list = (H.dualar || []).slice();
       if (!list.length) { $("#dua").style.display = "none"; return; }
       for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }

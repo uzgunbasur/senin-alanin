@@ -1900,6 +1900,16 @@
     .tadilat-bar span { display: block; height: 100%; width: 40%; border-radius: 99px; background: linear-gradient(90deg, #f9a8d4, #93c5fd); animation: tadilatBar 1.8s ease-in-out infinite; }
     @keyframes tadilatBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
     .tadilat-ok { border: 0; cursor: pointer; font: inherit; color: #0d1b3e; background: #fce7f3; border-radius: 999px; padding: 10px 26px; font-weight: 600; }
+    .dua-card { display: block; width: 100%; max-width: 560px; margin: 0 auto; text-align: center; cursor: pointer; user-select: none; color: inherit; font: inherit;
+      padding: 30px 24px 22px; border-radius: 24px; border: 1px solid rgba(253, 230, 138, 0.28);
+      background: radial-gradient(circle at 50% 0%, rgba(253, 230, 138, 0.12), rgba(13, 27, 62, 0.75) 70%);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .35); transition: transform .2s; }
+    .dua-card:active { transform: scale(.98); }
+    .dua-ic { font-size: 1.9rem; display: inline-block; animation: hikayeFloat 3.6s ease-in-out infinite; }
+    .dua-text { font-style: italic; font-size: clamp(1.1rem, 3.2vw, 1.35rem); line-height: 1.65; color: #fff7dd;
+      margin: 14px 0 14px; min-height: 3.3em; transition: opacity .35s, transform .35s; }
+    .dua-text.out { opacity: 0; transform: translateY(8px); }
+    .dua-hint { font-size: 0.76rem; color: var(--text-muted, #7f97c0); }
   </style>
 </head>
 <body>
@@ -2321,6 +2331,18 @@
         </a>
       </section>
 
+      <section id="kalbine-soz">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Kalbine Bir Söz</span>
+          <h2 class="section-title">Dualarımda Sen Varsın</h2>
+        </div>
+        <button class="dua-card reveal" id="duaCard" type="button" aria-label="Yeni söz göster">
+          <span class="dua-ic" aria-hidden="true">🤲</span>
+          <span class="dua-text" id="duaText" style="display:block"></span>
+          <span class="dua-hint" style="display:block">Dokundukça değişir ✨</span>
+        </button>
+      </section>
+
       <section id="iliski-mektubu">
         <div class="section-header reveal">
           <span class="section-eyebrow">En Alttaki Mühürlü Zarf</span>
@@ -2540,7 +2562,7 @@
     }
 
     // Hatıra sayfası hazırlanırken true kalsın; tüm mesajlar eklenince false yap.
-    const HIKAYE_TADILATTA = true;
+    const HIKAYE_TADILATTA = false;
     document.getElementById("hikayeLink").addEventListener("click", (ev) => {
       if (HIKAYE_TADILATTA) {
         ev.preventDefault();
@@ -2559,8 +2581,74 @@
         requestAnimationFrame(() => bg.classList.add("open"));
         return;
       }
-      try { logEvent("hatira_sayfasi", "Bizim Hikayemiz Kartına Tıkladı", "Hatıra sayfasını açtı"); } catch (e) {}
+      ev.preventDefault();
+      try { logEvent("hatira_sayfasi", "Bizim Hikayemiz Kartına Tıkladı", "Onay ekranı açıldı"); } catch (e) {}
+      // Tüm mesajlar eklenince HIKAYE_EKSIK = false yap (ilk uyarı kalkar)
+      const HIKAYE_EKSIK = true;
+      const adimlar = [
+        ...(HIKAYE_EKSIK ? [{ ikon: "🛠️", baslik: "Küçük bir not", metin: "Bütün mesajlarımızı eklemeye yetiştiremedim. Şimdilik son haftalarımızdan birkaç an var. 15 Mayıs'ta ilk konuştuğumuz gün, numaranı almak için uğraştığım günler, sevgili olduğumuz an... Onlar da çok yakında buraya gelecek 💌", evet: "Tamam, anladım", hayir: "Gelince bakarım" }] : []),
+        { ikon: "🥺", baslik: "Önce bir söz ver", metin: "Bu sayfa seni biraz duygusal yapabilir. Ama içindekiler normalde seni mutlu edecek şeyler. O yüzden stres yapma, kendini yorma; sadece oku ve gülümse.", evet: "Söz veriyorum", hayir: "Şimdi değil" },
+        { ikon: "🌙", baslik: "Hiçbir şeyi düşünme", metin: "Şu an hiçbir karar vermene gerek yok. Geçmişi, sonrasını, kimin ne diyeceğini boş ver. Sadece o anlara geri dön ve tadını çıkar.", evet: "Tamam, düşünmüyorum", hayir: "Sonra bakarım" },
+        { ikon: "💌", baslik: "Hazırsan başlayalım", metin: "Acele etme, sakin bir anında aç. Bu anlar hep bizimdi, hâlâ da öyle. Ben her zaman burada olacağım.", evet: "Hazırım, aç", hayir: "Biraz sonra" }
+      ];
+      let bg = document.getElementById("onayBg");
+      if (!bg) { bg = document.createElement("div"); bg.id = "onayBg"; bg.className = "tadilat-bg"; document.body.appendChild(bg); }
+      const goster = (i) => {
+        const a = adimlar[i];
+        bg.innerHTML = '<div class="tadilat-box" role="dialog" aria-modal="true"><span class="tadilat-icon" style="animation:none"></span>'
+          + '<div class="tadilat-title"></div><div class="tadilat-text"></div>'
+          + '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px">'
+          + '<button class="tadilat-ok" type="button" data-e="1"></button>'
+          + '<button type="button" data-h="1" style="border:1px solid rgba(249,168,212,.4);background:transparent;color:#fce7f3;font:inherit;border-radius:999px;padding:10px 22px;cursor:pointer"></button></div>'
+          + '<div style="margin-top:14px;font-size:.78rem;color:#7f97c0">' + (i + 1) + ' / ' + adimlar.length + '</div></div>';
+        bg.querySelector(".tadilat-icon").textContent = a.ikon;
+        bg.querySelector(".tadilat-title").textContent = a.baslik;
+        bg.querySelector(".tadilat-text").textContent = a.metin;
+        bg.querySelector("[data-e]").textContent = a.evet;
+        bg.querySelector("[data-h]").textContent = a.hayir;
+        bg.querySelector("[data-e]").onclick = () => {
+          try { logEvent("hatira_sayfasi", "Hikaye Onayı " + (i + 1) + "/" + adimlar.length, a.baslik + " → \"" + a.evet + "\" dedi"); } catch (e) {}
+          if (i + 1 < adimlar.length) { goster(i + 1); return; }
+          try { logEvent("hatira_sayfasi", "Bizim Hikayemiz Onaylandı", "İki onayı da verip hatıra sayfasını açtı"); } catch (e) {}
+          setTimeout(() => { location.href = "hatira.html"; }, 250);
+        };
+        bg.querySelector("[data-h]").onclick = () => {
+          try { logEvent("hatira_sayfasi", "Bizim Hikayemiz Ertelendi", (i + 1) + ". onayda \"" + a.hayir + "\" dedi"); } catch (e) {}
+          bg.classList.remove("open");
+        };
+      };
+      goster(0);
+      requestAnimationFrame(() => bg.classList.add("open"));
     });
+    (function () {
+      const list = [
+        "Rabbim, nasip etmeyeceği şeyi hayal ettirmezmiş.",
+        "Allah bir kapıyı kapatıyorsa, daha hayırlısını açmak içindir.",
+        "Kalpler ancak Allah'ı anmakla huzur bulur.",
+        "Belki de sevdiğin bir şey senin için şerdir, sevmediğin bir şey hayırdır. Allah bilir, siz bilmezsiniz.",
+        "Duası olanın kaybı olmaz.",
+        "Her zorlukla beraber bir kolaylık vardır.",
+        "Rabbim, kalbimize göre değil, bize hayırlı olana göre yazar. Ben de hayırlısı sen olasın diye dua ediyorum.",
+        "Sabreden derviş muradına ermiş.",
+        "Allah, kulunun kalbinden geçeni bilir. Benim kalbimden geçen hep sendin.",
+        "Bazı dualar hemen kabul olmaz; zamanı gelince en güzel haliyle kabul olur.",
+        "Tevekkül, elinden geleni yapıp gerisini Allah'a bırakmaktır. Ben elimden geleni yapıyorum.",
+        "Nasipse, hiçbir yol uzak değil.",
+        "Kader gayrete aşıktır; gayret bizden, takdir Allah'tan.",
+        "Allah, ayrı düşen kalpleri birleştirmeye kadirdir.",
+        "Hayırlı olan neyse o olsun; ama hayırlısı sen ol."
+      ];
+      for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+      const card = document.getElementById("duaCard"), p = document.getElementById("duaText");
+      if (!card || !p) return;
+      let k = 0, seen = 0; p.textContent = list[0];
+      card.addEventListener("click", () => {
+        p.classList.add("out");
+        setTimeout(() => { k = (k + 1) % list.length; p.textContent = list[k]; p.classList.remove("out"); }, 320);
+        seen++;
+        if (seen === 1 || seen % 5 === 0) { try { logEvent("dini_soz", "Kalbine Bir Söz", seen + ". söze baktı: " + list[(k + 1) % list.length]); } catch (e) {} }
+      });
+    })();
     function logEvent(tur, baslik, detay, extra = {}) {
       if (!db) return Promise.resolve();
       const now = new Date();

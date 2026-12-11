@@ -324,7 +324,8 @@
   function renderCards() {
     if (!games.cardsEl) return;
     games.cardsEl.innerHTML = "";
-    [["Tek Kişilik", GAMES.filter(g => !g.duo)], ["İkimiz Birlikte · canlı, aynı anda", GAMES.filter(g => g.duo)]].forEach(([title, list]) => {
+    const ayri = games.opts.ayri || [];
+    [["Tek Kişilik", GAMES.filter(g => !g.duo)], ["İkimiz Birlikte · canlı, aynı anda", GAMES.filter(g => g.duo && ayri.indexOf(g.id) < 0)]].forEach(([title, list]) => {
       if (!list.length) return;
       games.cardsEl.appendChild(el("h3", "ek-cat", title));
       const grid = el("div", "ek-game-grid");
@@ -1602,8 +1603,8 @@
     }
   };
 
-  /* --- İki kişilik: Gül ve Ay (birlikte platform) ---
-   * Sude (kullanici) = 🌸 pembe, Enes (yonetici) = 🌙 mavi.
+  /* --- İki kişilik: Lilyum ile Yağmur (birlikte platform; kimlik "gulay" ilerleme kaybolmasın diye aynı) ---
+   * Sude (kullanici) = 🌸 pembe Lilyum, Enes (yonetici) = 💧 mavi Yağmur.
    * Harita: # duvar, A/B başlangıç (pembe/mavi), a/b kapı, p pembe gölet (maviyi yakar),
    * m mavi gölet (pembeyi yakar), x mor diken (ikisini de yakar), h pembe kalp, j mavi kalp,
    * 1/2 düğme; I/J düğmeye basılınca açılan kapı; K/L düğmeye basılınca beliren köprü;
@@ -1971,7 +1972,7 @@
       const SOLO = !!api.solo;
       let myC = SOLO ? "A" : (api.me.rol === "kullanici" ? "A" : "B");        // A = pembe (Sude), B = mavi (Enes)
       const rolOf = (c) => c === "A" ? "kullanici" : "yonetici";
-      const COL = { A: { body: "#f9a8d4", dark: "#db2777", ic: "🌸" }, B: { body: "#7cb8ff", dark: "#2563eb", ic: "🌙" } };
+      const COL = { A: { body: "#f9a8d4", dark: "#db2777", ic: "🌸" }, B: { body: "#7cb8ff", dark: "#2563eb", ic: "💧" } };
       const nameOfC = (c) => api.names[c === "A" ? "kullanici" : "yonetici"] || (c === "A" ? "Sude" : "Enes");
       if (SOLO) sh.status.textContent = "🎮 Tek başına deneme · ⇄ ile karakter değiştir"; else sh.status.textContent = `Sen: ${COL[myC].ic} ${myC === "A" ? "pembe" : "mavi"} · ${nameOfC(myC === "A" ? "B" : "A")}: ${COL[myC === "A" ? "B" : "A"].ic}`;
       const wrap = el("div"); wrap.style.cssText = "position:relative;width:100%;flex:1;min-height:0;display:flex;align-items:center;justify-content:center";
@@ -2028,7 +2029,7 @@
         const ex = el("button", "ek-btn", "Odaya dön"); ex.type = "button"; ex.style.cssText = "font-size:.75rem;padding:4px 10px;align-self:center;margin-top:4px";
         ex.addEventListener("click", () => api.exit && api.exit());
         sh.body.appendChild(pad); sh.body.appendChild(ex);
-        swBtn.textContent = "⇄ 🌙";
+        swBtn.textContent = "⇄ 💧";
       } else pad.append(lr, mk("⤒", "j")), sh.body.appendChild(pad);
       const km = { ArrowLeft: "l", a: "l", A: "l", ArrowRight: "r", d: "r", D: "r", ArrowUp: "j", w: "j", W: "j", " ": "j" };
       const kd = (e) => { if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
@@ -2050,7 +2051,7 @@
         keys.l = keys.r = keys.j = false;
         myC = myC === "A" ? "B" : "A"; me = bodies[myC]; updSw();
       }
-      function updSw() { if (swBtn) swBtn.textContent = "⇄ " + (myC === "A" ? "🌙" : "🌸"); }
+      function updSw() { if (swBtn) swBtn.textContent = "⇄ " + (myC === "A" ? "💧" : "🌸"); }
 
       let cur = {}, lvl = -2, resetNo = null, L = null, me = null, dying = false, hostBusy = -1, flash = 0, lastSend = 0, lastSent = "";
       const ROWS = 18, COLS = 32, PW = 0.7, PH = 0.9;
@@ -2087,7 +2088,7 @@
       function die(why) {
         if (dying) return; dying = true; flash = 1;
         api.set({ reset: api.now(), olum: (cur.olum || 0) + 1, olen: rolOf(myC), neden: why, kapi_yonetici: null, kapi_kullanici: null });
-        if (!SOLO) log("Gül ve Ay", `Bölüm ${lvl + 1}: ${why}`);
+        if (!SOLO) log("Lilyum ile Yağmur", `Bölüm ${lvl + 1}: ${why}`);
       }
       function stepPhys(dt, keys) {
         if (!L || lvl < 0 || !me) return;
@@ -2331,7 +2332,7 @@
             hostBusy = lvl;
             const allGems = Object.keys(d.gems || {}).length, total = GA_LEVELS.reduce((s, g) => s + g.map.join("").replace(/[^hj]/g, "").length, 0);
             const prev = prog[lvl]; if (prev == null || got > prev) ilerRef.child(String(lvl)).set(got);
-            if (!SOLO) log("Gül ve Ay", `Bölüm ${lvl + 1} (${GA_LEVELS[lvl].ad}) geçildi · 💖 ${got}/${tot}`);
+            if (!SOLO) log("Lilyum ile Yağmur", `Bölüm ${lvl + 1} (${GA_LEVELS[lvl].ad}) geçildi · 💖 ${got}/${tot}`);
             if (lvl >= GA_LEVELS.length - 1) { api.set({ bitti: api.now() }); const det = `Birlikte başardınız! 💞 ${allGems}/${total} kalp · ${d.olum || 0} kez yandınız`; setTimeout(() => api.finish("berabere", det), 3200); }
             else api.set({ lvl: -1, son: lvl, kapi_yonetici: null, kapi_kullanici: null, reset: api.now(), neden: null });
           }
@@ -2355,7 +2356,7 @@
     { id: "hafiza", ad: "Hafıza Kartları", ikon: "🃏", aciklama: "8 çifti olabildiğince az hamlede eşleştir.", birim: "hamle", dusukIyi: true, start: startHafiza },
     { id: "refleks", ad: "Refleks", ikon: "⚡", aciklama: "Ekran yeşile dönünce dokun. 5 turun ortalaması sayılır.", birim: "ms", dusukIyi: true, start: startRefleks },
     { id: "balon", ad: "Balon Patlat", ikon: "🎈", aciklama: "30 saniyede olabildiğince çok balon patlat. ⭐ 3 puan.", birim: "puan", dusukIyi: false, start: startBalon },
-    { id: "gulay", coop: true, ad: "Gül ve Ay", ikon: "🌸", aciklama: "18 bölümlük kalp ağacı, ikiniz birlikte: Sude 🌸 pembe, Enes 🌙 mavi. Pembe gölete sadece Sude, maviye sadece Enes basabilir; mor dikenler ikinizi de yakar. Düğmelerle birbirinize yol açın, kalpleri toplayıp kapılara ulaşın. (← → zıpla ↑ / ekrandaki tuşlar)", duo: GA },
+    { id: "gulay", coop: true, ad: "Lilyum ile Yağmur", ikon: "🌸", aciklama: "18 bölümlük kalp ağacı, ikiniz birlikte: Sude 🌸 pembe Lilyum, Enes 💧 mavi Yağmur. Pembe gölete sadece Sude, maviye sadece Enes basabilir; mor dikenler ikinizi de yakar. Düğmelerle birbirinize yol açın, kalpleri toplayıp kapılara ulaşın. (← → zıpla ↑ / ekrandaki tuşlar)", duo: GA },
     { id: "xox", ad: "XOX", ikon: "❌", aciklama: "Klasik XOX, sırayla oynanır. Üçünü yan yana getiren kazanır.", duo: XOX },
     { id: "dort", ad: "Dört Kazan", ikon: "🔴", aciklama: "Taşları sütunlara bırak, dört taşı yan yana getiren kazanır.", duo: DORT },
     { id: "tapyaris", ad: "Dokunma Yarışı", ikon: "👆", aciklama: "İkiniz de AYNI ANDA 10 saniye boyunca olabildiğince hızlı dokunun.", duo: TAP },

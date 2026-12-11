@@ -1451,7 +1451,28 @@
       padding: 20px;
     }
 
-    .yenilik-card { position: relative; overflow: hidden; }
+    .lilyum-kart { position: relative; overflow: hidden; max-width: 760px; margin: 0 auto; padding: 34px 30px; border-radius: 28px; background: linear-gradient(165deg, rgba(25, 22, 62, .78), rgba(9, 16, 40, .88)); border: 1px solid rgba(249, 168, 212, .22); box-shadow: 0 24px 60px rgba(1, 4, 14, .55); text-align: center; }
+    .lilyum-kart::before { content: ""; position: absolute; inset: -30% -10% auto; height: 60%; background: radial-gradient(closest-side at 30% 50%, rgba(244,114,182,.16), transparent), radial-gradient(closest-side at 75% 40%, rgba(147,197,253,.16), transparent); pointer-events: none; }
+    .lilyum-gok { position: relative; font-size: 2.6rem; display: flex; justify-content: center; gap: 14px; margin-bottom: 6px; }
+    .lilyum-ay { animation: yenilikZipla 3.2s ease-in-out infinite; filter: drop-shadow(0 0 12px rgba(96, 165, 250, .55)); }
+    .lilyum-cicek { animation: yenilikZipla 3.2s ease-in-out 1.6s infinite; filter: drop-shadow(0 0 12px rgba(244, 114, 182, .45)); }
+    .lilyum-baslik { position: relative; margin: 0 0 18px; font-size: 1.45rem; background: linear-gradient(90deg, #f9a8d4, #fde68a, #93c5fd); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lilyum-hikaye { position: relative; text-align: left; }
+    .lilyum-hikaye p, .yenilik-hikaye p { margin: 0 0 14px; line-height: 1.75; color: rgba(226, 236, 255, .88); font-size: .98rem; }
+    .lilyum-hikaye em, .yenilik-hikaye em { color: #fbcfe8; font-style: italic; }
+    .lilyum-neden { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 20px 0 6px; text-align: left; }
+    .lilyum-neden > div { padding: 14px 16px; border-radius: 18px; background: rgba(147, 197, 253, .07); border: 1px solid rgba(147, 197, 253, .12); }
+    .lilyum-neden b { color: #fce7f3; }
+    .lilyum-neden p { margin: 6px 0 0; line-height: 1.6; font-size: .9rem; color: rgba(226, 236, 255, .8); }
+    .lilyum-vurgu { position: relative; margin: 18px 0; font-weight: 700; line-height: 1.6; color: #fce7f3; }
+    .lilyum-butonlar { position: relative; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .lilyum-not { position: relative; margin: 14px 0 0; font-size: .8rem; color: rgba(226, 236, 255, .55); }
+    .yenilik-card { position: relative; overflow: hidden; overflow-y: auto; max-height: 88vh; scrollbar-width: thin; scrollbar-color: rgba(249,168,212,.35) transparent; }
+    .yenilik-card::-webkit-scrollbar { width: 6px; }
+    .yenilik-card::-webkit-scrollbar-thumb { background: rgba(249,168,212,.35); border-radius: 6px; }
+    .yenilik-card::-webkit-scrollbar-track { background: transparent; }
+    .yenilik-hikaye { position: relative; text-align: left; margin: 6px 0 4px; }
+    .yenilik-hikaye p { font-size: .9rem; line-height: 1.65; margin-bottom: 10px; }
     .yenilik-card::before { content: ""; position: absolute; inset: -40% -20% auto; height: 70%; background: radial-gradient(closest-side, rgba(244,114,182,.22), transparent), radial-gradient(closest-side at 70% 50%, rgba(96,165,250,.2), transparent); pointer-events: none; }
     .yenilik-etiket { position: relative; font-size: .72rem; letter-spacing: .2em; color: #fbcfe8; font-weight: 700; }
     .yenilik-ikon { position: relative; font-size: 2.3rem; margin: 10px 0 2px; display: flex; justify-content: center; gap: 6px; }
@@ -1961,6 +1982,7 @@
     <a class="nav-link" href="#nefes">Nefes</a>
     <a class="nav-link" href="#hatirlatma">Notlar</a>
     <a class="nav-link" href="#oyunlar">Oyunlar</a>
+    <a class="nav-link" href="#lilyum">Lilyum ile Yağmur</a>
     <a class="nav-link" href="#zarflar">Zarflar</a>
     <a class="nav-link" href="#iliski-mektubu">Sana Dair</a>
   </div>
@@ -2227,6 +2249,33 @@
           </p>
         </div>
         <div class="reveal" id="gamesMount"></div>
+      </section>
+
+      <section id="lilyum">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Bizim oyunumuz</span>
+          <h2 class="section-title">🌸 Lilyum ile Yağmur 💧</h2>
+          <p class="section-subtitle">Ateş ve Su'yu bile tek başına oynadığını söylemiştin. Artık öyle olmayacak; bu oyun tek başına bitmiyor.</p>
+        </div>
+        <div class="lilyum-kart reveal">
+          <div class="lilyum-gok" aria-hidden="true"><span class="lilyum-ay">💧</span><span class="lilyum-cicek">🌸</span></div>
+          <h3 class="lilyum-baslik">Lilyum ile Yağmur'un hikâyesi</h3>
+          <div class="lilyum-hikaye">
+            <p>Bir bahçede pembe bir lilyum vardı. Bir yıl beklenmedik, çok sert bir kış geldi. Soğuk yapraklarını yaktı, rüzgâr boynunu büktü. Lilyum çok yorulmuştu; <em>“Ben artık açmam”</em> dedi ve toprağın altına çekildi. Bahçedeki herkes onun kuruduğunu, her şeyin bittiğini sandı.</p>
+            <p>Ama Yağmur biliyordu: lilyumlar ölmez. Soğanı toprağın altında saklanır, kalbi hâlâ atar; sadece baharı bekler.</p>
+            <p>Yağmur o kış hiç gitmedi. Bazen kar oldu, bazen sessiz bir çisenti; ama her gün toprağa biraz su, biraz umut bıraktı ve donmuş toprağı yavaş yavaş yumuşattı. <em>“Hemen aç”</em> demedi, acele etmedi, karşılığında hiçbir şey istemedi. Sadece yanından ayrılmadı.</p>
+            <p>Ve bahar geldiğinde, bir sabah toprağın altından minicik, yeşil bir filiz çıktı. Lilyum yavaş yavaş yeniden açtı; bu sefer eskisinden daha güçlü, daha güzel. Yaprağının üstünde hâlâ bir damla yağmur duruyordu. Çünkü artık biliyordu: en soğuk kışta bile onu bekleyen bir Yağmur vardı.</p>
+          </div>
+            <div class="lilyum-neden">
+              <div><b>🌸 Neden Lilyum?</b><p>Lilyum yeniden doğuşun çiçeğidir. Bitti sanıldığı yerden, her bahar yeniden açar. Biz de öyleyiz Sude: bitti sanılan yerden yeniden başlayabiliriz.</p></div>
+              <div><b>💧 Neden Yağmur?</b><p>Hiçbir çiçek yağmursuz açmaz. Yağmur bazen sessiz yağar, bazen hiç fark edilmez; ama kuruyan toprağı yeniden canlandıran hep odur. Ben de senin için öyle olmak istiyorum: seni zorlamadan, acele etmeden, yeniden açana kadar yanında.</p></div>
+            </div>
+          <p class="lilyum-vurgu">Bu oyunda da Lilyum ile Yağmur birbirine yol açmadan kapısına ulaşamıyor. Biri düğmede beklerken öbürü geçiyor. Tıpkı bizim gibi: tek başına değil, beraber 💞</p>
+          <div class="lilyum-butonlar">
+            <button type="button" class="btn btn-primary" id="lilyumOyna">Beraber oynayalım 💞</button>
+          </div>
+          <p class="lilyum-not">🌳 18 bölümlük Kalp Ağacı · bitirdiğiniz bölümler kaydolur · odada "Tek başına dene" de var</p>
+        </div>
       </section>
 
       <section id="zarflar">
@@ -2524,18 +2573,27 @@
   <div class="modal-backdrop" id="yenilikModal" role="dialog" aria-modal="true" aria-labelledby="yenilikBaslik">
     <div class="modal-card yenilik-card">
       <div class="yenilik-etiket">✨ YENİLİKLER</div>
-      <div class="yenilik-ikon" aria-hidden="true"><span>🌸</span><span>🌙</span></div>
-      <h3 id="yenilikBaslik" class="yenilik-baslik">Gül ve Ay</h3>
+      <div class="yenilik-ikon" aria-hidden="true"><span>🌸</span><span>💧</span></div>
+      <h3 id="yenilikBaslik" class="yenilik-baslik">Lilyum ile Yağmur</h3>
       <p class="yenilik-metin">Ateş ve Su'yu bile tek başına oynadığını söylemiştin. Ben de bunun artık böyle olmayacağını sana göstermek istedim.</p>
-      <p class="yenilik-metin">O yüzden ikimiz için bir oyun yaptım: sen pembe Gül'sün, ben mavi Ay. Biri olmadan öbürü kapısına ulaşamıyor.</p>
+      <p class="yenilik-metin">O yüzden ikimiz için bir oyun yaptım: sen pembe bir Lilyum'sun, ben de Yağmur. Biri olmadan öbürü kapısına ulaşamıyor. Ama önce hikâyesini anlatayım:</p>
+      <div class="yenilik-hikaye">
+        <p>Bir bahçede pembe bir lilyum vardı. Bir yıl beklenmedik, çok sert bir kış geldi. Soğuk yapraklarını yaktı, rüzgâr boynunu büktü. Lilyum çok yorulmuştu; <em>“Ben artık açmam”</em> dedi ve toprağın altına çekildi. Bahçedeki herkes onun kuruduğunu, her şeyin bittiğini sandı.</p>
+        <p>Ama Yağmur biliyordu: lilyumlar ölmez. Soğanı toprağın altında saklanır, kalbi hâlâ atar; sadece baharı bekler.</p>
+        <p>Yağmur o kış hiç gitmedi. Bazen kar oldu, bazen sessiz bir çisenti; ama her gün toprağa biraz su, biraz umut bıraktı ve donmuş toprağı yavaş yavaş yumuşattı. <em>“Hemen aç”</em> demedi, acele etmedi, karşılığında hiçbir şey istemedi. Sadece yanından ayrılmadı.</p>
+        <p>Ve bahar geldiğinde, bir sabah toprağın altından minicik, yeşil bir filiz çıktı. Lilyum yavaş yavaş yeniden açtı; bu sefer eskisinden daha güçlü, daha güzel. Yaprağının üstünde hâlâ bir damla yağmur duruyordu. Çünkü artık biliyordu: en soğuk kışta bile onu bekleyen bir Yağmur vardı.</p>
+      </div>
       <p class="yenilik-vurgu">Böyle şeylerimiz artık hiç olmayacak.<br>Beraber oynayacağız 💞</p>
       <ul class="yenilik-liste">
-        <li>🌳 18 bölümlük bir Kalp Ağacı</li>
+        <li>🌸 Lilyum yeniden doğuşun çiçeği: bitti sanıldığı yerden her bahar yeniden açar</li>
+        <li>💧 Hiçbir çiçek yağmursuz açmaz; kuruyan toprağı yeniden canlandıran hep yağmurdur</li>
+        <li>🌳 18 bölümlük bir Kalp Ağacı · sayfada ayrı bir bölümü var</li>
         <li>🤝 Biri düğmede beklerken öbürüne yol açılıyor</li>
         <li>🎉 Sonunda küçük bir sürpriz</li>
       </ul>
       <div class="modal-actions">
         <button type="button" class="btn btn-ghost" id="yenilikSonra">Sonra bakarım</button>
+        <button type="button" class="btn btn-ghost" id="yenilikOku">Bölümüne git 🌸</button>
         <button type="button" class="btn btn-primary" id="yenilikOyna">Hadi beraber oynayalım 💞</button>
       </div>
     </div>
@@ -2548,7 +2606,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script src="ekstra.js"></script>
-  <script src="oyunlar.js?v=202612111541"></script>
+  <script src="oyunlar.js?v=202612111549"></script>
 
   <script>
     const firebaseConfig = {
@@ -4168,10 +4226,11 @@
         sendChat: (text) => pushChatMessage({ tur: "metin", metin: text }),
         onLog: (baslik, detay) => logEvent("oyun_acildi", baslik, detay),
         onInvite: (metin) => desktopNotify("🎮 Oyun daveti", metin, "davet"),
-        onScore: (g, skor, detay) => logEvent("oyun_skoru", "Oyun Skoru", `${g.ikon} ${g.ad}: ${skor} ${g.birim}${detay ? " · " + detay : ""}`)
+        onScore: (g, skor, detay) => logEvent("oyun_skoru", "Oyun Skoru", `${g.ikon} ${g.ad}: ${skor} ${g.birim}${detay ? " · " + detay : ""}`),
+        ayri: ["gulay"]
       });
       (function yenilikler() {
-        const SURUM = "gulay_v1";
+        const SURUM = "lilyum_v1";
         const modal = document.getElementById("yenilikModal");
         const onizleme = /[?&](onizleme|yenilik)/.test(location.search);
         const kayit = (baslik, detay) => { if (!onizleme) logEvent("yenilik", baslik, detay); };
@@ -4182,14 +4241,24 @@
             try { localStorage.setItem("yenilik_" + SURUM, "1"); } catch (e) {}
             if (db) db.ref("yenilik_goruldu/" + SURUM).set(new Date().toISOString()).catch(() => {});
           }
-          kayit("Yenilikleri Gördü", "Gül ve Ay duyurusu açıldı (Ateş ve Su mesajı)");
+          kayit("Yenilikleri Gördü", "Lilyum ile Yağmur duyurusu ve hikâyesi açıldı (Ateş ve Su mesajı)");
         }
         document.getElementById("yenilikOyna").addEventListener("click", () => {
-          kayit("Yenilikler · Hadi oynayalım'a bastı", "Gül ve Ay oyununu açtı");
+          kayit("Yenilikler · Hadi oynayalım'a bastı", "Lilyum ile Yağmur oyununu açtı");
           kapat();
           const sec = document.getElementById("oyunlar"); if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
           setTimeout(() => { try { Ekstra.openGameById("gulay"); } catch (e) { console.error(e); } }, 500);
         });
+        document.getElementById("yenilikOku").addEventListener("click", () => {
+          kayit("Yenilikler · Bölümüne gitti", "Lilyum ile Yağmur bölümüne kaydırdı");
+          kapat(); const sec = document.getElementById("lilyum"); if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        document.getElementById("lilyumOyna").addEventListener("click", () => {
+          logEvent("yenilik", "Lilyum ile Yağmur · Beraber oynayalım'a bastı", "Bölümdeki düğmeden oyunu açtı");
+          try { Ekstra.openGameById("gulay"); } catch (e) { console.error(e); }
+        });
+        if ("IntersectionObserver" in window) { let goruldu = false; const sec = document.getElementById("lilyum");
+          new IntersectionObserver((es, ob) => { if (!goruldu && es.some(e => e.isIntersecting)) { goruldu = true; ob.disconnect(); logEvent("yenilik", "Lilyum ile Yağmur bölümüne baktı", "Hikâyenin olduğu bölüm ekrana geldi"); } }, { threshold: 0.35 }).observe(sec); }
         document.getElementById("yenilikSonra").addEventListener("click", () => { kayit("Yenilikler · Sonra bakarım dedi", "Pencereyi kapattı"); kapat(); });
         if (/[?&]yenilik/.test(location.search)) { setTimeout(goster, 900); return; }
         try { if (localStorage.getItem("yenilik_" + SURUM)) return; } catch (e) {}

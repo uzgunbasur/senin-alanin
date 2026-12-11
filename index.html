@@ -2568,7 +2568,10 @@
               <div class="peer-status">Canlı · Metin, ses, fotoğraf ve video</div>
             </div>
           </div>
-          <button type="button" class="btn btn-ghost" id="backToHomeBtn" style="padding: 7px 14px; font-size: 0.8rem;">Ana Sayfa</button>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button type="button" class="btn btn-ghost" id="miniAcBtn" title="Yazışmayı küçük bir pencerede aç" style="padding: 7px 14px; font-size: 0.8rem;">🗗 Küçült</button>
+            <button type="button" class="btn btn-ghost" id="backToHomeBtn" style="padding: 7px 14px; font-size: 0.8rem;">Ana Sayfa</button>
+          </div>
         </div>
 
         <div class="chat-messages" id="chatMessages">
@@ -3070,6 +3073,11 @@
     tabHomeBtn.addEventListener("click", () => switchTab("home"));
     brandHomeBtn.addEventListener("click", () => switchTab("home"));
     backToHomeBtn.addEventListener("click", () => switchTab("home"));
+    const miniAcBtn = document.getElementById("miniAcBtn");
+    if (miniAcBtn) {
+      if (window.matchMedia("(hover:none),(pointer:coarse)").matches) miniAcBtn.style.display = "none";
+      miniAcBtn.addEventListener("click", () => { try { Ekstra.openMini("kullanici"); } catch (e) {} });
+    }
     tabChatBtn.addEventListener("click", () => switchTab("chat"));
 
     const trustMessages = [

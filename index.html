@@ -1501,6 +1501,12 @@
     .yenilik-noktalar span { width: 8px; height: 8px; border-radius: 50%; background: rgba(249, 168, 212, .25); transition: all .3s; }
     .yenilik-noktalar span.on { width: 22px; border-radius: 6px; background: #f9a8d4; }
     .yenilik-vurgu-kucuk { font-size: .95rem; }
+    .yenilik-ders { position: relative; text-align: left; margin: 16px 0 4px; padding: 14px 16px; border-radius: 18px; background: linear-gradient(135deg, rgba(253, 230, 138, .12), rgba(249, 168, 212, .1)); border: 1px solid rgba(253, 230, 138, .3); }
+    .yenilik-ders-etiket { display: block; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(253, 230, 138, .8); margin-bottom: 6px; font-weight: 700; }
+    .yenilik-ders b { display: block; color: #fde68a; font-size: 1.08rem; }
+    .yenilik-ders p { margin: 6px 0 0; font-size: .9rem; line-height: 1.6; color: rgba(255, 247, 237, .9); }
+    .yenilik-ozet { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .yenilik-ozet span { font-size: .78rem; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .08); color: #fce7f3; }
     .yenilik-baslik-fener { background: linear-gradient(90deg, #fde68a, #93c5fd) !important; -webkit-background-clip: text !important; background-clip: text !important; }
     .yenilik-baslik-usta { background: linear-gradient(90deg, #fdba74, #f9a8d4) !important; -webkit-background-clip: text !important; background-clip: text !important; }
 
@@ -2284,13 +2290,14 @@
           <div class="lilyum-hikaye">
             <p>Bir bahçede pembe bir lilyum vardı. Bir yıl beklenmedik, çok sert bir kış geldi. Soğuk yapraklarını yaktı, rüzgâr boynunu büktü. Lilyum çok yorulmuştu; <em>“Ben artık açmam”</em> dedi ve toprağın altına çekildi. Bahçedeki herkes onun kuruduğunu, her şeyin bittiğini sandı.</p>
             <p>Ama Yağmur biliyordu: lilyumlar ölmez. Soğanı toprağın altında saklanır, kalbi hâlâ atar; sadece baharı bekler.</p>
-            <p>Yağmur o kış hiç gitmedi. Bazen kar oldu, bazen sessiz bir çisenti; ama her gün toprağa biraz su, biraz umut bıraktı ve donmuş toprağı yavaş yavaş yumuşattı. <em>“Hemen aç”</em> demedi, acele etmedi, karşılığında hiçbir şey istemedi. Sadece yanından ayrılmadı.</p>
+            <p>Yağmur o kış hiç gitmedi. Bazen kar oldu, bazen sessiz bir çisenti; ama her gün toprağa biraz su, biraz umut bıraktı ve donmuş toprağı yavaş yavaş yumuşattı. Bahçedekiler <em>“Boşuna yağıyorsun, o çiçek bitti”</em> dediler. Yağmur onları dinlemedi; toprağın altındaki o küçük kalbin hâlâ attığını biliyordu.</p>
             <p>Ve bahar geldiğinde, bir sabah toprağın altından minicik, yeşil bir filiz çıktı. Lilyum yavaş yavaş yeniden açtı; bu sefer eskisinden daha güçlü, daha güzel. Yaprağının üstünde hâlâ bir damla yağmur duruyordu. Çünkü artık biliyordu: en soğuk kışta bile onu bekleyen bir Yağmur vardı.</p>
           </div>
             <div class="lilyum-neden">
               <div><b>🌸 Neden Lilyum?</b><p>Lilyum yeniden doğuşun çiçeğidir. Bitti sanıldığı yerden, her bahar yeniden açar. Biz de öyleyiz Sude: bitti sanılan yerden yeniden başlayabiliriz.</p></div>
-              <div><b>💧 Neden Yağmur?</b><p>Hiçbir çiçek yağmursuz açmaz. Yağmur bazen sessiz yağar, bazen hiç fark edilmez; ama kuruyan toprağı yeniden canlandıran hep odur. Ben de senin için öyle olmak istiyorum: seni zorlamadan, acele etmeden, yeniden açana kadar yanında.</p></div>
+              <div><b>💧 Neden Yağmur?</b><p>Hiçbir çiçek yağmursuz açmaz. Yağmur bazen sessiz yağar, bazen hiç fark edilmez; ama kuruyan toprağı yeniden canlandıran hep odur. Ben de senin için öyle olmak istiyorum: herkes “bitti” dese bile senin içindeki o küçük kalbe inanan.</p></div>
             </div>
+          <div class="yenilik-ders"><span class="yenilik-ders-etiket">💡 Bu hikâyenin söylediği</span><b>🌸 Bitmedi.</b><p>Bitti sandığın şey sadece kış uykusundaydı.</p></div>
           <p class="lilyum-vurgu">Bu oyunda da Lilyum ile Yağmur birbirine yol açmadan kapısına ulaşamıyor. Biri düğmede beklerken öbürü geçiyor. Tıpkı bizim gibi: tek başına değil, beraber 💞</p>
           <div class="lilyum-butonlar">
             <button type="button" class="btn btn-primary" id="lilyumOyna">Beraber oynayalım 💞</button>
@@ -2310,7 +2317,7 @@
           <h3 class="lilyum-baslik fener-baslik">Fener ile Kayık'ın hikâyesi</h3>
           <div class="lilyum-hikaye">
             <p>Kıyıdaki kayalıkların üstünde eski, taştan bir deniz feneri vardı. Fırtınalar ona çarpar, dalgalar dibini döverdi; ama o yerinden hiç oynamazdı.</p>
-            <p>Bir gece küçük bir kayık büyük bir fırtınaya yakalandı. Dalgalar onu kıyıdan çok uzaklara sürükledi. Kayık yorgundu, korkmuştu; karanlıkta hangi yöne gideceğini bilmiyordu. Herkes <em>“O kayık artık dönmez”</em> dedi.</p>
+            <p>Bir gece küçük bir kayık büyük bir fırtınaya yakalandı. Dalgalar onu kıyıdan çok uzaklara sürükledi. Kayık yorgundu, korkmuştu; karanlıkta hangi yöne gideceğini bilmiyordu. Geri dönmek mi istiyordu, yoksa açıklara mı gitmek; onu bile bilmiyordu.</p>
             <p>Fener ise ışığını söndürmedi. O gece de, ertesi gece de, ondan sonraki bütün gecelerde denizi taradı. Kayığı zorla kıyıya çekemezdi, onun yerine kürek de çekemezdi; bunu biliyordu. Yapabileceği tek bir şey vardı: yolu aydınlatmak, kayaları göstermek ve beklemek.</p>
             <p>Ve bir gece karanlığın içinde minicik bir ışık göründü. Kayık kendi küreğiyle, fenerin gösterdiği yoldan yavaş yavaş limana döndü. Fener hiçbir şey sormadı; sadece ışığını biraz daha parlattı. Çünkü bir fener için dünyadaki en güzel şey, beklediği kayığın eve dönmesidir.</p>
           </div>
@@ -2318,7 +2325,8 @@
               <div><b>⛵ Neden Kayık?</b><p>Kayık küçüktür ama cesurdur. Fırtınaya yakalansa da batmaz; yolunu kaybetse bile dönmeyi seçen yine kendisidir. Kürek hep senin elinde Sude, kararı hep sen verirsin.</p></div>
               <div><b>🗼 Neden Fener?</b><p>Fener taştandır; fırtınada yıkılmaz, gece boyu nöbet tutar. Kimseyi zorla çekmez, sadece yolu aydınlatır ve bekler. Ben de senin için öyle olmak istiyorum: sağlam, sabırlı ve hep aynı yerde.</p></div>
             </div>
-          <p class="lilyum-vurgu">Bu oyunda da Kayık karanlıkta sadece Fener'in ışığının düştüğü yeri görebiliyor. Fener ise kayığı ancak uzaktaki minik ışığından tanıyor. Biri yolu gösteriyor, öbürü kürek çekiyor; tek başına kimse limana varamıyor 🗼⛵</p>
+          <div class="yenilik-ders"><span class="yenilik-ders-etiket">💡 Bu hikâyenin söylediği</span><b>⛵ Karar senin.</b><p>Ben sadece yolu aydınlatırım; kürek hep senin elinde.</p></div>
+          <p class="lilyum-vurgu">Bu oyunda da Kayık karanlıkta sadece Fener'in ışığının düştüğü yeri görebiliyor. Fener yolu gösteriyor ama kürek hep Kayık'ta: nereye ve ne zaman gideceğine Kayık karar veriyor 🗼⛵</p>
           <div class="lilyum-butonlar">
             <button type="button" class="btn btn-primary" id="fenerOyna">Fener yansın, beraber oynayalım ⛵</button>
           </div>
@@ -2336,16 +2344,17 @@
           <div class="lilyum-gok" aria-hidden="true"><span class="lilyum-ay usta-isik">🔨</span><span class="lilyum-cicek">🏮</span></div>
           <h3 class="lilyum-baslik usta-baslik">Usta ile Gezgin'in hikâyesi</h3>
           <div class="lilyum-hikaye">
-            <p>İki tepenin arasında, derin bir uçurumun üstünde eskiden sağlam bir köprü vardı. İki tepede yaşayanlar her akşam o köprünün ortasında buluşur, gün batımını birlikte izlerdi.</p>
-            <p>Bir gece büyük bir fırtına çıktı ve köprü yıkıldı. Tahtalar uçuruma düştü, geriye sadece boşluk kaldı. Gezgin karşı tepede kaldı. Köprü olmadan geçemezdi; geçmek isteyip istemediğinden de artık emin değildi.</p>
-            <p>Usta ise her sabah elinde çekiciyle uçurumun kenarına geldi. Elinde birkaç tahtadan fazlası yoktu. Ama her gün bir tahtayı yerine çaktı, sonra bir tane daha. <em>“Hadi geç”</em> demedi, acele ettirmedi. Sadece, Gezgin bir gün adım atmak isterse ayağını basacağı yer sağlam olsun diye çalıştı.</p>
-            <p>Bir akşam Gezgin elinde feneriyle köprünün başına geldi ve ilk adımı attı. Attığı her adımın önüne Usta bir tahta daha çaktı. Köprü yarımdı ama ikisi birlikte ilerledikçe tamamlandı. Karşıya vardıklarında anladılar: yıkılan bir köprü, iki kişi isterse eskisinden de sağlam yapılabilir.</p>
+            <p>İki tepenin arasında, derin bir uçurumun üstünde eski bir köprü vardı. Yıllarca ayakta kaldı, ama kimse fark etmedi: tahtalarının bazıları çoktan çürümüştü.</p>
+            <p>Bir gece büyük bir fırtına çıktı ve köprü yıkıldı. Gezgin karşı tepede kaldı. En çok da şundan korkuyordu: aynı köprü yeniden yapılırsa, yine aynı çürük yerden kırılmaz mıydı?</p>
+            <p>Usta eski tahtaları toplayıp yamamaya çalışmadı. Çürüklerin hepsini attı, yepyeni tahtalar kesti. Ama bir şeyi biliyordu: bu köprüyü tek başına yapamazdı. Tahtayı nereye çakacağını ancak Gezgin'in adımları gösterebilirdi.</p>
+            <p>Gezgin elinde feneriyle ilk adımı attı, Usta önüne bir tahta çaktı. Bir adım daha, bir tahta daha. Yolun ortasında bir tahta çatırdadı, Gezgin korktu. Usta kızmadı, telaşlanmadı; kırılanı söküp yerine yenisini çaktı. Karşıya vardıklarında dönüp arkalarına baktılar: bu eski köprü değildi. Yepyeni ve eskisinden çok daha sağlamdı, çünkü bu sefer ikisi birlikte yapmıştı.</p>
           </div>
             <div class="lilyum-neden">
-              <div><b>🏮 Neden Gezgin?</b><p>Yolu yürüyecek olan sensin. Ne zaman ve hangi hızda adım atacağına sen karar verirsin. Ben sadece bastığın yer sağlam olsun diye uğraşırım.</p></div>
-              <div><b>🔨 Neden Usta?</b><p>Usta çok konuşmaz, çalışır. Yıkılanı şikâyet etmeden, tahta tahta yeniden yapar. Ben de aramızdaki köprüyü öyle kurmak istiyorum: sabırla, emek vererek, sağlam.</p></div>
+              <div><b>🏮 Neden Gezgin?</b><p>Köprü Usta'nın tahtalarıyla değil, Gezgin'in adımlarıyla ilerler. Senin attığın her küçük adım bu köprünün yarısı. Ben onu tek başıma kuramam, ancak seninle kurarım.</p></div>
+              <div><b>🔨 Neden Usta?</b><p>Usta yıkılanı yamamaz; çürüğü atar, yenisini ve daha sağlamını yapar. Bir tahta kırılırsa kızmaz, yenisini çakar. Ben de eskiyi tekrar etmek değil, seninle yepyeni ve sağlam bir şey kurmak istiyorum.</p></div>
             </div>
-          <p class="lilyum-vurgu">Bu oyunda Usta'nın elinde sadece birkaç tahta var. Gezgin ilerledikçe Usta arkadaki tahtayı söküp önüne çakıyor. Biri yürüyor, öbürü yol yapıyor; köprü ancak beraber tamamlanıyor 🔨🏮</p>
+          <div class="yenilik-ders"><span class="yenilik-ders-etiket">💡 Bu hikâyenin söylediği</span><b>🌉 Eskiyi yamamıyoruz, yenisini birlikte kuruyoruz.</b><p>Senin her küçük adımın bu köprünün yarısı.</p></div>
+          <p class="lilyum-vurgu">Bu oyunda Usta'nın elinde sadece birkaç tahta var; Gezgin ilerledikçe arkadaki tahtayı söküp önüne çakıyor. Çürük tahtalar kırılıyor ama Usta yerine yenisini koyuyor. Köprü, ikiniz birlikte ilerledikçe tamamlanıyor 🔨🏮</p>
           <div class="lilyum-butonlar">
             <button type="button" class="btn btn-primary" id="ustaOyna">Köprüyü beraber kuralım 🌉</button>
           </div>
@@ -2656,7 +2665,7 @@
       <div class="yenilik-hikaye">
         <p>Bir bahçede pembe bir lilyum vardı. Bir yıl beklenmedik, çok sert bir kış geldi. Soğuk yapraklarını yaktı, rüzgâr boynunu büktü. Lilyum çok yorulmuştu; <em>“Ben artık açmam”</em> dedi ve toprağın altına çekildi. Bahçedeki herkes onun kuruduğunu, her şeyin bittiğini sandı.</p>
         <p>Ama Yağmur biliyordu: lilyumlar ölmez. Soğanı toprağın altında saklanır, kalbi hâlâ atar; sadece baharı bekler.</p>
-        <p>Yağmur o kış hiç gitmedi. Bazen kar oldu, bazen sessiz bir çisenti; ama her gün toprağa biraz su, biraz umut bıraktı ve donmuş toprağı yavaş yavaş yumuşattı. <em>“Hemen aç”</em> demedi, acele etmedi, karşılığında hiçbir şey istemedi. Sadece yanından ayrılmadı.</p>
+        <p>Yağmur o kış hiç gitmedi. Bazen kar oldu, bazen sessiz bir çisenti; ama her gün toprağa biraz su, biraz umut bıraktı ve donmuş toprağı yavaş yavaş yumuşattı. Bahçedekiler <em>“Boşuna yağıyorsun, o çiçek bitti”</em> dediler. Yağmur onları dinlemedi; toprağın altındaki o küçük kalbin hâlâ attığını biliyordu.</p>
         <p>Ve bahar geldiğinde, bir sabah toprağın altından minicik, yeşil bir filiz çıktı. Lilyum yavaş yavaş yeniden açtı; bu sefer eskisinden daha güçlü, daha güzel. Yaprağının üstünde hâlâ bir damla yağmur duruyordu. Çünkü artık biliyordu: en soğuk kışta bile onu bekleyen bir Yağmur vardı.</p>
       </div>
       <p class="yenilik-vurgu">Böyle şeylerimiz artık hiç olmayacak.<br>Beraber oynayacağız 💞</p>
@@ -2667,6 +2676,7 @@
         <li>🤝 Biri düğmede beklerken öbürüne yol açılıyor</li>
         <li>🎉 Sonunda küçük bir sürpriz</li>
       </ul>
+        <div class="yenilik-ders"><span class="yenilik-ders-etiket">💡 Bu hikâyenin söylediği</span><b>🌸 Bitmedi.</b><p>Bitti sandığın şey sadece kış uykusundaydı. Toprağın altındaki o küçük kalp hâlâ atıyor; ben ona inanıyorum.</p></div>
       <div class="yenilik-noktalar" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
         <div class="modal-actions">
           <button type="button" class="btn btn-ghost" data-yenilik-sonra>Sonra bakarım</button>
@@ -2679,10 +2689,10 @@
         <div class="yenilik-etiket">✨ YENİLİKLER · 2/3</div>
         <div class="yenilik-ikon" aria-hidden="true"><span>🗼</span><span>⛵</span></div>
         <h3 class="yenilik-baslik yenilik-baslik-fener">Fener ile Kayık</h3>
-        <p class="yenilik-metin">Bir oyun daha yaptım. Bu sefer karanlık bir deniz var: sen Kayık'sın, ben de Fener. Karanlıkta sadece benim ışığımın düştüğü yeri görebiliyorsun; ben de seni kayaların arasından eve kadar götürmeye çalışıyorum. Önce hikâyesi:</p>
+        <p class="yenilik-metin">İlk hikâye <b>“bitmedi”</b> diyordu. Bu ikincisi başka bir şey anlatıyor. Karanlık bir deniz var: sen Kayık'sın, ben de Fener. Karanlıkta sadece benim ışığımın düştüğü yeri görebiliyorsun ama küreği çeken hep sensin. Hikâyesi şöyle:</p>
         <div class="yenilik-hikaye">
             <p>Kıyıdaki kayalıkların üstünde eski, taştan bir deniz feneri vardı. Fırtınalar ona çarpar, dalgalar dibini döverdi; ama o yerinden hiç oynamazdı.</p>
-            <p>Bir gece küçük bir kayık büyük bir fırtınaya yakalandı. Dalgalar onu kıyıdan çok uzaklara sürükledi. Kayık yorgundu, korkmuştu; karanlıkta hangi yöne gideceğini bilmiyordu. Herkes <em>“O kayık artık dönmez”</em> dedi.</p>
+            <p>Bir gece küçük bir kayık büyük bir fırtınaya yakalandı. Dalgalar onu kıyıdan çok uzaklara sürükledi. Kayık yorgundu, korkmuştu; karanlıkta hangi yöne gideceğini bilmiyordu. Geri dönmek mi istiyordu, yoksa açıklara mı gitmek; onu bile bilmiyordu.</p>
             <p>Fener ise ışığını söndürmedi. O gece de, ertesi gece de, ondan sonraki bütün gecelerde denizi taradı. Kayığı zorla kıyıya çekemezdi, onun yerine kürek de çekemezdi; bunu biliyordu. Yapabileceği tek bir şey vardı: yolu aydınlatmak, kayaları göstermek ve beklemek.</p>
             <p>Ve bir gece karanlığın içinde minicik bir ışık göründü. Kayık kendi küreğiyle, fenerin gösterdiği yoldan yavaş yavaş limana döndü. Fener hiçbir şey sormadı; sadece ışığını biraz daha parlattı. Çünkü bir fener için dünyadaki en güzel şey, beklediği kayığın eve dönmesidir.</p>
           </div>
@@ -2690,7 +2700,8 @@
               <div><b>⛵ Neden Kayık?</b><p>Kayık küçüktür ama cesurdur. Fırtınaya yakalansa da batmaz; yolunu kaybetse bile dönmeyi seçen yine kendisidir. Kürek hep senin elinde Sude, kararı hep sen verirsin.</p></div>
               <div><b>🗼 Neden Fener?</b><p>Fener taştandır; fırtınada yıkılmaz, gece boyu nöbet tutar. Kimseyi zorla çekmez, sadece yolu aydınlatır ve bekler. Ben de senin için öyle olmak istiyorum: sağlam, sabırlı ve hep aynı yerde.</p></div>
             </div>
-        <p class="yenilik-vurgu yenilik-vurgu-kucuk">Bu oyunda da Kayık karanlıkta sadece Fener'in ışığının düştüğü yeri görebiliyor. Fener ise kayığı ancak uzaktaki minik ışığından tanıyor. Biri yolu gösteriyor, öbürü kürek çekiyor; tek başına kimse limana varamıyor 🗼⛵</p>
+        <p class="yenilik-vurgu yenilik-vurgu-kucuk">Bu oyunda da Kayık karanlıkta sadece Fener'in ışığının düştüğü yeri görebiliyor. Fener yolu gösteriyor ama kürek hep Kayık'ta: nereye ve ne zaman gideceğine Kayık karar veriyor 🗼⛵</p>
+        <div class="yenilik-ders"><span class="yenilik-ders-etiket">💡 Bu hikâyenin söylediği</span><b>⛵ Karar senin.</b><p>Seni hiçbir zaman zorla çekmeyeceğim. Ben sadece yolu aydınlatırım; kürek hep senin elinde, nereye ve ne zaman gideceğine sen karar verirsin.</p></div>
       <div class="yenilik-noktalar" aria-hidden="true"><span></span><span class="on"></span><span></span></div>
         <div class="modal-actions">
           <button type="button" class="btn btn-ghost" data-yenilik-git="0">‹ Geri</button>
@@ -2703,18 +2714,19 @@
         <div class="yenilik-etiket">✨ YENİLİKLER · 3/3</div>
         <div class="yenilik-ikon" aria-hidden="true"><span>🔨</span><span>🏮</span></div>
         <h3 class="yenilik-baslik yenilik-baslik-usta">Usta ile Gezgin</h3>
-        <p class="yenilik-metin">Ve bir oyun daha. Aradaki köprü yıkılmış: sen elinde feneriyle karşıya yürüyen Gezgin'sin, ben de elimdeki birkaç tahtayla köprüyü önüne kuran Usta. Hikâyesi şöyle:</p>
+        <p class="yenilik-metin">İlki <b>“bitmedi”</b>, ikincisi <b>“karar senin”</b> diyordu. Bu sonuncusu ise ileriyi anlatıyor. Aradaki köprü yıkılmış: sen elinde feneriyle yürüyen Gezgin'sin, ben de köprüyü tahta tahta yeniden kuran Usta. Hikâyesi şöyle:</p>
         <div class="yenilik-hikaye">
-            <p>İki tepenin arasında, derin bir uçurumun üstünde eskiden sağlam bir köprü vardı. İki tepede yaşayanlar her akşam o köprünün ortasında buluşur, gün batımını birlikte izlerdi.</p>
-            <p>Bir gece büyük bir fırtına çıktı ve köprü yıkıldı. Tahtalar uçuruma düştü, geriye sadece boşluk kaldı. Gezgin karşı tepede kaldı. Köprü olmadan geçemezdi; geçmek isteyip istemediğinden de artık emin değildi.</p>
-            <p>Usta ise her sabah elinde çekiciyle uçurumun kenarına geldi. Elinde birkaç tahtadan fazlası yoktu. Ama her gün bir tahtayı yerine çaktı, sonra bir tane daha. <em>“Hadi geç”</em> demedi, acele ettirmedi. Sadece, Gezgin bir gün adım atmak isterse ayağını basacağı yer sağlam olsun diye çalıştı.</p>
-            <p>Bir akşam Gezgin elinde feneriyle köprünün başına geldi ve ilk adımı attı. Attığı her adımın önüne Usta bir tahta daha çaktı. Köprü yarımdı ama ikisi birlikte ilerledikçe tamamlandı. Karşıya vardıklarında anladılar: yıkılan bir köprü, iki kişi isterse eskisinden de sağlam yapılabilir.</p>
+            <p>İki tepenin arasında, derin bir uçurumun üstünde eski bir köprü vardı. Yıllarca ayakta kaldı, ama kimse fark etmedi: tahtalarının bazıları çoktan çürümüştü.</p>
+            <p>Bir gece büyük bir fırtına çıktı ve köprü yıkıldı. Gezgin karşı tepede kaldı. En çok da şundan korkuyordu: aynı köprü yeniden yapılırsa, yine aynı çürük yerden kırılmaz mıydı?</p>
+            <p>Usta eski tahtaları toplayıp yamamaya çalışmadı. Çürüklerin hepsini attı, yepyeni tahtalar kesti. Ama bir şeyi biliyordu: bu köprüyü tek başına yapamazdı. Tahtayı nereye çakacağını ancak Gezgin'in adımları gösterebilirdi.</p>
+            <p>Gezgin elinde feneriyle ilk adımı attı, Usta önüne bir tahta çaktı. Bir adım daha, bir tahta daha. Yolun ortasında bir tahta çatırdadı, Gezgin korktu. Usta kızmadı, telaşlanmadı; kırılanı söküp yerine yenisini çaktı. Karşıya vardıklarında dönüp arkalarına baktılar: bu eski köprü değildi. Yepyeni ve eskisinden çok daha sağlamdı, çünkü bu sefer ikisi birlikte yapmıştı.</p>
           </div>
         <div class="lilyum-neden">
-              <div><b>🏮 Neden Gezgin?</b><p>Yolu yürüyecek olan sensin. Ne zaman ve hangi hızda adım atacağına sen karar verirsin. Ben sadece bastığın yer sağlam olsun diye uğraşırım.</p></div>
-              <div><b>🔨 Neden Usta?</b><p>Usta çok konuşmaz, çalışır. Yıkılanı şikâyet etmeden, tahta tahta yeniden yapar. Ben de aramızdaki köprüyü öyle kurmak istiyorum: sabırla, emek vererek, sağlam.</p></div>
+              <div><b>🏮 Neden Gezgin?</b><p>Köprü Usta'nın tahtalarıyla değil, Gezgin'in adımlarıyla ilerler. Senin attığın her küçük adım bu köprünün yarısı. Ben onu tek başıma kuramam, ancak seninle kurarım.</p></div>
+              <div><b>🔨 Neden Usta?</b><p>Usta yıkılanı yamamaz; çürüğü atar, yenisini ve daha sağlamını yapar. Bir tahta kırılırsa kızmaz, yenisini çakar. Ben de eskiyi tekrar etmek değil, seninle yepyeni ve sağlam bir şey kurmak istiyorum.</p></div>
             </div>
-        <p class="yenilik-vurgu yenilik-vurgu-kucuk">Bu oyunda Usta'nın elinde sadece birkaç tahta var. Gezgin ilerledikçe Usta arkadaki tahtayı söküp önüne çakıyor. Biri yürüyor, öbürü yol yapıyor; köprü ancak beraber tamamlanıyor 🔨🏮</p>
+        <p class="yenilik-vurgu yenilik-vurgu-kucuk">Bu oyunda Usta'nın elinde sadece birkaç tahta var; Gezgin ilerledikçe arkadaki tahtayı söküp önüne çakıyor. Çürük tahtalar kırılıyor ama Usta yerine yenisini koyuyor. Köprü, ikiniz birlikte ilerledikçe tamamlanıyor 🔨🏮</p>
+        <div class="yenilik-ders"><span class="yenilik-ders-etiket">💡 Bu hikâyenin söylediği</span><b>🌉 Eskiyi yamamıyoruz, yenisini birlikte kuruyoruz.</b><p>Çürük tahtalar geride kaldı. Senin her küçük adımın bu köprünün yarısı; bir tahta kırılırsa da bitmiyor, yenisini çakıyoruz.</p><div class="yenilik-ozet"><span>🌸 Bitmedi</span><span>⛵ Karar senin</span><span>🌉 Eskiyi yamamıyoruz, yenisini birlikte kuruyoruz</span></div></div>
       <div class="yenilik-noktalar" aria-hidden="true"><span></span><span></span><span class="on"></span></div>
         <div class="modal-actions">
           <button type="button" class="btn btn-ghost" data-yenilik-git="1">‹ Geri</button>
@@ -4356,7 +4368,7 @@
         ayri: ["gulay", "fener", "usta"]
       });
       (function yenilikler() {
-        const SURUM = "yenilik_v5";
+        const SURUM = "yenilik_v6";
         const modal = document.getElementById("yenilikModal");
         const onizleme = /[?&](onizleme|yenilik)/.test(location.search);
         const kayit = (baslik, detay) => { if (!onizleme) logEvent("yenilik", baslik, detay); };

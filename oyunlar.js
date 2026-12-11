@@ -566,7 +566,7 @@
       box.append(el("div", "ek-big", g.ikon), el("p", "ek-sub", g.aciklama));
       const lines = el("div", "ek-result-lines");
       lines.append(el("span", "good", `✓ Sen odadasın`), el("span", opOn ? "good" : null, opOn ? `✓ ${nameOf(opp)} odada` : `⏳ ${nameOf(opp)} bekleniyor...`));
-      lines.append(el("span", null, `Galibiyet — Sen: ${t[me.rol] || 0} · ${nameOf(opp)}: ${t[opp] || 0}`));
+      lines.append(el("span", null, g.coop ? `Birlikte bitirdiğiniz: ${t.berabere || 0} kez 💞` : `Galibiyet — Sen: ${t[me.rol] || 0} · ${nameOf(opp)}: ${t[opp] || 0}`));
       box.appendChild(lines);
       const b = el("button", "ek-btn ek-btn-pri", opOn ? "Oyunu Başlat" : "Rakip bekleniyor...");
       b.type = "button"; b.disabled = !opOn;
@@ -615,8 +615,8 @@
           showOverlay((o) => {
             o.dataset.no = String(match.no);
             const k = room.sonuc.kazanan;
-            o.append(el("div", "ek-big", k === "berabere" ? "🤝" : k === me.rol ? "🎉" : "😅"),
-              el("div", "ek-sub", k === "berabere" ? "Berabere!" : k === me.rol ? "Kazandın!" : `${nameOf(opp)} kazandı!`));
+            o.append(el("div", "ek-big", g.coop ? "💞" : k === "berabere" ? "🤝" : k === me.rol ? "🎉" : "😅"),
+              el("div", "ek-sub", g.coop ? "Birlikte başardınız!" : k === "berabere" ? "Berabere!" : k === me.rol ? "Kazandın!" : `${nameOf(opp)} kazandı!`));
             if (room.sonuc.detay) o.appendChild(el("div", "ek-sub", room.sonuc.detay));
             const btns = el("div", "ek-row-btns");
             const again = el("button", "ek-btn ek-btn-pri", "Tekrar Oyna");
@@ -1557,6 +1557,285 @@
     }
   };
 
+  /* --- İki kişilik: Gül ve Ay (birlikte platform) ---
+   * Sude (kullanici) = 🌸 pembe, Enes (yonetici) = 🌙 mavi.
+   * Harita: # duvar, A/B başlangıç (pembe/mavi), a/b kapı, p pembe gölet (maviyi yakar),
+   * m mavi gölet (pembeyi yakar), x mor diken (ikisini de yakar), h pembe kalp, j mavi kalp,
+   * 1/2 düğme; I/J düğmeye basılınca açılan kapı; K/L düğmeye basılınca beliren köprü;
+   * = alttan geçilip üstüne basılabilen ince platform. */
+  const GA_LEVELS = [
+    { ad: "Merhaba", ipucu: "Kendi rengindeki kalpleri topla, kendi kapına git. Yanlış renkteki gölete ve mor dikenlere basma!", map: [
+      "################################",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#......................h..j....#",
+      "#......................====....#",
+      "#.......h.....j................#",
+      "#AB.........................a.b#",
+      "#######ppp###mmm####xx##########",
+      "################################"] },
+    { ad: "Birlikte", ipucu: "Biriniz düğmede beklerken öbürünün yolu açılır. Birbirinizi bekleyin 💞", map: [
+      "################################",
+      "#...................I..........#",
+      "#...................I..........#",
+      "#...................I..........#",
+      "#.......h...........I..h...2.a.#",
+      "#======####xx#########pppp######",
+      "#.....................J........#",
+      "#===..................J........#",
+      "#.....................J........#",
+      "#.....................J........#",
+      "#===..................J........#",
+      "#.....................J........#",
+      "#.....................J...j....#",
+      "#===..................J........#",
+      "#......j..............J........#",
+      "#AB.........1.........J......b.#",
+      "########mmmm####################",
+      "################################"] },
+    { ad: "Kalp Köprüsü", ipucu: "Biriniz düğmeye basınca öbürü için gölün üstünde köprü belirir.", map: [
+      "################################",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#......h..j.......j..h.........#",
+      "#..............................#",
+      "#...KKKKKKKK......LLLLLLLL.....#",
+      "#AB..........1.............2a.b#",
+      "####pppppppp###xx#mmmmmmmm######",
+      "################################"] }
+  ];
+  const GA = {
+    init: () => ({ lvl: 0, reset: 0, olum: 0 }),
+    mount(api) {
+      const sh = duoShell(api);
+      const myC = api.me.rol === "kullanici" ? "A" : "B";        // A = pembe (Sude), B = mavi (Enes)
+      const COL = { A: { body: "#f9a8d4", dark: "#db2777", ic: "🌸" }, B: { body: "#7cb8ff", dark: "#2563eb", ic: "🌙" } };
+      const nameOfC = (c) => api.names[c === "A" ? "kullanici" : "yonetici"] || (c === "A" ? "Sude" : "Enes");
+      sh.status.textContent = `Sen: ${COL[myC].ic} ${myC === "A" ? "pembe" : "mavi"} · ${nameOfC(myC === "A" ? "B" : "A")}: ${COL[myC === "A" ? "B" : "A"].ic}`;
+      const wrap = el("div"); wrap.style.cssText = "position:relative;width:100%;flex:1;min-height:0;display:flex;align-items:center;justify-content:center";
+      const cv = document.createElement("canvas"); cv.style.cssText = "display:block;border-radius:14px;touch-action:none";
+      wrap.appendChild(cv); sh.body.appendChild(wrap);
+      const ctx = cv.getContext("2d");
+      const tip = el("div", "ek-sub"); tip.style.cssText = "font-size:.8rem;text-align:center;min-height:1.2em";
+      sh.body.appendChild(tip);
+
+      /* dokunmatik tuşlar */
+      const keys = { l: false, r: false, j: false };
+      const pad = el("div"); pad.style.cssText = "display:flex;justify-content:space-between;width:100%;gap:10px;padding:0 4px";
+      const mk = (txt, k) => { const b = el("button", "ek-btn", txt); b.type = "button"; b.style.cssText = "min-width:64px;min-height:52px;font-size:1.3rem;touch-action:none";
+        const on = (e) => { e.preventDefault(); keys[k] = true; }, off = () => { keys[k] = false; };
+        b.addEventListener("pointerdown", on); ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, off)); return b; };
+      const lr = el("div"); lr.style.cssText = "display:flex;gap:10px"; lr.append(mk("◀", "l"), mk("▶", "r"));
+      pad.append(lr, mk("⤒", "j")); sh.body.appendChild(pad);
+      const km = { ArrowLeft: "l", a: "l", A: "l", ArrowRight: "r", d: "r", D: "r", ArrowUp: "j", w: "j", W: "j", " ": "j" };
+      const kd = (e) => { if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return; const k = km[e.key]; if (k) { e.preventDefault(); keys[k] = true; } };
+      const ku = (e) => { const k = km[e.key]; if (k) keys[k] = false; };
+      addEventListener("keydown", kd); addEventListener("keyup", ku);
+
+      /* canlı konum */
+      const roomRef = games.opts.db.ref("oyun_odalari/" + api.g.id + "/canli");
+      const myRef = roomRef.child(api.me.rol), opRef = roomRef.child(api.opp);
+      let remote = null, rx = 0, ry = 0, rf = 1, rseen = false;
+      opRef.on("value", (s) => { remote = s.val(); if (remote) remote.rt = Date.now(); });
+
+      let cur = {}, lvl = -1, resetNo = null, L = null, me = null, dying = false, hostBusy = -1, flash = 0, lastSend = 0, lastSent = "";
+      const ROWS = 18, COLS = 32, PW = 0.7, PH = 0.9;
+      function loadLevel(n) {
+        const g = GA_LEVELS[n]; L = { n, g: g.map.map(r => r.split("")), gems: [], starts: {}, doors: {}, buttons: { 1: [], 2: [] } };
+        L.g.forEach((row, y) => row.forEach((c, x) => {
+          if (c === "A" || c === "B") { L.starts[c] = { x, y }; row[x] = "."; }
+          else if (c === "a" || c === "b") { L.doors[c.toUpperCase()] = { x, y }; row[x] = "."; }
+          else if (c === "h" || c === "j") { L.gems.push({ x, y, c: c === "h" ? "A" : "B", i: L.gems.length }); row[x] = "."; }
+          else if (c === "1" || c === "2") { L.buttons[c].push({ x, y }); row[x] = "."; }
+        }));
+        tip.textContent = `Bölüm ${n + 1}/${GA_LEVELS.length} · ${g.ad} — ${g.ipucu}`;
+      }
+      function spawn() { const s = L.starts[myC]; me = { x: s.x + 0.15, y: s.y + 0.1, vx: 0, vy: 0, g: false, f: 1 }; dying = false; }
+      const at = (x, y) => (y < 0 || y >= ROWS || x < 0 || x >= COLS) ? "#" : L.g[y][x];
+      function pressed(n) {
+        const ps = [me]; if (remote && remote.l === lvl && Date.now() - (remote.rt || 0) < 6000) ps.push({ x: remote.x, y: remote.y });
+        return L.buttons[n].some(b => ps.some(p => p && p.x < b.x + 1 && p.x + PW > b.x && p.y + PH > b.y + 0.5 && p.y < b.y + 1));
+      }
+      let pr1 = false, pr2 = false;
+      function solid(c) {
+        if (c === "#" || c === "p" || c === "m" || c === "x") return true;
+        if (c === "I") return !pr1; if (c === "J") return !pr2;
+        if (c === "K") return pr1; if (c === "L") return pr2;
+        return false;
+      }
+      function overlapTiles(p, fn) { for (let y = Math.floor(p.y); y <= Math.floor(p.y + PH - 1e-4); y++) for (let x = Math.floor(p.x); x <= Math.floor(p.x + PW - 1e-4); x++) fn(x, y); }
+      function die(why) {
+        if (dying) return; dying = true; flash = 1;
+        api.set({ reset: api.now(), olum: (cur.olum || 0) + 1, olen: api.me.rol, neden: why, kapi_yonetici: null, kapi_kullanici: null });
+        log("Gül ve Ay", `Bölüm ${lvl + 1}: ${why}`);
+      }
+      function stepPhys(dt) {
+        const sp = 7, acc = 90;
+        const want = (keys.r ? 1 : 0) - (keys.l ? 1 : 0);
+        if (want) me.f = want;
+        const dv = want * sp - me.vx, mx = (me.g ? acc : acc * 0.7) * dt; me.vx += Math.max(-mx, Math.min(mx, dv));
+        if (keys.j && me.g) { me.vy = -16.5; me.g = false; }
+        me.vy = Math.min(me.vy + 40 * dt, 22);
+        const inside = new Set(); overlapTiles(me, (x, y) => inside.add(x + "," + y));
+        const hit = (x, y) => solid(at(x, y)) && !inside.has(x + "," + y);
+        me.x += me.vx * dt;
+        overlapTiles(me, (x, y) => { if (hit(x, y)) { if (me.vx > 0) me.x = x - PW; else if (me.vx < 0) me.x = x + 1; me.vx = 0; } });
+        const prevFeet = me.y + PH;
+        me.y += me.vy * dt; me.g = false;
+        if (me.vy > 0) overlapTiles(me, (x, y) => { if (at(x, y) === "=" && prevFeet <= y + 0.001 && me.y + PH > y) { me.y = y - PH; me.g = true; me.vy = 0; } });
+        overlapTiles(me, (x, y) => { if (hit(x, y)) { if (me.vy > 0) { me.y = y - PH; me.g = true; } else if (me.vy < 0) me.y = y + 1; me.vy = 0; } });
+        if (me.g) {
+          const fy = Math.floor(me.y + PH + 0.02);
+          for (let x = Math.floor(me.x); x <= Math.floor(me.x + PW - 1e-4); x++) {
+            const c = at(x, fy);
+            if (c === "x") return die(`${nameOfC(myC)} mor dikenlere bastı`);
+            if (c === "p" && myC === "B") return die(`${nameOfC(myC)} pembe gölete düştü`);
+            if (c === "m" && myC === "A") return die(`${nameOfC(myC)} mavi gölete düştü`);
+          }
+        }
+        if (me.y > ROWS + 1) die(`${nameOfC(myC)} düştü`);
+      }
+      function interact() {
+        const gems = cur.gems || {};
+        L.gems.forEach(g => {
+          const k = lvl + "_" + g.i;
+          if (g.c === myC && !gems[k] && me.x < g.x + 0.85 && me.x + PW > g.x + 0.15 && me.y < g.y + 0.85 && me.y + PH > g.y + 0.15) {
+            api.set({ ["gems/" + k]: true }); gems[k] = true; cur.gems = gems;
+          }
+        });
+        const d = L.doors[myC], cx = me.x + PW / 2, cy = me.y + PH / 2;
+        const onDoor = d && me.g && cx > d.x && cx < d.x + 1 && cy > d.y - 0.2 && cy < d.y + 1;
+        const key = "kapi_" + api.me.rol;
+        if (onDoor && cur[key] !== lvl) { api.set({ [key]: lvl }); cur[key] = lvl; }
+        else if (!onDoor && cur[key] === lvl) { api.set({ [key]: null }); cur[key] = null; }
+      }
+      function send() {
+        const t = Date.now(); if (t - lastSend < 70) return;
+        const o = { x: +me.x.toFixed(3), y: +me.y.toFixed(3), f: me.f, l: lvl };
+        const s = JSON.stringify(o); if (s === lastSent && t - lastSend < 2000) return;
+        lastSend = t; lastSent = s; o.t = t; myRef.set(o);
+      }
+
+      /* çizim */
+      let T = 1, ox = 0, oy = 0;
+      function resize() {
+        const w = wrap.clientWidth, h = wrap.clientHeight; if (!w || !h) return;
+        T = Math.max(6, Math.floor(Math.min(w / COLS, h / ROWS)));
+        const dpr = Math.min(2, devicePixelRatio || 1);
+        cv.style.width = T * COLS + "px"; cv.style.height = T * ROWS + "px";
+        cv.width = T * COLS * dpr; cv.height = T * ROWS * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      api.onResize(resize); setTimeout(resize, 30);
+      function heart(x, y, s, fill) {
+        ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.beginPath(); ctx.moveTo(0, 0.35);
+        ctx.bezierCurveTo(-0.55, -0.05, -0.3, -0.55, 0, -0.25); ctx.bezierCurveTo(0.3, -0.55, 0.55, -0.05, 0, 0.35);
+        ctx.fillStyle = fill; ctx.fill(); ctx.restore();
+      }
+      function drawChar(x, y, c, f, label, ghost) {
+        const px = x * T, py = y * T, w = PW * T, h = PH * T, k = COL[c];
+        ctx.globalAlpha = ghost ? 0.85 : 1;
+        ctx.fillStyle = k.body; rrect(ctx, px, py + h * 0.12, w, h * 0.88, w * 0.32); ctx.fill();
+        ctx.fillStyle = "#0b1430"; const ex = px + w / 2 + f * w * 0.12;
+        ctx.beginPath(); ctx.arc(ex - w * 0.14, py + h * 0.45, T * 0.06, 0, 7); ctx.arc(ex + w * 0.14, py + h * 0.45, T * 0.06, 0, 7); ctx.fill();
+        ctx.fillStyle = k.dark; ctx.beginPath(); ctx.arc(ex, py + h * 0.62, T * 0.07, 0, Math.PI); ctx.fill();
+        ctx.font = `${Math.round(T * 0.55)}px serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(k.ic, px + w / 2, py + h * 0.05);
+        ctx.font = `600 ${Math.max(9, Math.round(T * 0.34))}px sans-serif`; ctx.fillStyle = "rgba(238,244,255,.85)"; ctx.fillText(label, px + w / 2, py - T * 0.45);
+        ctx.globalAlpha = 1;
+      }
+      function draw(tm) {
+        const W = T * COLS, H = T * ROWS;
+        const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#0d1b3e"); bg.addColorStop(1, "#050b1d");
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+          const c = L.g[y][x], px = x * T, py = y * T;
+          if (c === "#") { ctx.fillStyle = "#1b2a55"; ctx.fillRect(px, py, T, T); if (at(x, y - 1) !== "#") { ctx.fillStyle = "#3b5bb0"; ctx.fillRect(px, py, T, Math.max(2, T * 0.12)); } }
+          else if (c === "p" || c === "m") {
+            ctx.fillStyle = "#1b2a55"; ctx.fillRect(px, py, T, T);
+            ctx.fillStyle = c === "p" ? "#f472b6" : "#60a5fa"; const wv = Math.sin(tm / 300 + x) * T * 0.05;
+            ctx.fillRect(px, py + T * 0.08 + wv, T, T * 0.5 - wv);
+          } else if (c === "=") {
+            ctx.fillStyle = "#3b5bb0"; ctx.fillRect(px, py, T, Math.max(3, T * 0.22)); ctx.fillStyle = "rgba(124,184,255,.35)"; ctx.fillRect(px, py + T * 0.22, T, Math.max(1, T * 0.06));
+          } else if (c === "x") {
+            ctx.fillStyle = "#1b2a55"; ctx.fillRect(px, py, T, T); ctx.fillStyle = "#a855f7";
+            for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(px + i * T / 3, py + T * 0.45); ctx.lineTo(px + (i + 0.5) * T / 3, py - T * 0.05); ctx.lineTo(px + (i + 1) * T / 3, py + T * 0.45); ctx.fill(); }
+          } else if (c === "I" || c === "J") {
+            const open = c === "I" ? pr1 : pr2; ctx.fillStyle = (c === "I" ? "rgba(253,230,138," : "rgba(134,239,172,") + (open ? ".12)" : ".85)"); ctx.fillRect(px + T * 0.2, py, T * 0.6, T);
+          } else if (c === "K" || c === "L") {
+            const on = c === "K" ? pr1 : pr2;
+            ctx.fillStyle = c === "K" ? (on ? "rgba(253,230,138,.9)" : "rgba(253,230,138,.12)") : (on ? "rgba(134,239,172,.9)" : "rgba(134,239,172,.12)");
+            ctx.fillRect(px + 1, py, T - 2, T * 0.3);
+          }
+        }
+        [1, 2].forEach(n => L.buttons[n].forEach(b => { const on = n === 1 ? pr1 : pr2; ctx.fillStyle = n === 1 ? "#fde68a" : "#86efac";
+          rrect(ctx, b.x * T + T * 0.12, (b.y + 1) * T - T * (on ? 0.1 : 0.22), T * 0.76, T * (on ? 0.1 : 0.22), T * 0.06); ctx.fill(); }));
+        ["A", "B"].forEach(c => { const d = L.doors[c]; if (!d) return; const k = COL[c];
+          ctx.fillStyle = k.dark; rrect(ctx, d.x * T + T * 0.08, d.y * T - T * 0.5, T * 0.84, T * 1.5, T * 0.4); ctx.fill();
+          ctx.fillStyle = k.body; rrect(ctx, d.x * T + T * 0.2, d.y * T - T * 0.36, T * 0.6, T * 1.36, T * 0.3); ctx.fill();
+          const here = cur["kapi_" + (c === "A" ? "kullanici" : "yonetici")] === lvl;
+          ctx.font = `${Math.round(T * 0.5)}px serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(here ? "✨" : k.ic, d.x * T + T / 2, d.y * T + T * 0.2); });
+        const gems = cur.gems || {};
+        L.gems.forEach(g => { if (gems[lvl + "_" + g.i]) return; heart((g.x + 0.5) * T, (g.y + 0.5) * T + Math.sin(tm / 400 + g.i) * T * 0.08, T * 0.8, g.c === "A" ? "#f472b6" : "#60a5fa"); });
+        const opC = myC === "A" ? "B" : "A";
+        if (remote && remote.l === lvl) { if (!rseen) { rx = remote.x; ry = remote.y; rseen = true; } drawChar(rx, ry, opC, remote.f || 1, nameOfC(opC), true); }
+        if (me) drawChar(me.x, me.y, myC, me.f, "Sen", false);
+        if (flash > 0) { ctx.fillStyle = `rgba(168,85,247,${flash * 0.45})`; ctx.fillRect(0, 0, W, H); }
+      }
+
+      let raf = 0, last = 0, acc = 0;
+      function frame(t) {
+        raf = requestAnimationFrame(frame);
+        if (!L || !me) return;
+        const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
+        pr1 = pressed(1); pr2 = pressed(2);
+        if (!dying) { acc += dt; while (acc >= 1 / 120) { stepPhys(1 / 120); acc -= 1 / 120; if (dying) break; } if (!dying) { interact(); send(); } }
+        if (remote) { const k = Math.min(1, dt * 14); rx += (remote.x - rx) * k; ry += (remote.y - ry) * k; }
+        flash = Math.max(0, flash - dt * 1.5);
+        draw(t);
+      }
+      raf = requestAnimationFrame(frame);
+
+      return {
+        update(d) {
+          cur = Object.assign({}, d);
+          const n = Math.min(GA_LEVELS.length - 1, d.lvl || 0);
+          if (n !== lvl) { lvl = n; loadLevel(n); spawn(); rseen = false; resetNo = d.reset; if (n > 0) log("Gül ve Ay", `Bölüm ${n} geçildi`); }
+          else if (d.reset !== resetNo) { resetNo = d.reset; spawn(); flash = 1; }
+          const tot = L.gems.length, got = L.gems.filter(g => (d.gems || {})[lvl + "_" + g.i]).length;
+          api.hud(`Bölüm ${lvl + 1}/${GA_LEVELS.length} · 💖 ${got}/${tot}${d.olum ? ` · 🔥 ${d.olum}` : ""}`);
+          if (d.neden && d.reset && api.now() - d.reset < 2500) tip.textContent = `💜 ${d.neden}! Baştan... Birlikte yine deneyin.`;
+          if (api.host && d.kapi_yonetici === lvl && d.kapi_kullanici === lvl && hostBusy !== lvl) {
+            hostBusy = lvl;
+            const allGems = Object.keys(d.gems || {}).length, total = GA_LEVELS.reduce((s, g) => s + g.map.join("").replace(/[^hj]/g, "").length, 0);
+            if (lvl >= GA_LEVELS.length - 1) api.finish("berabere", `Birlikte başardınız! 💞 ${allGems}/${total} kalp · ${d.olum || 0} kez yandınız`);
+            else api.set({ lvl: lvl + 1, kapi_yonetici: null, kapi_kullanici: null, reset: api.now(), neden: null });
+          }
+        },
+        destroy() {
+          cancelAnimationFrame(raf); removeEventListener("keydown", kd); removeEventListener("keyup", ku);
+          opRef.off("value"); myRef.remove();
+        }
+      };
+    }
+  };
+
   GAMES.push(
     { id: "kosu", ozel: true, ad: "Yıldız Koşusu", ikon: "🐰", aciklama: "3 şeritte durmadan koş! 💖 topla, engellere çarpma.", kontrol: "Kaydır: sağ/sol = şerit, yukarı = zıpla, aşağı = eğil. Bilgisayarda ok tuşları / WASD.", birim: "puan", dusukIyi: false, start: startKosu },
     { id: "kalp", ad: "Kalp Yakala", ikon: "💖", aciklama: "Düşen kalpleri sepetle yakala. 💝 3 puan, 💔 can götürür.", kontrol: "Parmağını / fareni sürükle. Bilgisayarda ← → tuşları.", birim: "puan", dusukIyi: false, start: startKalp },
@@ -1567,6 +1846,7 @@
     { id: "hafiza", ad: "Hafıza Kartları", ikon: "🃏", aciklama: "8 çifti olabildiğince az hamlede eşleştir.", birim: "hamle", dusukIyi: true, start: startHafiza },
     { id: "refleks", ad: "Refleks", ikon: "⚡", aciklama: "Ekran yeşile dönünce dokun. 5 turun ortalaması sayılır.", birim: "ms", dusukIyi: true, start: startRefleks },
     { id: "balon", ad: "Balon Patlat", ikon: "🎈", aciklama: "30 saniyede olabildiğince çok balon patlat. ⭐ 3 puan.", birim: "puan", dusukIyi: false, start: startBalon },
+    { id: "gulay", coop: true, ad: "Gül ve Ay", ikon: "🌸", aciklama: "İkiniz birlikte: Sude 🌸 pembe, Enes 🌙 mavi. Pembe gölete sadece Sude, maviye sadece Enes basabilir; mor dikenler ikinizi de yakar. Düğmelerle birbirinize yol açın, kalpleri toplayıp kapılara ulaşın. (← → zıpla ↑ / ekrandaki tuşlar)", duo: GA },
     { id: "xox", ad: "XOX", ikon: "❌", aciklama: "Klasik XOX, sırayla oynanır. Üçünü yan yana getiren kazanır.", duo: XOX },
     { id: "dort", ad: "Dört Kazan", ikon: "🔴", aciklama: "Taşları sütunlara bırak, dört taşı yan yana getiren kazanır.", duo: DORT },
     { id: "tapyaris", ad: "Dokunma Yarışı", ikon: "👆", aciklama: "İkiniz de AYNI ANDA 10 saniye boyunca olabildiğince hızlı dokunun.", duo: TAP },

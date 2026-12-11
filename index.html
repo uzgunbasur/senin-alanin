@@ -2585,7 +2585,7 @@
       ev.preventDefault();
       try { logEvent("hatira_sayfasi", "Bizim Hikayemiz Kartına Tıkladı", "Onay ekranı açıldı"); } catch (e) {}
       // Tüm mesajlar eklenince HIKAYE_EKSIK = false yap (ilk uyarı kalkar)
-      const HIKAYE_EKSIK = true;
+      const HIKAYE_EKSIK = false;
       const adimlar = [
         ...(HIKAYE_EKSIK ? [{ ikon: "🛠️", baslik: "Küçük bir not", metin: "Bütün mesajlarımızı eklemeye yetiştiremedim. Şimdilik son haftalarımızdan birkaç an var. 15 Mayıs'ta ilk konuştuğumuz gün, numaranı almak için uğraştığım günler, sevgili olduğumuz an... Onlar da çok yakında buraya gelecek 💌", evet: "Tamam, anladım", hayir: "Gelince bakarım" }] : []),
         { ikon: "🥺", baslik: "Önce bir söz ver", metin: "Bu sayfa seni biraz duygusal yapabilir. Ama içindekiler normalde seni mutlu edecek şeyler. O yüzden stres yapma, kendini yorma; sadece oku ve gülümse.", evet: "Söz veriyorum", hayir: "Şimdi değil" },

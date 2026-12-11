@@ -135,6 +135,7 @@
       color: #0d1b3e; background: linear-gradient(135deg, #fce7f3, #dbeafe); padding: 13px 26px; border-radius: 999px; box-shadow: 0 8px 28px rgba(249,168,212,.25); }
     .rnd-btn:active { transform: scale(.97); }
     .rnd-btn[hidden] { display: none; }
+    .rnd-btn:disabled { opacity: .5; cursor: default; }
     .ec-box { max-height: 90vh; overflow-y: auto; }
     .ec-liste { display: grid; gap: 8px; margin-top: 14px; text-align: left; }
     .ec-kart { display: block; width: 100%; text-align: left; font: inherit; cursor: pointer; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line); background: rgba(5, 11, 29, .55); color: var(--text); transition: all .2s; }
@@ -315,7 +316,8 @@
       const karistir = (n) => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
       let son = -1, sonYazi = -1;
       try { const v = localStorage.getItem(GKEY + "_son"); if (v != null) son = +v; } catch (e) {}
-      function butonYaz() { btn.textContent = turIc < hedef ? `💌 Başka bir anımızı göster (${turIc}/${hedef})` : ""; btn.hidden = turIc >= hedef; }
+      let bekleyenTur = null;
+      function butonYaz() { btn.hidden = false; btn.textContent = turIc < hedef ? `💌 Başka bir anımızı göster (${turIc}/${hedef})` : "💗 Okudum, devam et"; }
       function turBasla() {
         tur++; turIc = 0; hedef = 4; bekliyor = false; turAnilari = []; basaDondu = false;
         s.classList.remove("kapali");
@@ -353,10 +355,17 @@
         rndGoruldu++; turIc++;
         logEvent("Rastgele Anıya Baktı", `${tur}. tur · ${turIc}/${hedef} · ${an.tarih}`, false);
         butonYaz();
-        if (turIc >= hedef) { bekliyor = true; const ta = turAnilari.slice(), tn = tur; setTimeout(() => enCokSor(list, ta, tn, () => gorusSor(tn, hedef, turBitti)), 120 + an.m.length * 140 + 2600); }
+        if (turIc >= hedef) {
+          bekliyor = true; bekleyenTur = { ta: turAnilari.slice(), tn: tur };
+          btn.disabled = true; setTimeout(() => { btn.disabled = false; }, 300 + 120 + an.m.length * 140 + 600);
+        }
       }
       btn.addEventListener("click", () => {
-        if (bekliyor && !s.classList.contains("kapali")) return;
+        if (bekliyor && !s.classList.contains("kapali")) {
+          if (btn.disabled || !bekleyenTur) return;
+          const { ta, tn } = bekleyenTur; bekleyenTur = null; btn.hidden = true;
+          enCokSor(list, ta, tn, () => gorusSor(tn, hedef, turBitti)); return;
+        }
         if (s.classList.contains("kapali")) { turBasla(); hearts(6); return; }
         goster(); if (Math.random() < .3) hearts(5);
       });

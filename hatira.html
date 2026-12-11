@@ -132,6 +132,14 @@
       color: #0d1b3e; background: linear-gradient(135deg, #fce7f3, #dbeafe); padding: 13px 26px; border-radius: 999px; box-shadow: 0 8px 28px rgba(249,168,212,.25); }
     .rnd-btn:active { transform: scale(.97); }
     .rnd-btn[hidden] { display: none; }
+    .ec-box { max-height: 90vh; overflow-y: auto; }
+    .ec-liste { display: grid; gap: 8px; margin-top: 14px; text-align: left; }
+    .ec-kart { display: block; width: 100%; text-align: left; font: inherit; cursor: pointer; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line); background: rgba(5, 11, 29, .55); color: var(--text); transition: all .2s; }
+    .ec-kart b { display: block; font-size: .8rem; color: var(--pink); margin-bottom: 3px; }
+    .ec-kart span { font-size: .84rem; color: var(--soft); line-height: 1.45; }
+    .ec-kart.on { border-color: #f9a8d4; background: rgba(249, 168, 212, .14); box-shadow: 0 0 0 2px rgba(249, 168, 212, .25); }
+    .ec-sec { width: 100%; margin-top: 14px; border-radius: 999px; padding: 12px; font: inherit; font-weight: 600; cursor: pointer; }
+    .ec-sec:disabled { opacity: .45; cursor: default; }
     .rnd-info { color: var(--soft); font-size: .88rem; line-height: 1.55; margin: 8px auto 4px; max-width: 420px; padding: 8px 14px; border-radius: 14px; background: rgba(249, 168, 212, .08); border: 1px solid rgba(249, 168, 212, .18); }
     .rnd-son { display: none; text-align: center; padding: 26px 18px; border-radius: 22px; border: 1px solid var(--line); background: rgba(10, 21, 48, .6); margin-top: 6px; }
     .rnd-son-ic { font-size: 2rem; }
@@ -295,31 +303,43 @@
       s.querySelector(".ch-title").textContent = ch.baslik || "Rastgele bir anımız";
       const body = s.querySelector(".ph-body"), cap = s.querySelector(".rnd-cap"), date = s.querySelector(".ch-date"), btn = s.querySelector(".rnd-btn"),
         info = s.querySelector(".rnd-info"), sonYazi_ = s.querySelector(".rnd-son-yazi");
-      let sira = [], yaziSira = [], hedef = 0, turIc = 0, bekliyor = false;
+      let yaziSira = [], hedef = 0, turIc = 0, bekliyor = false, turAnilari = [], basaDondu = false;
+      const GKEY = isAdmin ? "hatira_gorulen_onizleme" : "hatira_gorulen";
+      let gorulen = new Set();
+      try { (JSON.parse(localStorage.getItem(GKEY) || "[]")).forEach(i => gorulen.add(i)); } catch (e) {}
+      const kaydet = () => { try { localStorage.setItem(GKEY, JSON.stringify([...gorulen])); } catch (e) {} if (db && !isAdmin) db.ref("hatira_gorulen").set([...gorulen]).catch(() => {}); };
+      if (db && !isAdmin) db.ref("hatira_gorulen").once("value").then(sn => { (sn.val() || []).forEach(i => gorulen.add(i)); }).catch(() => {});
+      function siradaki() {
+        let aday = list.map((_, i) => i).filter(i => !gorulen.has(i) && !turAnilari.includes(i));
+        if (!aday.length) { gorulen = new Set(turAnilari); basaDondu = true; aday = list.map((_, i) => i).filter(i => !gorulen.has(i)); }
+        return aday[Math.floor(Math.random() * aday.length)];
+      }
       const karistir = (n) => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
       let son = -1, sonYazi = -1;
       function butonYaz() { btn.textContent = turIc < hedef ? `💌 Başka bir anımızı göster (${turIc}/${hedef})` : ""; btn.hidden = turIc >= hedef; }
       function turBasla() {
-        tur++; turIc = 0; hedef = 3 + Math.floor(Math.random() * 3); bekliyor = false;
+        tur++; turIc = 0; hedef = 4; bekliyor = false; turAnilari = []; basaDondu = false;
         s.classList.remove("kapali");
-        info.textContent = `Her seferinde farklı anılarımız çıkıyor. Bu sefer ${hedef} anı göreceksin; sonra istersen tekrar basıp diğerlerine bakabilirsin.`;
+        info.textContent = `Her seferinde daha önce görmediğin anılarımız çıkıyor. Bu sefer ${hedef} anı göreceksin; sonra istersen tekrar basıp diğerlerine bakabilirsin. Toplam ${list.length} anımız var, hepsi bitince baştan başlar.`;
         logEvent("Anı Turu Başladı", `${tur}. tur · ${hedef} anı`, true, "hatira_sayfasi");
         goster();
       }
       function turBitti() {
         s.classList.add("kapali");
-        const kalan = list.length - (rndGoruldu % list.length || list.length);
-        sonYazi_.textContent = rndGoruldu >= list.length
-          ? `Bu seferlik bu kadar. Toplam ${list.length} anımızın hepsini gördün; istersen tekrar basıp yeniden karışık bakabilirsin.`
-          : `Bu seferlik bu kadar. Şimdiye kadar ${rndGoruldu} anımızı gördün, daha ${kalan} tane var. İstersen tekrar basıp diğerlerine bakabilirsin.`;
+        const kalan = list.length - gorulen.size;
+        sonYazi_.textContent = basaDondu
+          ? `Bu seferlik bu kadar. ${list.length} anımızın hepsini gördün, şimdi baştan başladık 💙 Daha ${kalan} tane var; istersen tekrar basıp diğerlerine bakabilirsin.`
+          : kalan > 0
+            ? `Bu seferlik bu kadar. ${list.length} anımızdan ${gorulen.size} tanesini gördün, daha ${kalan} tane var. İstersen tekrar basıp diğerlerine bakabilirsin.`
+            : `Bu seferlik bu kadar. ${list.length} anımızın hepsini gördün 💙 Tekrar basarsan baştan başlar.`;
         btn.hidden = false; btn.textContent = "💌 Başka anılarımıza bak";
         s.scrollIntoView({ behavior: "smooth", block: "start" });
       }
       function goster() {
         if (!list.length) return;
-        if (!sira.length) { sira = karistir(list.length); if (sira[0] === son && sira.length > 1) sira.push(sira.shift()); }
         if (!yaziSira.length) { yaziSira = karistir(RND_YAZI.length); if (yaziSira[0] === sonYazi && yaziSira.length > 1) yaziSira.push(yaziSira.shift()); }
-        const k = sira.shift(), y = yaziSira.shift(); son = k; sonYazi = y;
+        const k = siradaki(), y = yaziSira.shift(); son = k; sonYazi = y;
+        turAnilari.push(k); gorulen.add(k); kaydet();
         const an = list[k];
         body.classList.add("out"); cap.classList.add("out");
         setTimeout(() => {
@@ -333,7 +353,7 @@
         rndGoruldu++; turIc++;
         logEvent("Rastgele Anıya Baktı", `${tur}. tur · ${turIc}/${hedef} · ${an.tarih}`, false);
         butonYaz();
-        if (turIc >= hedef) { bekliyor = true; setTimeout(() => gorusSor(tur, hedef, turBitti), 120 + an.m.length * 140 + 2600); }
+        if (turIc >= hedef) { bekliyor = true; const ta = turAnilari.slice(), tn = tur; setTimeout(() => enCokSor(list, ta, tn, () => gorusSor(tn, hedef, turBitti)), 120 + an.m.length * 140 + 2600); }
       }
       btn.addEventListener("click", () => {
         if (bekliyor && !s.classList.contains("kapali")) return;
@@ -343,6 +363,35 @@
       s._onIn = () => { turBasla(); };
       observer.observe(s);
       return s;
+    }
+
+    /* "Seni en çok hangisi etkiledi?" — her 4 anıdan sonra, seçmeden geçilmez */
+    function enCokSor(list, idx, turNo, bitince) {
+      const bg = document.createElement("div"); bg.className = "gr-bg";
+      bg.innerHTML = `<div class="gr-box ec-box" role="dialog" aria-label="Seni en çok hangisi etkiledi?">
+        <div class="gr-ic">💗</div><h3>Seni en çok hangisi etkiledi?</h3>
+        <p>Az önce baktığın 4 anımızdan birini seç. Mesela beni en çok etkileyen, senin bana yazdığın doğum günü mesajıydı 💙</p>
+        <div class="ec-liste"></div>
+        <button class="gr-send ec-sec" type="button" disabled>Bunu seçiyorum 💗</button>
+        <div class="gr-ok"></div></div>`;
+      const liste = bg.querySelector(".ec-liste"), btn = bg.querySelector(".ec-sec");
+      let secili = -1;
+      idx.forEach((k, j) => {
+        const an = list[k]; const ozet = an.m.filter(m => m.t.length > 3).slice(0, 3).map(m => (m.k === "s" ? "Sen: " : "Ben: ") + m.t).join(" · ");
+        const b = document.createElement("button"); b.type = "button"; b.className = "ec-kart";
+        const t = document.createElement("b"); t.textContent = (j + 1) + ". anı · " + an.tarih; const o = document.createElement("span"); o.textContent = ozet.length > 110 ? ozet.slice(0, 108) + "…" : ozet;
+        b.append(t, o);
+        b.addEventListener("click", () => { secili = j; liste.querySelectorAll(".ec-kart").forEach((x, i) => x.classList.toggle("on", i === j)); btn.disabled = false; });
+        liste.appendChild(b);
+      });
+      document.body.appendChild(bg); requestAnimationFrame(() => bg.classList.add("open"));
+      btn.addEventListener("click", () => {
+        if (secili < 0) return;
+        const an = list[idx[secili]], ozet = an.m.filter(m => m.t.length > 3).slice(0, 2).map(m => m.t).join(" / ");
+        logEvent("En Çok Etkileyen Anı", `(${turNo}. tur) ${an.tarih} · "${ozet}"`, false, "hikaye_gorus");
+        bg.querySelector(".gr-ok").textContent = "Seçtin 💗"; hearts(8);
+        setTimeout(() => { bg.classList.remove("open"); setTimeout(() => { bg.remove(); bitince(); }, 400); }, 700);
+      });
     }
 
     /* "Senin görüşün ne?" — her turun sonunda; Yolla da Sil de Enes'e gider */

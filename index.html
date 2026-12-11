@@ -2838,7 +2838,7 @@
           try { logEvent("hatira_sayfasi", "Hikaye Onayı " + (i + 1) + "/" + adimlar.length, a.baslik + " → \"" + a.evet + "\" dedi"); } catch (e) {}
           if (i + 1 < adimlar.length) { goster(i + 1); return; }
           try { logEvent("hatira_sayfasi", "Bizim Hikayemiz Onaylandı", "Tüm onayları verip hatıra sayfasını açtı"); } catch (e) {}
-          setTimeout(() => { location.href = (ONIZLEME ? "hatira.html?onizleme&" : "hatira.html?") + "v=202612111955"; }, 250);
+          setTimeout(() => { location.href = (ONIZLEME ? "hatira.html?onizleme&" : "hatira.html?") + "v=202612112001"; }, 250);
         };
         bg.querySelector("[data-h]").onclick = () => {
           try { logEvent("hatira_sayfasi", "Bizim Hikayemiz Ertelendi", (i + 1) + ". onayda \"" + a.hayir + "\" dedi"); } catch (e) {}

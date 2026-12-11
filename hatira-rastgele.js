@@ -261,6 +261,7 @@ window.RASTGELE = [
   ]
  },
  {
+  "h": 1,
   "tarih": "6 Ağustos 2026 · 03:07",
   "m": [
    {
@@ -456,6 +457,136 @@ window.RASTGELE = [
   ]
  },
  {
+  "tarih": "6 Ağustos 2026 · 19:05",
+  "m": [
+   {
+    "k": "s",
+    "t": "{🖤}",
+    "z": "19:05"
+   },
+   {
+    "k": "e",
+    "t": "günaydın",
+    "z": "21:09"
+   },
+   {
+    "k": "e",
+    "t": "niye",
+    "z": "21:09"
+   },
+   {
+    "k": "s",
+    "t": "günaydın",
+    "z": "21:26"
+   },
+   {
+    "k": "s",
+    "t": "napıyosun askm",
+    "z": "21:26"
+   },
+   {
+    "k": "e",
+    "t": "uzaniyom",
+    "z": "21:30"
+   },
+   {
+    "k": "e",
+    "t": "sen",
+    "z": "21:30"
+   },
+   {
+    "k": "s",
+    "t": "yemek sohbet",
+    "z": "21:53"
+   },
+   {
+    "k": "s",
+    "t": "kuzenlerle",
+    "z": "21:54"
+   },
+   {
+    "k": "s",
+    "t": "rakı iciyom.",
+    "z": "21:54"
+   },
+   {
+    "k": "e",
+    "t": "afiyet olsun.",
+    "z": "22:00"
+   },
+   {
+    "k": "s",
+    "t": "tsk ederm.",
+    "z": "22:01"
+   }
+  ]
+ },
+ {
+  "tarih": "7 Ağustos 2026 · 11:09",
+  "m": [
+   {
+    "k": "e",
+    "t": "gunaydin",
+    "z": "11:09"
+   },
+   {
+    "k": "s",
+    "t": "gunaydon",
+    "z": "12:12"
+   },
+   {
+    "k": "e",
+    "t": "uyandn mi",
+    "z": "12:19"
+   },
+   {
+    "k": "s",
+    "t": "evt",
+    "z": "13:00"
+   },
+   {
+    "k": "e",
+    "t": "napiyon",
+    "z": "13:41"
+   },
+   {
+    "k": "s",
+    "t": "yatiyom sen",
+    "z": "13:41"
+   },
+   {
+    "k": "e",
+    "t": "yatiyom ben",
+    "z": "13:42"
+   },
+   {
+    "k": "s",
+    "t": "he",
+    "z": "13:43"
+   },
+   {
+    "k": "s",
+    "t": "iyi",
+    "z": "13:43"
+   },
+   {
+    "k": "s",
+    "t": "yat askmmm",
+    "z": "13:43"
+   },
+   {
+    "k": "e",
+    "t": "çok uyudum ya heralde",
+    "z": "13:43"
+   },
+   {
+    "k": "s",
+    "t": "evtt",
+    "z": "14:00"
+   }
+  ]
+ },
+ {
   "tarih": "8 Ağustos 2026 · 22:13",
   "m": [
    {
@@ -521,13 +652,8 @@ window.RASTGELE = [
   ]
  },
  {
-  "tarih": "9 Ağustos 2026 · 02:00",
+  "tarih": "9 Ağustos 2026 · 02:01",
   "m": [
-   {
-    "k": "e",
-    "t": "sonra tribe sokmayın fln dedi",
-    "z": "02:00"
-   },
    {
     "k": "e",
     "t": "FJSJFJEJSJFJEJSJFJEJ",
@@ -581,6 +707,11 @@ window.RASTGELE = [
    {
     "k": "s",
     "t": "öptm",
+    "z": "02:02"
+   },
+   {
+    "k": "e",
+    "t": "tmm bende",
     "z": "02:02"
    }
   ]
@@ -781,6 +912,7 @@ window.RASTGELE = [
   ]
  },
  {
+  "h": 1,
   "tarih": "10 Ağustos 2026 · 00:00",
   "m": [
    {
@@ -976,6 +1108,7 @@ window.RASTGELE = [
   ]
  },
  {
+  "h": 1,
   "tarih": "10 Ağustos 2026 · 11:50",
   "m": [
    {
@@ -1041,6 +1174,7 @@ window.RASTGELE = [
   ]
  },
  {
+  "h": 1,
   "tarih": "10 Ağustos 2026 · 16:45",
   "m": [
    {
@@ -1171,6 +1305,7 @@ window.RASTGELE = [
   ]
  },
  {
+  "h": 1,
   "tarih": "11 Ağustos 2026 · 02:37",
   "m": [
    {
@@ -1232,136 +1367,6 @@ window.RASTGELE = [
     "k": "e",
     "t": "seviyom",
     "z": "02:47"
-   }
-  ]
- },
- {
-  "tarih": "11 Ağustos 2026 · 05:34",
-  "m": [
-   {
-    "k": "e",
-    "t": "ben girme demedim",
-    "z": "05:34"
-   },
-   {
-    "k": "e",
-    "t": "ki",
-    "z": "05:34"
-   },
-   {
-    "k": "s",
-    "t": "olsun",
-    "z": "05:34"
-   },
-   {
-    "k": "e",
-    "t": "yok gir",
-    "z": "05:35"
-   },
-   {
-    "k": "e",
-    "t": "canın nasıl istiyisa",
-    "z": "05:36"
-   },
-   {
-    "k": "s",
-    "t": "canım girmemek istiyor",
-    "z": "05:36"
-   },
-   {
-    "k": "e",
-    "t": "tmm o zmb sen bilirsin",
-    "z": "05:36"
-   },
-   {
-    "k": "s",
-    "t": "tamam",
-    "z": "05:37"
-   },
-   {
-    "k": "s",
-    "t": "yatalım",
-    "z": "05:37"
-   },
-   {
-    "k": "e",
-    "t": "yatalm",
-    "z": "05:37"
-   },
-   {
-    "k": "s",
-    "t": "iyi geceler",
-    "z": "05:38"
-   },
-   {
-    "k": "e",
-    "t": "iyi geceler {💙}",
-    "z": "05:38"
-   }
-  ]
- },
- {
-  "tarih": "11 Ağustos 2026 · 23:49",
-  "m": [
-   {
-    "k": "e",
-    "t": "ama",
-    "z": "23:49"
-   },
-   {
-    "k": "e",
-    "t": "gel ya",
-    "z": "23:49"
-   },
-   {
-    "k": "s",
-    "t": "kucagına mı",
-    "z": "23:49"
-   },
-   {
-    "k": "e",
-    "t": "evet",
-    "z": "23:50"
-   },
-   {
-    "k": "e",
-    "t": "gece isim var snle",
-    "z": "23:50"
-   },
-   {
-    "k": "e",
-    "t": ".d",
-    "z": "23:50"
-   },
-   {
-    "k": "s",
-    "t": "ne isin varmisssss",
-    "z": "00:02"
-   },
-   {
-    "k": "s",
-    "t": "askimmm senin libidon masallah",
-    "z": "00:02"
-   },
-   {
-    "k": "e",
-    "t": "ya ne libidosu askm",
-    "z": "00:06"
-   },
-   {
-    "k": "e",
-    "t": "kaç gün oldu",
-    "z": "00:06"
-   },
-   {
-    "k": "s",
-    "t": "jcksndosndksndodk",
-    "z": "00:06"
-   },
-   {
-    "k": "s",
-    "t": "askim kiyamammmm",
-    "z": "00:06"
    }
   ]
  },
@@ -1756,6 +1761,72 @@ window.RASTGELE = [
   ]
  },
  {
+  "h": 1,
+  "tarih": "15 Ağustos 2026 · 00:12",
+  "m": [
+   {
+    "k": "s",
+    "t": "eşşek",
+    "z": "00:12"
+   },
+   {
+    "k": "s",
+    "t": "ndn",
+    "z": "00:12"
+   },
+   {
+    "k": "e",
+    "t": "oyle",
+    "z": "00:12"
+   },
+   {
+    "k": "e",
+    "t": "yazasim geldi",
+    "z": "00:12"
+   },
+   {
+    "k": "s",
+    "t": "yerim seni",
+    "z": "00:20"
+   },
+   {
+    "k": "s",
+    "t": "guzel miyim.",
+    "z": "00:20"
+   },
+   {
+    "k": "e",
+    "t": "yesene beni",
+    "z": "00:21"
+   },
+   {
+    "k": "e",
+    "t": "güzelimsin",
+    "z": "00:21"
+   },
+   {
+    "k": "s",
+    "t": "yicemmm",
+    "z": "00:22"
+   },
+   {
+    "k": "s",
+    "t": "askımm",
+    "z": "00:22"
+   },
+   {
+    "k": "s",
+    "t": "güzelin miyimmmm",
+    "z": "00:22"
+   },
+   {
+    "k": "e",
+    "t": "evet yavrum",
+    "z": "00:22"
+   }
+  ]
+ },
+ {
   "tarih": "15 Ağustos 2026 · 16:34",
   "m": [
    {
@@ -1886,6 +1957,7 @@ window.RASTGELE = [
   ]
  },
  {
+  "h": 1,
   "tarih": "16 Ağustos 2026 · 19:56",
   "m": [
    {
@@ -2142,6 +2214,136 @@ window.RASTGELE = [
     "k": "s",
     "t": "mapyoon",
     "z": "00:27"
+   }
+  ]
+ },
+ {
+  "tarih": "17 Ağustos 2026 · 01:00",
+  "m": [
+   {
+    "k": "s",
+    "t": "cnm.",
+    "z": "01:00"
+   },
+   {
+    "k": "e",
+    "t": "askmmm",
+    "z": "01:00"
+   },
+   {
+    "k": "e",
+    "t": "baktircm sana.",
+    "z": "01:00"
+   },
+   {
+    "k": "s",
+    "t": "hmmm",
+    "z": "01:00"
+   },
+   {
+    "k": "s",
+    "t": "ykkkkk",
+    "z": "01:00"
+   },
+   {
+    "k": "e",
+    "t": "yok mu",
+    "z": "01:01"
+   },
+   {
+    "k": "s",
+    "t": "ykkkk",
+    "z": "01:10"
+   },
+   {
+    "k": "s",
+    "t": "askım dogum gununde napsak",
+    "z": "01:10"
+   },
+   {
+    "k": "e",
+    "t": "bn hasta hasta uyim yani",
+    "z": "01:10"
+   },
+   {
+    "k": "e",
+    "t": "bilmm",
+    "z": "01:10"
+   },
+   {
+    "k": "s",
+    "t": "bilcn",
+    "z": "01:10"
+   },
+   {
+    "k": "s",
+    "t": "askm 🥺",
+    "z": "01:11"
+   }
+  ]
+ },
+ {
+  "tarih": "17 Ağustos 2026 · 01:41",
+  "m": [
+   {
+    "k": "s",
+    "t": "bi sey yollicm",
+    "z": "01:41"
+   },
+   {
+    "k": "e",
+    "t": "niye askm",
+    "z": "01:41"
+   },
+   {
+    "k": "s",
+    "t": "dogum gunun",
+    "z": "01:42"
+   },
+   {
+    "k": "e",
+    "t": "ya ne gerek var",
+    "z": "01:44"
+   },
+   {
+    "k": "e",
+    "t": "yavrum",
+    "z": "01:44"
+   },
+   {
+    "k": "s",
+    "t": "askm dogum gunun",
+    "z": "01:52"
+   },
+   {
+    "k": "e",
+    "t": "ee",
+    "z": "01:55"
+   },
+   {
+    "k": "s",
+    "t": "ne ee",
+    "z": "02:04"
+   },
+   {
+    "k": "e",
+    "t": "slm",
+    "z": "02:11"
+   },
+   {
+    "k": "s",
+    "t": "dlm",
+    "z": "02:13"
+   },
+   {
+    "k": "s",
+    "t": "slm",
+    "z": "02:13"
+   },
+   {
+    "k": "e",
+    "t": "napıyon",
+    "z": "02:13"
    }
   ]
  },
@@ -2471,6 +2673,7 @@ window.RASTGELE = [
   ]
  },
  {
+  "h": 1,
   "tarih": "18 Ağustos 2026 · 03:21",
   "m": [
    {
@@ -2536,6 +2739,203 @@ window.RASTGELE = [
   ]
  },
  {
+  "tarih": "18 Ağustos 2026 · 13:43",
+  "m": [
+   {
+    "k": "e",
+    "t": "ndn",
+    "z": "13:43"
+   },
+   {
+    "k": "s",
+    "t": "anlattm ya askm",
+    "z": "13:43"
+   },
+   {
+    "k": "e",
+    "t": "dışarı çıkcn ondan mı",
+    "z": "13:43"
+   },
+   {
+    "k": "s",
+    "t": "evt",
+    "z": "13:43"
+   },
+   {
+    "k": "e",
+    "t": "heee",
+    "z": "13:43"
+   },
+   {
+    "k": "e",
+    "t": "gir yavrum",
+    "z": "13:43"
+   },
+   {
+    "k": "s",
+    "t": "üseniyom",
+    "z": "13:43"
+   },
+   {
+    "k": "e",
+    "t": "akşam ne zmn gelcen",
+    "z": "13:43"
+   },
+   {
+    "k": "e",
+    "t": "gir gir",
+    "z": "13:44"
+   },
+   {
+    "k": "e",
+    "t": "12",
+    "z": "13:45"
+   },
+   {
+    "k": "e",
+    "t": "topla bari",
+    "z": "13:46"
+   },
+   {
+    "k": "e",
+    "t": "direkt giy {💙}",
+    "z": "13:48"
+   }
+  ]
+ },
+ {
+  "tarih": "19 Ağustos 2026 · 01:35",
+  "m": [
+   {
+    "k": "s",
+    "t": "askmm",
+    "z": "01:35"
+   },
+   {
+    "k": "s",
+    "t": "nasill",
+    "z": "01:35"
+   },
+   {
+    "k": "e",
+    "t": "ne nasil",
+    "z": "01:35"
+   },
+   {
+    "k": "s",
+    "t": "her seye nasil",
+    "z": "01:35"
+   },
+   {
+    "k": "e",
+    "t": "her seyin",
+    "z": "01:35"
+   },
+   {
+    "k": "e",
+    "t": "iste",
+    "z": "01:35"
+   },
+   {
+    "k": "s",
+    "t": "memis",
+    "z": "01:48"
+   },
+   {
+    "k": "s",
+    "t": "heh",
+    "z": "01:48"
+   },
+   {
+    "k": "s",
+    "t": "geldi",
+    "z": "01:48"
+   },
+   {
+    "k": "e",
+    "t": "hos geldinn",
+    "z": "01:48"
+   },
+   {
+    "k": "e",
+    "t": "bebegim",
+    "z": "01:48"
+   },
+   {
+    "k": "s",
+    "t": "askımmm",
+    "z": "01:50"
+   }
+  ]
+ },
+ {
+  "h": 1,
+  "tarih": "19 Ağustos 2026 · 02:21",
+  "m": [
+   {
+    "k": "e",
+    "t": "video gelmez mi peki",
+    "z": "02:21"
+   },
+   {
+    "k": "s",
+    "t": "ne istermis benim askm",
+    "z": "02:22"
+   },
+   {
+    "k": "e",
+    "t": "video.",
+    "z": "02:22"
+   },
+   {
+    "k": "s",
+    "t": "ne ama",
+    "z": "02:23"
+   },
+   {
+    "k": "e",
+    "t": "askm",
+    "z": "02:23"
+   },
+   {
+    "k": "e",
+    "t": "memis",
+    "z": "02:23"
+   },
+   {
+    "k": "e",
+    "t": "alt dudak",
+    "z": "02:23"
+   },
+   {
+    "k": "e",
+    "t": "sonraaaa ağzınla biseyler.",
+    "z": "02:24"
+   },
+   {
+    "k": "s",
+    "t": "ndksndksndksmdkendkld",
+    "z": "02:24"
+   },
+   {
+    "k": "s",
+    "t": "bu olmz",
+    "z": "02:24"
+   },
+   {
+    "k": "e",
+    "t": "ndn",
+    "z": "02:24"
+   },
+   {
+    "k": "s",
+    "t": "askm cok su an regl oncesi",
+    "z": "02:25"
+   }
+  ]
+ },
+ {
+  "h": 1,
   "tarih": "19 Ağustos 2026 · 03:26",
   "m": [
    {
@@ -2597,6 +2997,71 @@ window.RASTGELE = [
     "k": "e",
     "t": "bişey olmaz dimi bitanem",
     "z": "03:31"
+   }
+  ]
+ },
+ {
+  "tarih": "19 Ağustos 2026 · 09:17",
+  "m": [
+   {
+    "k": "e",
+    "t": "uyumusim ya",
+    "z": "09:17"
+   },
+   {
+    "k": "e",
+    "t": "eczanedeyim",
+    "z": "09:17"
+   },
+   {
+    "k": "e",
+    "t": "gunoo",
+    "z": "09:17"
+   },
+   {
+    "k": "e",
+    "t": "cacanin st silinmiş bu arada",
+    "z": "09:17"
+   },
+   {
+    "k": "s",
+    "t": "gubaydın",
+    "z": "11:13"
+   },
+   {
+    "k": "s",
+    "t": "askıme",
+    "z": "11:13"
+   },
+   {
+    "k": "e",
+    "t": "günaydınn",
+    "z": "11:13"
+   },
+   {
+    "k": "s",
+    "t": "cok uykum var",
+    "z": "11:15"
+   },
+   {
+    "k": "e",
+    "t": "uyuu",
+    "z": "11:15"
+   },
+   {
+    "k": "e",
+    "t": "yavrum",
+    "z": "11:15"
+   },
+   {
+    "k": "s",
+    "t": "uyom",
+    "z": "11:16"
+   },
+   {
+    "k": "s",
+    "t": "bb",
+    "z": "11:16"
    }
   ]
  },
@@ -3446,6 +3911,71 @@ window.RASTGELE = [
   ]
  },
  {
+  "tarih": "21 Ağustos 2026 · 17:45",
+  "m": [
+   {
+    "k": "e",
+    "t": "heee",
+    "z": "17:45"
+   },
+   {
+    "k": "e",
+    "t": "selam",
+    "z": "17:46"
+   },
+   {
+    "k": "s",
+    "t": "nbr",
+    "z": "17:46"
+   },
+   {
+    "k": "e",
+    "t": "iyi",
+    "z": "17:49"
+   },
+   {
+    "k": "e",
+    "t": "yavrum",
+    "z": "17:50"
+   },
+   {
+    "k": "e",
+    "t": "sen",
+    "z": "17:50"
+   },
+   {
+    "k": "s",
+    "t": "iyii",
+    "z": "18:02"
+   },
+   {
+    "k": "s",
+    "t": "susadım ya of",
+    "z": "18:02"
+   },
+   {
+    "k": "e",
+    "t": "ic",
+    "z": "18:02"
+   },
+   {
+    "k": "e",
+    "t": "askim",
+    "z": "18:02"
+   },
+   {
+    "k": "s",
+    "t": "ictim askimmm",
+    "z": "18:04"
+   },
+   {
+    "k": "e",
+    "t": "e napiyon",
+    "z": "18:05"
+   }
+  ]
+ },
+ {
   "tarih": "22 Ağustos 2026 · 00:25",
   "m": [
    {
@@ -3641,6 +4171,7 @@ window.RASTGELE = [
   ]
  },
  {
+  "h": 1,
   "tarih": "22 Ağustos 2026 · 04:37",
   "m": [
    {
@@ -4161,67 +4692,67 @@ window.RASTGELE = [
   ]
  },
  {
-  "tarih": "23 Ağustos 2026 · 21:04",
+  "tarih": "23 Ağustos 2026 · 21:53",
   "m": [
    {
     "k": "e",
-    "t": "ehshshejwjxjfjedjfjej",
-    "z": "21:04"
-   },
-   {
-    "k": "s",
-    "t": "askm cok garip",
-    "z": "21:04"
-   },
-   {
-    "k": "s",
-    "t": "benim gözümle gezmen lazım",
-    "z": "21:04"
+    "t": "askm eczaneyi diyom",
+    "z": "21:53"
    },
    {
     "k": "e",
-    "t": "yok ya",
-    "z": "21:04"
+    "t": "çanakkale değil",
+    "z": "21:53"
+   },
+   {
+    "k": "e",
+    "t": "git ilaç al gel",
+    "z": "21:53"
+   },
+   {
+    "k": "s",
+    "t": "hee",
+    "z": "21:54"
+   },
+   {
+    "k": "s",
+    "t": "askm uzaktır ya",
+    "z": "21:54"
+   },
+   {
+    "k": "e",
+    "t": "baktın mı",
+    "z": "21:55"
+   },
+   {
+    "k": "s",
+    "t": "uzaklarmıs",
+    "z": "21:57"
+   },
+   {
+    "k": "s",
+    "t": ":(",
+    "z": "21:57"
+   },
+   {
+    "k": "e",
+    "t": "çok mu",
+    "z": "21:58"
+   },
+   {
+    "k": "s",
+    "t": "çok",
+    "z": "22:06"
+   },
+   {
+    "k": "e",
+    "t": "ee napcan",
+    "z": "22:07"
    },
    {
     "k": "e",
     "t": "askm",
-    "z": "21:04"
-   },
-   {
-    "k": "s",
-    "t": "ilginc geldi cok",
-    "z": "21:04"
-   },
-   {
-    "k": "e",
-    "t": "oturarak yuriyim",
-    "z": "21:04"
-   },
-   {
-    "k": "s",
-    "t": "kapıya elin değiyo mu",
-    "z": "21:04"
-   },
-   {
-    "k": "s",
-    "t": "en üstüne",
-    "z": "21:04"
-   },
-   {
-    "k": "e",
-    "t": "DJSJCJEJXJDJEJDJFJEJD",
-    "z": "21:05"
-   },
-   {
-    "k": "e",
-    "t": "askm",
-    "z": "21:05"
-   },
-   {
-    "k": "s",
-    "t": "neye gülüyon",
-    "z": "21:05"
+    "z": "22:07"
    }
   ]
  },
@@ -4421,6 +4952,72 @@ window.RASTGELE = [
   ]
  },
  {
+  "tarih": "25 Ağustos 2026 · 01:13",
+  "m": [
+   {
+    "k": "s",
+    "t": "evt askm",
+    "z": "01:13"
+   },
+   {
+    "k": "s",
+    "t": "uyumasını bekliyom",
+    "z": "01:13"
+   },
+   {
+    "k": "s",
+    "t": "ofaya gecicem",
+    "z": "01:13"
+   },
+   {
+    "k": "e",
+    "t": "ohaaa",
+    "z": "01:13"
+   },
+   {
+    "k": "s",
+    "t": "mlsf",
+    "z": "01:14"
+   },
+   {
+    "k": "s",
+    "t": "sana abonelik hediye edim mi",
+    "z": "01:14"
+   },
+   {
+    "k": "s",
+    "t": "bizim paslaşma",
+    "z": "01:14"
+   },
+   {
+    "k": "e",
+    "t": "gerek yok gibi",
+    "z": "01:15"
+   },
+   {
+    "k": "e",
+    "t": "askm",
+    "z": "01:15"
+   },
+   {
+    "k": "s",
+    "t": "tm.",
+    "z": "01:15"
+   },
+   {
+    "k": "s",
+    "t": "askımm",
+    "z": "01:15"
+   },
+   {
+    "k": "e",
+    "t": "ya",
+    "z": "01:15"
+   }
+  ]
+ },
+ {
+  "h": 1,
   "tarih": "25 Ağustos 2026 · 01:45",
   "m": [
    {
@@ -4486,98 +5083,8 @@ window.RASTGELE = [
   ]
  },
  {
-  "tarih": "25 Ağustos 2026 · 02:51",
+  "tarih": "25 Ağustos 2026 · 03:29",
   "m": [
-   {
-    "k": "e",
-    "t": "evet",
-    "z": "02:51"
-   },
-   {
-    "k": "s",
-    "t": "rahatca sokarsn",
-    "z": "02:51"
-   },
-   {
-    "k": "e",
-    "t": "sokarim aşkım",
-    "z": "02:52"
-   },
-   {
-    "k": "e",
-    "t": "aynı anda bide yiyisiriz",
-    "z": "02:52"
-   },
-   {
-    "k": "s",
-    "t": "askmmmm",
-    "z": "02:52"
-   },
-   {
-    "k": "s",
-    "t": "nasıl odaklancam ona sen icimdeyken",
-    "z": "02:52"
-   },
-   {
-    "k": "e",
-    "t": "ben yapicam",
-    "z": "02:52"
-   },
-   {
-    "k": "e",
-    "t": "sen de yapmış olcan",
-    "z": "02:52"
-   },
-   {
-    "k": "e",
-    "t": "kucağımda içindeyken hepsi",
-    "z": "02:53"
-   },
-   {
-    "k": "e",
-    "t": "girer",
-    "z": "02:53"
-   },
-   {
-    "k": "e",
-    "t": "ama",
-    "z": "02:53"
-   },
-   {
-    "k": "s",
-    "t": "askmm",
-    "z": "02:53"
-   }
-  ]
- },
- {
-  "tarih": "25 Ağustos 2026 · 03:28",
-  "m": [
-   {
-    "k": "e",
-    "t": "yavrumm",
-    "z": "03:28"
-   },
-   {
-    "k": "s",
-    "t": "askimmmmm",
-    "z": "03:29"
-   },
-   {
-    "k": "s",
-    "t": "hayal edebilşyo musun artık",
-    "z": "03:29"
-   },
-   {
-    "k": "s",
-    "t": "düsünsene bi",
-    "z": "03:29"
-   },
-   {
-    "k": "s",
-    "t": "inlediğimi",
-    "z": "03:29"
-   },
    {
     "k": "e",
     "t": "düşünebiliyom askm çok az",
@@ -4612,6 +5119,31 @@ window.RASTGELE = [
     "k": "e",
     "t": "evttt",
     "z": "03:31"
+   },
+   {
+    "k": "e",
+    "t": "uyudun mu",
+    "z": "03:40"
+   },
+   {
+    "k": "s",
+    "t": "askm inf gitti",
+    "z": "03:40"
+   },
+   {
+    "k": "s",
+    "t": "msksndksndkwmd",
+    "z": "03:40"
+   },
+   {
+    "k": "e",
+    "t": "aynı anda",
+    "z": "03:40"
+   },
+   {
+    "k": "s",
+    "t": "ayak atiyorm ama baska stmam doya doya bak",
+    "z": "03:40"
    }
   ]
  },
@@ -4681,6 +5213,7 @@ window.RASTGELE = [
   ]
  },
  {
+  "h": 1,
   "tarih": "26 Ağustos 2026 · 00:30",
   "m": [
    {
@@ -4876,18 +5409,73 @@ window.RASTGELE = [
   ]
  },
  {
-  "tarih": "27 Ağustos 2026 · 03:14",
+  "tarih": "27 Ağustos 2026 · 02:13",
   "m": [
    {
     "k": "e",
-    "t": "evt",
-    "z": "03:14"
+    "t": "verir ya",
+    "z": "02:13"
+   },
+   {
+    "k": "s",
+    "t": "verse*",
+    "z": "02:13"
    },
    {
     "k": "e",
-    "t": "o vücuduna",
-    "z": "03:15"
+    "t": "crop gitmez ama",
+    "z": "02:13"
    },
+   {
+    "k": "s",
+    "t": "of yyyaaa",
+    "z": "02:13"
+   },
+   {
+    "k": "e",
+    "t": "noldu",
+    "z": "02:13"
+   },
+   {
+    "k": "e",
+    "t": "canım sıkıldı ya",
+    "z": "02:14"
+   },
+   {
+    "k": "s",
+    "t": "bnm de karnım ağrıyo",
+    "z": "02:14"
+   },
+   {
+    "k": "e",
+    "t": "niye",
+    "z": "02:15"
+   },
+   {
+    "k": "s",
+    "t": "regl olcm",
+    "z": "02:16"
+   },
+   {
+    "k": "e",
+    "t": "hmm",
+    "z": "02:17"
+   },
+   {
+    "k": "s",
+    "t": "ebet 🥺",
+    "z": "02:18"
+   },
+   {
+    "k": "e",
+    "t": "askm",
+    "z": "02:24"
+   }
+  ]
+ },
+ {
+  "tarih": "27 Ağustos 2026 · 03:15",
+  "m": [
    {
     "k": "e",
     "t": "nasıl dayanım.",
@@ -4936,6 +5524,16 @@ window.RASTGELE = [
    {
     "k": "s",
     "t": "ben nasıldayancsm",
+    "z": "03:27"
+   },
+   {
+    "k": "s",
+    "t": "sana",
+    "z": "03:27"
+   },
+   {
+    "k": "s",
+    "t": "asksım",
     "z": "03:27"
    }
   ]
@@ -5002,6 +5600,71 @@ window.RASTGELE = [
     "k": "s",
     "t": "bosvr",
     "z": "01:29"
+   }
+  ]
+ },
+ {
+  "tarih": "28 Ağustos 2026 · 02:02",
+  "m": [
+   {
+    "k": "s",
+    "t": "yyyaaa of",
+    "z": "02:02"
+   },
+   {
+    "k": "s",
+    "t": "ama askm yaaa",
+    "z": "02:02"
+   },
+   {
+    "k": "e",
+    "t": "ama bn opucuk yağmuruna tutcm",
+    "z": "02:02"
+   },
+   {
+    "k": "s",
+    "t": "ya",
+    "z": "02:02"
+   },
+   {
+    "k": "s",
+    "t": "bn de",
+    "z": "02:02"
+   },
+   {
+    "k": "s",
+    "t": "of",
+    "z": "02:02"
+   },
+   {
+    "k": "e",
+    "t": "tmm askm ya",
+    "z": "02:03"
+   },
+   {
+    "k": "e",
+    "t": "yeme bnde ama",
+    "z": "02:03"
+   },
+   {
+    "k": "s",
+    "t": "tm olr",
+    "z": "02:04"
+   },
+   {
+    "k": "s",
+    "t": "sn bni ye",
+    "z": "02:04"
+   },
+   {
+    "k": "e",
+    "t": "anlqstkkk",
+    "z": "02:04"
+   },
+   {
+    "k": "s",
+    "t": "askmm",
+    "z": "02:11"
    }
   ]
  },
@@ -5201,33 +5864,8 @@ window.RASTGELE = [
   ]
  },
  {
-  "tarih": "29 Ağustos 2026 · 01:39",
+  "tarih": "29 Ağustos 2026 · 01:40",
   "m": [
-   {
-    "k": "s",
-    "t": "yorgunluktan",
-    "z": "01:39"
-   },
-   {
-    "k": "e",
-    "t": "niye ki",
-    "z": "01:40"
-   },
-   {
-    "k": "e",
-    "t": "hemen uykus o zmb",
-    "z": "01:40"
-   },
-   {
-    "k": "s",
-    "t": "askm",
-    "z": "01:40"
-   },
-   {
-    "k": "s",
-    "t": "büyük memen olmadan ve sütyen kullanmadan anlayamazsın",
-    "z": "01:40"
-   },
    {
     "k": "s",
     "t": "seni köpek gibi özledm",
@@ -5262,6 +5900,31 @@ window.RASTGELE = [
     "k": "e",
     "t": "özledim tabiiikiiii",
     "z": "01:45"
+   },
+   {
+    "k": "e",
+    "t": "sırtımda taşırım.",
+    "z": "01:45"
+   },
+   {
+    "k": "s",
+    "t": "uyyuyakskcakö",
+    "z": "01:48"
+   },
+   {
+    "k": "e",
+    "t": "uyu yavrum bitanem aşkım",
+    "z": "01:48"
+   },
+   {
+    "k": "s",
+    "t": "seni cok sevşyoeum",
+    "z": "01:49"
+   },
+   {
+    "k": "s",
+    "t": "sen de uyu",
+    "z": "01:49"
    }
   ]
  },
@@ -5461,6 +6124,7 @@ window.RASTGELE = [
   ]
  },
  {
+  "h": 1,
   "tarih": "30 Ağustos 2026 · 01:39",
   "m": [
    {
@@ -5526,132 +6190,132 @@ window.RASTGELE = [
   ]
  },
  {
-  "tarih": "30 Ağustos 2026 · 02:17",
+  "tarih": "30 Ağustos 2026 · 02:35",
   "m": [
    {
     "k": "e",
-    "t": "memislerini",
-    "z": "02:17"
-   },
-   {
-    "k": "e",
-    "t": "emerim",
-    "z": "02:17"
-   },
-   {
-    "k": "s",
-    "t": "emersnn",
-    "z": "02:17"
-   },
-   {
-    "k": "s",
-    "t": "askmmm",
-    "z": "02:17"
-   },
-   {
-    "k": "s",
-    "t": "of",
-    "z": "02:17"
-   },
-   {
-    "k": "s",
-    "t": "düsüncesi bile sırılsıklam yapıyo beni",
-    "z": "02:17"
-   },
-   {
-    "k": "e",
-    "t": "boğarsin askm",
-    "z": "02:18"
-   },
-   {
-    "k": "e",
-    "t": "memislerle",
-    "z": "02:18"
-   },
-   {
-    "k": "s",
-    "t": "nefes aldırmam ki",
-    "z": "02:18"
-   },
-   {
-    "k": "e",
-    "t": "aldırma",
-    "z": "02:18"
-   },
-   {
-    "k": "e",
-    "t": "nefessiz bırak",
-    "z": "02:18"
-   },
-   {
-    "k": "s",
-    "t": "askım",
-    "z": "02:18"
-   }
-  ]
- },
- {
-  "tarih": "30 Ağustos 2026 · 02:49",
-  "m": [
-   {
-    "k": "s",
-    "t": "askmmm",
-    "z": "02:49"
-   },
-   {
-    "k": "e",
-    "t": "askimmm",
-    "z": "02:50"
-   },
-   {
-    "k": "e",
-    "t": "keşke bunları hep isteyebilsem",
-    "z": "02:51"
+    "t": "askmm kaydettiklerini atsanaa",
+    "z": "02:35"
    },
    {
     "k": "s",
     "t": "askmm",
-    "z": "02:51"
+    "z": "02:36"
    },
    {
     "k": "s",
-    "t": "hep mii",
-    "z": "02:51"
-   },
-   {
-    "k": "e",
-    "t": "evtt",
-    "z": "02:51"
-   },
-   {
-    "k": "e",
-    "t": "bazen o kdr çok istiyorum ki",
-    "z": "02:51"
-   },
-   {
-    "k": "e",
-    "t": "ama soylemiyom",
-    "z": "02:52"
+    "t": "dur",
+    "z": "02:36"
    },
    {
     "k": "s",
-    "t": "harbiden mi",
-    "z": "02:52"
-   },
-   {
-    "k": "s",
-    "t": "ndksndkwndksn",
-    "z": "02:52"
+    "t": "hangilerini",
+    "z": "02:36"
    },
    {
     "k": "e",
-    "t": "evet",
-    "z": "02:52"
+    "t": "son attiklarinii",
+    "z": "02:36"
+   },
+   {
+    "k": "e",
+    "t": "bide memis",
+    "z": "02:36"
+   },
+   {
+    "k": "e",
+    "t": "he bide galerinde unuttuğun bişey vardı ya",
+    "z": "02:37"
    },
    {
     "k": "s",
-    "t": "ne zamanlar istiyosun mesela",
-    "z": "02:52"
+    "t": "ayak mi",
+    "z": "02:37"
+   },
+   {
+    "k": "e",
+    "t": "evt",
+    "z": "02:37"
+   },
+   {
+    "k": "e",
+    "t": "askm bununla da susturabilirsin beni",
+    "z": "02:38"
+   },
+   {
+    "k": "e",
+    "t": "ya",
+    "z": "02:39"
+   },
+   {
+    "k": "e",
+    "t": "ikincisi acilmadsn",
+    "z": "02:39"
+   }
+  ]
+ },
+ {
+  "tarih": "30 Ağustos 2026 · 17:53",
+  "m": [
+   {
+    "k": "s",
+    "t": "dur",
+    "z": "17:53"
+   },
+   {
+    "k": "e",
+    "t": "mal ya",
+    "z": "17:53"
+   },
+   {
+    "k": "s",
+    "t": "of",
+    "z": "17:54"
+   },
+   {
+    "k": "s",
+    "t": "karnım",
+    "z": "17:54"
+   },
+   {
+    "k": "e",
+    "t": "hiç ilaç yok mu orda",
+    "z": "17:55"
+   },
+   {
+    "k": "e",
+    "t": "belki evde vardır",
+    "z": "17:55"
+   },
+   {
+    "k": "s",
+    "t": "hic yok",
+    "z": "17:55"
+   },
+   {
+    "k": "s",
+    "t": "🥺",
+    "z": "17:55"
+   },
+   {
+    "k": "e",
+    "t": "askımmmmmm",
+    "z": "17:56"
+   },
+   {
+    "k": "e",
+    "t": "napcn",
+    "z": "17:56"
+   },
+   {
+    "k": "e",
+    "t": "masaj yapardım askıma",
+    "z": "17:56"
+   },
+   {
+    "k": "e",
+    "t": "ben",
+    "z": "17:56"
    }
   ]
  },
@@ -5782,6 +6446,71 @@ window.RASTGELE = [
     "k": "e",
     "t": "köfte ekmek aldm geldim",
     "z": "01:03"
+   }
+  ]
+ },
+ {
+  "tarih": "31 Ağustos 2026 · 01:51",
+  "m": [
+   {
+    "k": "e",
+    "t": "evt",
+    "z": "01:51"
+   },
+   {
+    "k": "s",
+    "t": "askimmmto",
+    "z": "01:53"
+   },
+   {
+    "k": "e",
+    "t": "efndm",
+    "z": "01:54"
+   },
+   {
+    "k": "s",
+    "t": "nbr",
+    "z": "01:59"
+   },
+   {
+    "k": "e",
+    "t": "iyi gibi",
+    "z": "02:09"
+   },
+   {
+    "k": "e",
+    "t": "sen",
+    "z": "02:09"
+   },
+   {
+    "k": "s",
+    "t": "niye giib",
+    "z": "02:14"
+   },
+   {
+    "k": "e",
+    "t": "askm",
+    "z": "02:25"
+   },
+   {
+    "k": "e",
+    "t": "bilmem",
+    "z": "02:25"
+   },
+   {
+    "k": "s",
+    "t": "nedn",
+    "z": "02:26"
+   },
+   {
+    "k": "e",
+    "t": "öp iyiolim",
+    "z": "02:26"
+   },
+   {
+    "k": "s",
+    "t": "öpeyim bebegimmmm",
+    "z": "02:27"
    }
   ]
  },
@@ -5981,6 +6710,72 @@ window.RASTGELE = [
   ]
  },
  {
+  "tarih": "1 Eylül 2026 · 01:52",
+  "m": [
+   {
+    "k": "e",
+    "t": "nasıl",
+    "z": "01:52"
+   },
+   {
+    "k": "e",
+    "t": "uyuu",
+    "z": "01:52"
+   },
+   {
+    "k": "s",
+    "t": "askm",
+    "z": "01:56"
+   },
+   {
+    "k": "s",
+    "t": "uyuyalım mı",
+    "z": "01:56"
+   },
+   {
+    "k": "e",
+    "t": "uyuyalim",
+    "z": "01:56"
+   },
+   {
+    "k": "s",
+    "t": "hyusmum",
+    "z": "02:00"
+   },
+   {
+    "k": "s",
+    "t": "ki",
+    "z": "02:00"
+   },
+   {
+    "k": "s",
+    "t": "adkeım",
+    "z": "02:00"
+   },
+   {
+    "k": "e",
+    "t": "hadi",
+    "z": "02:01"
+   },
+   {
+    "k": "e",
+    "t": "uykus",
+    "z": "02:01"
+   },
+   {
+    "k": "e",
+    "t": "iyi gecelerrr",
+    "z": "02:01"
+   },
+   {
+    "k": "s",
+    "t": "iyi gecelwme askımmmm",
+    "z": "02:02"
+   }
+  ]
+ },
+ {
+  "h": 1,
   "tarih": "1 Eylül 2026 · 15:22",
   "m": [
    {
@@ -6042,6 +6837,201 @@ window.RASTGELE = [
     "k": "s",
     "t": "askm",
     "z": "15:36"
+   }
+  ]
+ },
+ {
+  "tarih": "2 Eylül 2026 · 02:14",
+  "m": [
+   {
+    "k": "s",
+    "t": "anlatsana",
+    "z": "02:14"
+   },
+   {
+    "k": "e",
+    "t": "askm",
+    "z": "02:14"
+   },
+   {
+    "k": "e",
+    "t": "surtucem önce",
+    "z": "02:14"
+   },
+   {
+    "k": "e",
+    "t": "etrafına",
+    "z": "02:14"
+   },
+   {
+    "k": "e",
+    "t": "kafasını gezdricem",
+    "z": "02:14"
+   },
+   {
+    "k": "s",
+    "t": "offff",
+    "z": "02:14"
+   },
+   {
+    "k": "s",
+    "t": "askmm",
+    "z": "02:14"
+   },
+   {
+    "k": "e",
+    "t": "sonra yavaş yavaş",
+    "z": "02:15"
+   },
+   {
+    "k": "e",
+    "t": "gircm",
+    "z": "02:15"
+   },
+   {
+    "k": "e",
+    "t": "ama bı anda hizlancak",
+    "z": "02:15"
+   },
+   {
+    "k": "e",
+    "t": "m",
+    "z": "02:15"
+   },
+   {
+    "k": "s",
+    "t": "askm",
+    "z": "02:15"
+   }
+  ]
+ },
+ {
+  "tarih": "2 Eylül 2026 · 03:31",
+  "m": [
+   {
+    "k": "e",
+    "t": "askm",
+    "z": "03:31"
+   },
+   {
+    "k": "e",
+    "t": "gitmedin mi",
+    "z": "03:31"
+   },
+   {
+    "k": "s",
+    "t": "gidiyim mi",
+    "z": "03:32"
+   },
+   {
+    "k": "e",
+    "t": "git git",
+    "z": "03:32"
+   },
+   {
+    "k": "s",
+    "t": "hm",
+    "z": "03:32"
+   },
+   {
+    "k": "e",
+    "t": "bı video daha",
+    "z": "03:32"
+   },
+   {
+    "k": "e",
+    "t": "ama sende.",
+    "z": "03:32"
+   },
+   {
+    "k": "s",
+    "t": "askm bnm öyle bi",
+    "z": "03:32"
+   },
+   {
+    "k": "s",
+    "t": "ortamım yok",
+    "z": "03:32"
+   },
+   {
+    "k": "e",
+    "t": "askm tuvalete gitsene artj",
+    "z": "03:33"
+   },
+   {
+    "k": "e",
+    "t": "yas",
+    "z": "03:33"
+   },
+   {
+    "k": "e",
+    "t": "yaa",
+    "z": "03:33"
+   }
+  ]
+ },
+ {
+  "tarih": "2 Eylül 2026 · 04:06",
+  "m": [
+   {
+    "k": "e",
+    "t": "basliom",
+    "z": "04:06"
+   },
+   {
+    "k": "e",
+    "t": "askm gotun",
+    "z": "04:18"
+   },
+   {
+    "k": "e",
+    "t": "bundan daha çok istiom",
+    "z": "04:18"
+   },
+   {
+    "k": "s",
+    "t": "emredersn",
+    "z": "04:18"
+   },
+   {
+    "k": "e",
+    "t": "neee",
+    "z": "04:20"
+   },
+   {
+    "k": "s",
+    "t": "askm",
+    "z": "04:20"
+   },
+   {
+    "k": "s",
+    "t": "10 dkdır yoksn",
+    "z": "04:20"
+   },
+   {
+    "k": "e",
+    "t": "rahatladm geldm",
+    "z": "04:20"
+   },
+   {
+    "k": "s",
+    "t": "nasıldı",
+    "z": "04:20"
+   },
+   {
+    "k": "e",
+    "t": "mükemmel",
+    "z": "04:21"
+   },
+   {
+    "k": "e",
+    "t": "senin?",
+    "z": "04:21"
+   },
+   {
+    "k": "s",
+    "t": "askmmmmmm",
+    "z": "04:21"
    }
   ]
  },
@@ -6176,6 +7166,7 @@ window.RASTGELE = [
   ]
  },
  {
+  "h": 1,
   "tarih": "3 Eylül 2026 · 00:21",
   "m": [
    {
@@ -6241,6 +7232,7 @@ window.RASTGELE = [
   ]
  },
  {
+  "h": 1,
   "tarih": "3 Eylül 2026 · 01:05",
   "m": [
    {
@@ -6631,98 +7623,8 @@ window.RASTGELE = [
   ]
  },
  {
-  "tarih": "3 Eylül 2026 · 23:29",
+  "tarih": "4 Eylül 2026 · 02:49",
   "m": [
-   {
-    "k": "s",
-    "t": "kucak boy",
-    "z": "23:29"
-   },
-   {
-    "k": "e",
-    "t": "evt",
-    "z": "23:29"
-   },
-   {
-    "k": "e",
-    "t": "alcm",
-    "z": "23:29"
-   },
-   {
-    "k": "e",
-    "t": "indirmicem",
-    "z": "23:29"
-   },
-   {
-    "k": "e",
-    "t": "askm biz buluştuk diyelim ben dışarda",
-    "z": "23:29"
-   },
-   {
-    "k": "e",
-    "t": "rahat durmam",
-    "z": "23:29"
-   },
-   {
-    "k": "e",
-    "t": "fjskxkekwkxkekwkzk",
-    "z": "23:29"
-   },
-   {
-    "k": "s",
-    "t": "napcan bna",
-    "z": "23:30"
-   },
-   {
-    "k": "e",
-    "t": "askm ne bilim",
-    "z": "23:31"
-   },
-   {
-    "k": "e",
-    "t": "sürekli dokunmak isterim",
-    "z": "23:31"
-   },
-   {
-    "k": "s",
-    "t": "yiğit abi ben ve sema teyze film izlicez ckskndskdnsk",
-    "z": "23:31"
-   },
-   {
-    "k": "s",
-    "t": "dokun askmmm",
-    "z": "23:31"
-   }
-  ]
- },
- {
-  "tarih": "4 Eylül 2026 · 02:48",
-  "m": [
-   {
-    "k": "e",
-    "t": "sadece enerji",
-    "z": "02:48"
-   },
-   {
-    "k": "e",
-    "t": "var",
-    "z": "02:48"
-   },
-   {
-    "k": "s",
-    "t": "kalk ayaga hopla zıpla",
-    "z": "02:48"
-   },
-   {
-    "k": "s",
-    "t": "nfkenfkemfkenfkem",
-    "z": "02:48"
-   },
-   {
-    "k": "s",
-    "t": "spora gitmiyon diye yorulmuyo vücudun",
-    "z": "02:49"
-   },
    {
     "k": "e",
     "t": "he aynn",
@@ -6757,71 +7659,31 @@ window.RASTGELE = [
     "k": "s",
     "t": "ne istiyomus sevgilim",
     "z": "02:51"
-   }
-  ]
- },
- {
-  "tarih": "4 Eylül 2026 · 03:43",
-  "m": [
-   {
-    "k": "e",
-    "t": "nasıl daha fazla",
-    "z": "03:43"
-   },
-   {
-    "k": "s",
-    "t": "sen üstümdeyken boynuna sarılıcam",
-    "z": "03:43"
-   },
-   {
-    "k": "s",
-    "t": "kulağına yaklasıcsm",
-    "z": "03:43"
-   },
-   {
-    "k": "s",
-    "t": "adını söyleye söyleye inlicem",
-    "z": "03:43"
    },
    {
     "k": "e",
-    "t": "şimdide adımı söyleyip",
-    "z": "03:44"
+    "t": "çok sey",
+    "z": "02:51"
    },
    {
     "k": "e",
-    "t": "inlesene",
-    "z": "03:44"
+    "t": "enerjimi atarsam uyurum belki",
+    "z": "02:52"
+   },
+   {
+    "k": "e",
+    "t": "sabah 8de uyancam.",
+    "z": "02:52"
    },
    {
     "k": "s",
-    "t": "bekle",
-    "z": "03:44"
-   },
-   {
-    "k": "e",
-    "t": "bekliom",
-    "z": "03:44"
+    "t": "askm",
+    "z": "02:54"
    },
    {
     "k": "s",
-    "t": "ins kimse duymamıstır",
-    "z": "03:46"
-   },
-   {
-    "k": "e",
-    "t": "ins",
-    "z": "03:46"
-   },
-   {
-    "k": "e",
-    "t": "askimmmm",
-    "z": "03:47"
-   },
-   {
-    "k": "s",
-    "t": "askim m",
-    "z": "03:47"
+    "t": "biz sabah 8e kdr anca",
+    "z": "02:54"
    }
   ]
  },
@@ -6887,6 +7749,71 @@ window.RASTGELE = [
     "k": "s",
     "t": "🥺",
     "z": "10:01"
+   }
+  ]
+ },
+ {
+  "tarih": "4 Eylül 2026 · 13:45",
+  "m": [
+   {
+    "k": "s",
+    "t": "gunaydn",
+    "z": "13:45"
+   },
+   {
+    "k": "e",
+    "t": "günaydın",
+    "z": "13:55"
+   },
+   {
+    "k": "s",
+    "t": "gunaydn",
+    "z": "14:19"
+   },
+   {
+    "k": "s",
+    "t": "uyumusm",
+    "z": "14:19"
+   },
+   {
+    "k": "e",
+    "t": "gunoo",
+    "z": "14:22"
+   },
+   {
+    "k": "e",
+    "t": "keşke bende",
+    "z": "14:22"
+   },
+   {
+    "k": "e",
+    "t": "uyusam",
+    "z": "14:22"
+   },
+   {
+    "k": "s",
+    "t": "napiyon",
+    "z": "14:59"
+   },
+   {
+    "k": "e",
+    "t": "ruhi cebetin videosunu",
+    "z": "15:00"
+   },
+   {
+    "k": "e",
+    "t": "izliom",
+    "z": "15:00"
+   },
+   {
+    "k": "e",
+    "t": "sen",
+    "z": "15:00"
+   },
+   {
+    "k": "s",
+    "t": "bn de izledm onu",
+    "z": "15:00"
    }
   ]
  },
@@ -7151,67 +8078,67 @@ window.RASTGELE = [
   ]
  },
  {
-  "tarih": "6 Eylül 2026 · 03:04",
+  "tarih": "6 Eylül 2026 · 03:22",
   "m": [
    {
-    "k": "s",
-    "t": "askm azma bak arklarınlasın.",
-    "z": "03:04"
+    "k": "e",
+    "t": "askm tuvalete gitsn",
+    "z": "03:22"
    },
    {
     "k": "e",
-    "t": "yoo",
-    "z": "03:05"
+    "t": "olmuyo mu",
+    "z": "03:22"
+   },
+   {
+    "k": "s",
+    "t": "wc gşdip on saat konusamam askm",
+    "z": "03:22"
    },
    {
     "k": "e",
-    "t": "azmam yaa",
-    "z": "03:05"
-   },
-   {
-    "k": "s",
-    "t": "hm.",
-    "z": "03:05"
-   },
-   {
-    "k": "s",
-    "t": "kucagına fgelirsem",
-    "z": "03:05"
-   },
-   {
-    "k": "s",
-    "t": "gorursun",
-    "z": "03:05"
-   },
-   {
-    "k": "s",
-    "t": "askm baktık ya oyleydi",
-    "z": "03:05"
+    "t": "duşa girersin",
+    "z": "03:22"
    },
    {
     "k": "e",
-    "t": "azmam ki",
-    "z": "03:06"
+    "t": "o zmn",
+    "z": "03:22"
    },
    {
     "k": "s",
-    "t": "sebep",
-    "z": "03:06"
-   },
-   {
-    "k": "e",
-    "t": "tutarim kendimi",
-    "z": "03:06"
+    "t": "o da olmaz",
+    "z": "03:22"
    },
    {
     "k": "s",
-    "t": "sn bni sevıyon mu hala.",
-    "z": "03:06"
+    "t": "su şeyli burd",
+    "z": "03:22"
    },
    {
     "k": "e",
-    "t": "askm mannnyak mısın",
-    "z": "03:07"
+    "t": "neli",
+    "z": "03:23"
+   },
+   {
+    "k": "e",
+    "t": "tmm suyu acma",
+    "z": "03:23"
+   },
+   {
+    "k": "s",
+    "t": "sansını kaybettn",
+    "z": "03:23"
+   },
+   {
+    "k": "e",
+    "t": "kişisel bakım yapiuomussun .",
+    "z": "03:23"
+   },
+   {
+    "k": "e",
+    "t": "askm",
+    "z": "03:23"
    }
   ]
  },
@@ -7541,132 +8468,132 @@ window.RASTGELE = [
   ]
  },
  {
-  "tarih": "7 Eylül 2026 · 03:39",
+  "tarih": "7 Eylül 2026 · 04:09",
   "m": [
    {
+    "k": "s",
+    "t": "onu",
+    "z": "04:09"
+   },
+   {
+    "k": "s",
+    "t": "of askmmmmyapma",
+    "z": "04:10"
+   },
+   {
+    "k": "s",
+    "t": "nasıl kalkmıs böyle hemen",
+    "z": "04:10"
+   },
+   {
     "k": "e",
-    "t": "kalmicak",
-    "z": "03:39"
-   },
-   {
-    "k": "s",
-    "t": "bitir askm",
-    "z": "03:39"
-   },
-   {
-    "k": "s",
-    "t": "ye",
-    "z": "03:39"
+    "t": "ama bende dünden kalma şey var ya",
+    "z": "04:11"
    },
    {
     "k": "e",
     "t": "evt",
-    "z": "03:40"
+    "z": "04:12"
+   },
+   {
+    "k": "s",
+    "t": "koptum",
+    "z": "04:15"
+   },
+   {
+    "k": "s",
+    "t": "JDHSHDISJDISJDODKDOSKD",
+    "z": "04:15"
    },
    {
     "k": "e",
-    "t": "ama biterse",
-    "z": "03:40"
+    "t": "FJSJCJEJDKFKEKDJCJRJİECJJE",
+    "z": "04:15"
    },
    {
     "k": "e",
-    "t": "arasına...",
-    "z": "03:40"
-   },
-   {
-    "k": "s",
-    "t": "baska böyle soru bakıyom",
-    "z": "03:41"
-   },
-   {
-    "k": "s",
-    "t": "askm bnm memeler karpuz gibi bitmez",
-    "z": "03:41"
-   },
-   {
-    "k": "s",
-    "t": "sana yapmamı istedigin",
-    "z": "03:42"
-   },
-   {
-    "k": "s",
-    "t": "ama hic söylemedigin",
-    "z": "03:42"
-   },
-   {
-    "k": "s",
-    "t": "bi sey var mı",
-    "z": "03:42"
+    "t": "evt",
+    "z": "04:17"
    },
    {
     "k": "e",
-    "t": "ooh {💙}",
-    "z": "03:42"
+    "t": "sırtımı cigne",
+    "z": "04:17"
+   },
+   {
+    "k": "s",
+    "t": "noluyo",
+    "z": "04:19"
+   },
+   {
+    "k": "e",
+    "t": "yollayinca yapcm {💙}",
+    "z": "04:20"
    }
   ]
  },
  {
-  "tarih": "7 Eylül 2026 · 04:40",
+  "tarih": "7 Eylül 2026 · 05:01",
   "m": [
    {
-    "k": "e",
-    "t": "fena",
-    "z": "04:40"
+    "k": "s",
+    "t": "zaten",
+    "z": "05:01"
    },
    {
     "k": "e",
-    "t": "askm",
-    "z": "04:40"
-   },
-   {
-    "k": "e",
-    "t": "bu azginlikla",
-    "z": "04:40"
-   },
-   {
-    "k": "e",
-    "t": "bı şey yapardm",
-    "z": "04:41"
+    "t": "yarın flb",
+    "z": "05:01"
    },
    {
     "k": "s",
-    "t": "napsrdn",
-    "z": "04:41"
-   },
-   {
-    "k": "e",
-    "t": "skerdim",
-    "z": "04:41"
+    "t": "ben onu var ya",
+    "z": "05:01"
    },
    {
     "k": "s",
-    "t": "askm kesfetim",
-    "z": "04:41"
-   },
-   {
-    "k": "e",
-    "t": "bn geciyom bunlari",
-    "z": "04:41"
+    "t": "hfjenfjendjd",
+    "z": "05:01"
    },
    {
     "k": "s",
-    "t": "duzelt sunu.",
-    "z": "04:41"
-   },
-   {
-    "k": "e",
-    "t": "önce ucunu sokup cikarirdim",
-    "z": "04:42"
-   },
-   {
-    "k": "e",
-    "t": "duzeltim",
-    "z": "04:42"
+    "t": "tm hdi",
+    "z": "05:01"
    },
    {
     "k": "s",
-    "t": "askm",
-    "z": "04:42"
+    "t": "yykus",
+    "z": "05:01"
+   },
+   {
+    "k": "e",
+    "t": "tmm",
+    "z": "05:01"
+   },
+   {
+    "k": "s",
+    "t": "iyi geceler sevgilimm seni com sebtiom",
+    "z": "05:01"
+   },
+   {
+    "k": "e",
+    "t": "iyi gecelerrr karicm",
+    "z": "05:01"
+   },
+   {
+    "k": "e",
+    "t": "bende seni",
+    "z": "05:01"
+   },
+   {
+    "k": "s",
+    "t": "kocammmmm",
+    "z": "05:01"
+   },
+   {
+    "k": "e",
+    "t": "seviyom",
+    "z": "05:01"
    }
   ]
  },
@@ -7797,6 +8724,71 @@ window.RASTGELE = [
     "k": "s",
     "t": "askım isi tembigin 5 senelik chatterı ben napim",
     "z": "23:56"
+   }
+  ]
+ },
+ {
+  "tarih": "8 Eylül 2026 · 00:54",
+  "m": [
+   {
+    "k": "e",
+    "t": "ne",
+    "z": "00:54"
+   },
+   {
+    "k": "s",
+    "t": "dizimin üstü",
+    "z": "00:59"
+   },
+   {
+    "k": "e",
+    "t": "nasıl yani",
+    "z": "00:59"
+   },
+   {
+    "k": "s",
+    "t": "ne nasıl",
+    "z": "01:07"
+   },
+   {
+    "k": "s",
+    "t": "ömrüm",
+    "z": "01:07"
+   },
+   {
+    "k": "s",
+    "t": "int bok gibi",
+    "z": "01:08"
+   },
+   {
+    "k": "e",
+    "t": "mesela gotte diznustu ya askm",
+    "z": "01:10"
+   },
+   {
+    "k": "s",
+    "t": "askm",
+    "z": "01:14"
+   },
+   {
+    "k": "s",
+    "t": "hayır",
+    "z": "01:14"
+   },
+   {
+    "k": "s",
+    "t": "kısa degil",
+    "z": "01:14"
+   },
+   {
+    "k": "e",
+    "t": "ne kdr",
+    "z": "01:15"
+   },
+   {
+    "k": "s",
+    "t": "askm",
+    "z": "01:20"
    }
   ]
  },
@@ -8057,71 +9049,6 @@ window.RASTGELE = [
     "k": "e",
     "t": "seni seviyorum",
     "z": "03:26"
-   }
-  ]
- },
- {
-  "tarih": "9 Eylül 2026 · 20:26",
-  "m": [
-   {
-    "k": "e",
-    "t": "niye hemen gir dediler",
-    "z": "20:26"
-   },
-   {
-    "k": "s",
-    "t": "mememdeki kumları temizler misin askimmm",
-    "z": "20:29"
-   },
-   {
-    "k": "e",
-    "t": "tabiiki temizlerimmm",
-    "z": "20:30"
-   },
-   {
-    "k": "s",
-    "t": "askimmmm",
-    "z": "20:30"
-   },
-   {
-    "k": "e",
-    "t": "efendmm",
-    "z": "20:30"
-   },
-   {
-    "k": "s",
-    "t": "öper misin beni",
-    "z": "20:30"
-   },
-   {
-    "k": "e",
-    "t": "operim",
-    "z": "20:31"
-   },
-   {
-    "k": "e",
-    "t": "çok operim",
-    "z": "20:31"
-   },
-   {
-    "k": "s",
-    "t": "çok öppp",
-    "z": "20:44"
-   },
-   {
-    "k": "e",
-    "t": "çok öpcemmmm",
-    "z": "21:13"
-   },
-   {
-    "k": "s",
-    "t": "napıyosun",
-    "z": "21:38"
-   },
-   {
-    "k": "e",
-    "t": "askm",
-    "z": "21:39"
    }
   ]
  },
@@ -8646,6 +9573,7 @@ window.RASTGELE = [
   ]
  },
  {
+  "h": 1,
   "tarih": "14 Eylül 2026 · 01:08",
   "m": [
    {
@@ -8707,6 +9635,136 @@ window.RASTGELE = [
     "k": "e",
     "t": "askm senin şey de büyük",
     "z": "01:10"
+   }
+  ]
+ },
+ {
+  "tarih": "14 Eylül 2026 · 02:17",
+  "m": [
+   {
+    "k": "s",
+    "t": "damlattm",
+    "z": "02:17"
+   },
+   {
+    "k": "s",
+    "t": "uyanip",
+    "z": "02:17"
+   },
+   {
+    "k": "e",
+    "t": "tmm",
+    "z": "02:17"
+   },
+   {
+    "k": "e",
+    "t": "uyku",
+    "z": "02:17"
+   },
+   {
+    "k": "s",
+    "t": "hdi",
+    "z": "02:18"
+   },
+   {
+    "k": "s",
+    "t": "aenicokseyom",
+    "z": "02:18"
+   },
+   {
+    "k": "e",
+    "t": "bsndesebu",
+    "z": "02:18"
+   },
+   {
+    "k": "e",
+    "t": "iyi geceler",
+    "z": "02:18"
+   },
+   {
+    "k": "e",
+    "t": "optm",
+    "z": "02:18"
+   },
+   {
+    "k": "s",
+    "t": "aywuyumusum",
+    "z": "02:24"
+   },
+   {
+    "k": "s",
+    "t": "iyigeceberl",
+    "z": "02:24"
+   },
+   {
+    "k": "s",
+    "t": "askım",
+    "z": "02:24"
+   }
+  ]
+ },
+ {
+  "tarih": "14 Eylül 2026 · 19:00",
+  "m": [
+   {
+    "k": "s",
+    "t": "pant tisört",
+    "z": "19:00"
+   },
+   {
+    "k": "s",
+    "t": "ince ceket",
+    "z": "19:00"
+   },
+   {
+    "k": "e",
+    "t": "selam",
+    "z": "19:01"
+   },
+   {
+    "k": "e",
+    "t": "kombini görsek keske",
+    "z": "19:01"
+   },
+   {
+    "k": "s",
+    "t": "nasılm",
+    "z": "19:01"
+   },
+   {
+    "k": "s",
+    "t": "atarm cekşp",
+    "z": "19:01"
+   },
+   {
+    "k": "e",
+    "t": "atsanaaa",
+    "z": "19:01"
+   },
+   {
+    "k": "e",
+    "t": "ya",
+    "z": "19:01"
+   },
+   {
+    "k": "e",
+    "t": "guzelimmm",
+    "z": "19:02"
+   },
+   {
+    "k": "s",
+    "t": "yaaa",
+    "z": "19:02"
+   },
+   {
+    "k": "s",
+    "t": "askimmmm",
+    "z": "19:02"
+   },
+   {
+    "k": "s",
+    "t": "🥺",
+    "z": "19:02"
    }
   ]
  },
@@ -8906,118 +9964,8 @@ window.RASTGELE = [
   ]
  },
  {
-  "tarih": "16 Eylül 2026 · 13:27",
+  "tarih": "17 Eylül 2026 · 00:25",
   "m": [
-   {
-    "k": "s",
-    "t": "kıyamam askıma",
-    "z": "13:27"
-   },
-   {
-    "k": "s",
-    "t": "o zmn mecbur gitcn",
-    "z": "13:27"
-   },
-   {
-    "k": "e",
-    "t": "evt",
-    "z": "13:27"
-   },
-   {
-    "k": "s",
-    "t": "ev o kdr soguk ki",
-    "z": "13:29"
-   },
-   {
-    "k": "e",
-    "t": "ne güzel",
-    "z": "13:29"
-   },
-   {
-    "k": "s",
-    "t": "üşüdüm cok",
-    "z": "13:30"
-   },
-   {
-    "k": "e",
-    "t": "ısıtıyım",
-    "z": "13:31"
-   },
-   {
-    "k": "e",
-    "t": "seni",
-    "z": "13:31"
-   },
-   {
-    "k": "s",
-    "t": "ısıtaskımmmm",
-    "z": "13:34"
-   },
-   {
-    "k": "s",
-    "t": "ama harbi üşüdüm of",
-    "z": "13:34"
-   },
-   {
-    "k": "e",
-    "t": "e al üstüne bişey",
-    "z": "13:34"
-   },
-   {
-    "k": "e",
-    "t": "valla ben soğuğu sıcaktan daha çok seviyom",
-    "z": "13:34"
-   }
-  ]
- },
- {
-  "tarih": "17 Eylül 2026 · 00:21",
-  "m": [
-   {
-    "k": "s",
-    "t": "kdguwgdwqugduwqgdouwgd",
-    "z": "00:21"
-   },
-   {
-    "k": "s",
-    "t": "ugrastıgınuz seyker",
-    "z": "00:21"
-   },
-   {
-    "k": "e",
-    "t": "of",
-    "z": "00:21"
-   },
-   {
-    "k": "e",
-    "t": "ya",
-    "z": "00:21"
-   },
-   {
-    "k": "e",
-    "t": "Bekir kendi hesabini dogruladigi için kısıtlama yedim",
-    "z": "00:21"
-   },
-   {
-    "k": "s",
-    "t": "hee",
-    "z": "00:24"
-   },
-   {
-    "k": "s",
-    "t": "allahm",
-    "z": "00:24"
-   },
-   {
-    "k": "e",
-    "t": "napiyon",
-    "z": "00:25"
-   },
-   {
-    "k": "s",
-    "t": "manyaksiniz",
-    "z": "00:25"
-   },
    {
     "k": "e",
     "t": "yavrum",
@@ -9032,12 +9980,133 @@ window.RASTGELE = [
     "k": "s",
     "t": "askimaskimm",
     "z": "00:25"
+   },
+   {
+    "k": "s",
+    "t": "oturuyım sen",
+    "z": "00:25"
+   },
+   {
+    "k": "e",
+    "t": "uzaniuom",
+    "z": "00:25"
+   },
+   {
+    "k": "s",
+    "t": "askitommmm",
+    "z": "00:27"
+   },
+   {
+    "k": "e",
+    "t": "ben seni çok özledim",
+    "z": "00:28"
+   },
+   {
+    "k": "s",
+    "t": "gercekten mi",
+    "z": "00:28"
+   },
+   {
+    "k": "s",
+    "t": "agşıcam",
+    "z": "00:28"
+   },
+   {
+    "k": "s",
+    "t": "gozum doldu",
+    "z": "00:28"
+   },
+   {
+    "k": "e",
+    "t": "ya niyee",
+    "z": "00:29"
+   },
+   {
+    "k": "e",
+    "t": "ozleyince söylemiyim",
+    "z": "00:29"
    }
   ]
  },
  {
-  "tarih": "17 Eylül 2026 · 22:48",
+  "tarih": "17 Eylül 2026 · 01:55",
   "m": [
+   {
+    "k": "e",
+    "t": "tmmtmm",
+    "z": "01:55"
+   },
+   {
+    "k": "e",
+    "t": "uykus mu",
+    "z": "01:59"
+   },
+   {
+    "k": "s",
+    "t": "ıyukluyom",
+    "z": "02:00"
+   },
+   {
+    "k": "e",
+    "t": "uyuyalim",
+    "z": "02:00"
+   },
+   {
+    "k": "e",
+    "t": "o zmn",
+    "z": "02:00"
+   },
+   {
+    "k": "e",
+    "t": "ikimizde erken kalkcaz",
+    "z": "02:00"
+   },
+   {
+    "k": "e",
+    "t": "(ben 8 , sen 9)",
+    "z": "02:00"
+   },
+   {
+    "k": "s",
+    "t": "ebt",
+    "z": "02:04"
+   },
+   {
+    "k": "s",
+    "t": "hadi",
+    "z": "02:04"
+   },
+   {
+    "k": "e",
+    "t": "iyi gecelerr",
+    "z": "02:04"
+   },
+   {
+    "k": "s",
+    "t": "iyi geceler askimmmmmm",
+    "z": "02:04"
+   },
+   {
+    "k": "e",
+    "t": "optmm",
+    "z": "02:04"
+   }
+  ]
+ },
+ {
+  "h": 1,
+  "tarih": "17 Eylül 2026 · 22:35",
+  "m": [
+   {
+    "k": "e",
+    "t": "hoşgeldinnnn",
+    "z": "22:35"
+   },
+   {
+    "k": "e",
+    "t": "öperim o dudaklari",
+    "z": "22:48"
+   },
    {
     "k": "e",
     "t": "ozlemisim",
@@ -9087,16 +10156,6 @@ window.RASTGELE = [
     "k": "s",
     "t": "askim sevgilimmm",
     "z": "23:04"
-   },
-   {
-    "k": "e",
-    "t": "askimmm",
-    "z": "23:07"
-   },
-   {
-    "k": "s",
-    "t": "ömrümmmm",
-    "z": "23:11"
    }
   ]
  },
@@ -9166,8 +10225,109 @@ window.RASTGELE = [
   ]
  },
  {
-  "tarih": "19 Eylül 2026 · 01:04",
+  "tarih": "18 Eylül 2026 · 10:48",
   "m": [
+   {
+    "k": "e",
+    "t": "günaydın",
+    "z": "10:48"
+   },
+   {
+    "k": "s",
+    "t": "günaydıwj",
+    "z": "12:02"
+   },
+   {
+    "k": "e",
+    "t": "günooo",
+    "z": "12:14"
+   },
+   {
+    "k": "e",
+    "t": "uyandın mi",
+    "z": "12:14"
+   },
+   {
+    "k": "s",
+    "t": "dner",
+    "z": "12:57"
+   },
+   {
+    "k": "s",
+    "t": "evet",
+    "z": "12:57"
+   },
+   {
+    "k": "s",
+    "t": "imdi",
+    "z": "12:57"
+   },
+   {
+    "k": "s",
+    "t": "simdi",
+    "z": "12:57"
+   },
+   {
+    "k": "e",
+    "t": "heh",
+    "z": "12:58"
+   },
+   {
+    "k": "e",
+    "t": "günaydın",
+    "z": "12:58"
+   },
+   {
+    "k": "s",
+    "t": "nabiuosın",
+    "z": "13:08"
+   },
+   {
+    "k": "e",
+    "t": "erayın yayın tekrarını izliym",
+    "z": "13:09"
+   }
+  ]
+ },
+ {
+  "h": 1,
+  "tarih": "19 Eylül 2026 · 00:59",
+  "m": [
+   {
+    "k": "s",
+    "t": "dudaklarına yapısmak istom",
+    "z": "00:59"
+   },
+   {
+    "k": "e",
+    "t": "bnim",
+    "z": "01:00"
+   },
+   {
+    "k": "e",
+    "t": "mi",
+    "z": "01:00"
+   },
+   {
+    "k": "s",
+    "t": "yok askım baskasının",
+    "z": "01:01"
+   },
+   {
+    "k": "s",
+    "t": "senşn tabi ki",
+    "z": "01:02"
+   },
+   {
+    "k": "e",
+    "t": "bende",
+    "z": "01:02"
+   },
+   {
+    "k": "e",
+    "t": "benim dudaklarıma yapismani istiyom",
+    "z": "01:02"
+   },
    {
     "k": "s",
     "t": "öpsem bin kez",
@@ -9192,41 +10352,71 @@ window.RASTGELE = [
     "k": "e",
     "t": "yavrummm",
     "z": "01:15"
+   }
+  ]
+ },
+ {
+  "tarih": "19 Eylül 2026 · 02:05",
+  "m": [
+   {
+    "k": "s",
+    "t": "uyuyakalm",
+    "z": "02:05"
    },
    {
     "k": "s",
-    "t": "hayatımın askı bitanem",
-    "z": "01:15"
-   },
-   {
-    "k": "s",
-    "t": "suratına kurbsn olfugum",
-    "z": "01:15"
+    "t": "a",
+    "z": "02:05"
    },
    {
     "k": "e",
-    "t": "yerim seni",
-    "z": "01:16"
+    "t": "kalmiyim mi",
+    "z": "02:05"
+   },
+   {
+    "k": "e",
+    "t": "ndn",
+    "z": "02:05"
    },
    {
     "k": "s",
-    "t": "ya",
-    "z": "01:17"
+    "t": "özlüyomusum",
+    "z": "02:06"
    },
    {
     "k": "s",
-    "t": "🥺",
-    "z": "01:17"
+    "t": "sni",
+    "z": "02:06"
+   },
+   {
+    "k": "e",
+    "t": "hmmm",
+    "z": "02:06"
+   },
+   {
+    "k": "e",
+    "t": "ins kalmam",
+    "z": "02:06"
    },
    {
     "k": "s",
-    "t": "çok özledim",
-    "z": "01:17"
+    "t": "askm kalırsan o zamn",
+    "z": "02:06"
    },
    {
     "k": "s",
-    "t": "haystımın askı",
-    "z": "01:17"
+    "t": "seni cok seviyprum",
+    "z": "02:06"
+   },
+   {
+    "k": "e",
+    "t": "bende seni cokkk",
+    "z": "02:06"
+   },
+   {
+    "k": "e",
+    "t": "seviyom",
+    "z": "02:06"
    }
   ]
  },
@@ -9361,6 +10551,7 @@ window.RASTGELE = [
   ]
  },
  {
+  "h": 1,
   "tarih": "19 Eylül 2026 · 23:35",
   "m": [
    {
@@ -9751,6 +10942,7 @@ window.RASTGELE = [
   ]
  },
  {
+  "h": 1,
   "tarih": "22 Eylül 2026 · 00:51",
   "m": [
    {
@@ -10141,6 +11333,71 @@ window.RASTGELE = [
   ]
  },
  {
+  "tarih": "24 Eylül 2026 · 12:52",
+  "m": [
+   {
+    "k": "s",
+    "t": "askm",
+    "z": "12:52"
+   },
+   {
+    "k": "e",
+    "t": "gunaydin",
+    "z": "13:17"
+   },
+   {
+    "k": "s",
+    "t": "gunaydın",
+    "z": "13:42"
+   },
+   {
+    "k": "e",
+    "t": "guno",
+    "z": "13:44"
+   },
+   {
+    "k": "e",
+    "t": "seni trollicektim",
+    "z": "13:44"
+   },
+   {
+    "k": "s",
+    "t": "sabah niye",
+    "z": "13:44"
+   },
+   {
+    "k": "s",
+    "t": "sude yazdın",
+    "z": "13:44"
+   },
+   {
+    "k": "s",
+    "t": "he",
+    "z": "13:44"
+   },
+   {
+    "k": "s",
+    "t": "sabah sabah",
+    "z": "13:44"
+   },
+   {
+    "k": "s",
+    "t": "aklına bu mu geldi",
+    "z": "13:44"
+   },
+   {
+    "k": "e",
+    "t": "otomatik mesaj",
+    "z": "13:44"
+   },
+   {
+    "k": "e",
+    "t": "gece yazdim",
+    "z": "13:44"
+   }
+  ]
+ },
+ {
   "tarih": "25 Eylül 2026 · 02:39",
   "m": [
    {
@@ -10206,6 +11463,7 @@ window.RASTGELE = [
   ]
  },
  {
+  "h": 1,
   "tarih": "25 Eylül 2026 · 22:25",
   "m": [
    {
@@ -10531,33 +11789,8 @@ window.RASTGELE = [
   ]
  },
  {
-  "tarih": "28 Eylül 2026 · 01:03",
+  "tarih": "28 Eylül 2026 · 01:06",
   "m": [
-   {
-    "k": "s",
-    "t": "bakiyom dlwmdlwmdlwme",
-    "z": "01:03"
-   },
-   {
-    "k": "s",
-    "t": "cok eflenceli",
-    "z": "01:03"
-   },
-   {
-    "k": "e",
-    "t": "sonuçlarından hicbisey anlamiyom ama",
-    "z": "01:03"
-   },
-   {
-    "k": "e",
-    "t": "güzel",
-    "z": "01:03"
-   },
-   {
-    "k": "s",
-    "t": "aşağı kaydırınca acıklama oluyo",
-    "z": "01:06"
-   },
    {
     "k": "e",
     "t": "ben SS alıp cikiom",
@@ -10591,6 +11824,31 @@ window.RASTGELE = [
    {
     "k": "s",
     "t": "askm",
+    "z": "03:13"
+   },
+   {
+    "k": "s",
+    "t": "tahmin ettim",
+    "z": "03:13"
+   },
+   {
+    "k": "s",
+    "t": "tamnuyugoduk",
+    "z": "03:13"
+   },
+   {
+    "k": "s",
+    "t": "uyuduyusj",
+    "z": "03:13"
+   },
+   {
+    "k": "s",
+    "t": "senuazsın",
+    "z": "03:13"
+   },
+   {
+    "k": "s",
+    "t": "öptm iyicşr celer",
     "z": "03:13"
    }
   ]
@@ -11116,48 +12374,8 @@ window.RASTGELE = [
   ]
  },
  {
-  "tarih": "1 Ekim 2026 · 01:48",
+  "tarih": "1 Ekim 2026 · 01:49",
   "m": [
-   {
-    "k": "s",
-    "t": "tanımıyom ama",
-    "z": "01:48"
-   },
-   {
-    "k": "s",
-    "t": "cvp vermedim utandm",
-    "z": "01:48"
-   },
-   {
-    "k": "e",
-    "t": "seconun modu",
-    "z": "01:48"
-   },
-   {
-    "k": "e",
-    "t": "verseydin cevap",
-    "z": "01:48"
-   },
-   {
-    "k": "s",
-    "t": "utandm",
-    "z": "01:48"
-   },
-   {
-    "k": "s",
-    "t": "ndksnfkenfkend",
-    "z": "01:48"
-   },
-   {
-    "k": "s",
-    "t": "evt.",
-    "z": "01:48"
-   },
-   {
-    "k": "e",
-    "t": "sexoda askm diyodun",
-    "z": "01:48"
-   },
    {
     "k": "s",
     "t": "ilk kez tadıyom bunu cok eglenceliymis",
@@ -11177,6 +12395,46 @@ window.RASTGELE = [
     "k": "e",
     "t": "askm ama",
     "z": "01:49"
+   },
+   {
+    "k": "e",
+    "t": "beni sociala fln atarlar",
+    "z": "01:50"
+   },
+   {
+    "k": "s",
+    "t": "tm deme ok",
+    "z": "01:50"
+   },
+   {
+    "k": "e",
+    "t": "sonra Eray benim chati azar gibi kullaniyonuz diyo",
+    "z": "01:50"
+   },
+   {
+    "k": "s",
+    "t": "tm",
+    "z": "01:50"
+   },
+   {
+    "k": "s",
+    "t": "deme bna",
+    "z": "01:50"
+   },
+   {
+    "k": "s",
+    "t": "bi sey",
+    "z": "01:50"
+   },
+   {
+    "k": "e",
+    "t": "bilmiyoki gidip tembikten buldum",
+    "z": "01:50"
+   },
+   {
+    "k": "e",
+    "t": "ya askm",
+    "z": "01:50"
    }
   ]
  },
@@ -11311,6 +12569,7 @@ window.RASTGELE = [
   ]
  },
  {
+  "h": 1,
   "tarih": "1 Ekim 2026 · 21:34",
   "m": [
    {
@@ -11831,6 +13090,71 @@ window.RASTGELE = [
   ]
  },
  {
+  "tarih": "3 Ekim 2026 · 04:31",
+  "m": [
+   {
+    "k": "e",
+    "t": "yuh",
+    "z": "04:31"
+   },
+   {
+    "k": "e",
+    "t": "uyuyalım mi",
+    "z": "04:32"
+   },
+   {
+    "k": "e",
+    "t": "yarın olan",
+    "z": "04:32"
+   },
+   {
+    "k": "e",
+    "t": "olsn",
+    "z": "04:33"
+   },
+   {
+    "k": "e",
+    "t": "hemen",
+    "z": "04:33"
+   },
+   {
+    "k": "s",
+    "t": "uyuyasklimmm",
+    "z": "04:33"
+   },
+   {
+    "k": "s",
+    "t": "ztn uyukluyom",
+    "z": "04:33"
+   },
+   {
+    "k": "s",
+    "t": "askşmm",
+    "z": "04:33"
+   },
+   {
+    "k": "e",
+    "t": "bnde",
+    "z": "04:33"
+   },
+   {
+    "k": "e",
+    "t": "iyi geceler",
+    "z": "04:33"
+   },
+   {
+    "k": "e",
+    "t": "askm",
+    "z": "04:33"
+   },
+   {
+    "k": "s",
+    "t": "iyi geceler askimmmmm",
+    "z": "04:33"
+   }
+  ]
+ },
+ {
   "tarih": "3 Ekim 2026 · 10:53",
   "m": [
    {
@@ -11892,6 +13216,71 @@ window.RASTGELE = [
     "k": "s",
     "t": "ndn",
     "z": "12:11"
+   }
+  ]
+ },
+ {
+  "tarih": "3 Ekim 2026 · 13:28",
+  "m": [
+   {
+    "k": "s",
+    "t": "yapicam!!!",
+    "z": "13:28"
+   },
+   {
+    "k": "s",
+    "t": "halledicm!!",
+    "z": "13:28"
+   },
+   {
+    "k": "e",
+    "t": "aynn",
+    "z": "13:33"
+   },
+   {
+    "k": "s",
+    "t": "yapcm cidden",
+    "z": "13:34"
+   },
+   {
+    "k": "e",
+    "t": "2 haftadır",
+    "z": "13:35"
+   },
+   {
+    "k": "e",
+    "t": "yapıyon",
+    "z": "13:35"
+   },
+   {
+    "k": "s",
+    "t": "ya askm halletcm tmm",
+    "z": "13:36"
+   },
+   {
+    "k": "e",
+    "t": "hallet",
+    "z": "13:36"
+   },
+   {
+    "k": "e",
+    "t": "baklm",
+    "z": "13:36"
+   },
+   {
+    "k": "s",
+    "t": "🥺",
+    "z": "13:38"
+   },
+   {
+    "k": "s",
+    "t": "aşırı sçım",
+    "z": "13:38"
+   },
+   {
+    "k": "e",
+    "t": "askm",
+    "z": "13:41"
    }
   ]
  },
@@ -11961,6 +13350,7 @@ window.RASTGELE = [
   ]
  },
  {
+  "h": 1,
   "tarih": "6 Ekim 2026 · 02:02",
   "m": [
    {
@@ -12481,6 +13871,71 @@ window.RASTGELE = [
   ]
  },
  {
+  "tarih": "12 Ekim 2026 · 03:02",
+  "m": [
+   {
+    "k": "s",
+    "t": "ıstar etme bak vazgecerm",
+    "z": "03:02"
+   },
+   {
+    "k": "e",
+    "t": "ısrar etmiyom",
+    "z": "03:02"
+   },
+   {
+    "k": "e",
+    "t": "2aydur bişey",
+    "z": "03:02"
+   },
+   {
+    "k": "e",
+    "t": "dedim mj",
+    "z": "03:02"
+   },
+   {
+    "k": "e",
+    "t": "sanki",
+    "z": "03:02"
+   },
+   {
+    "k": "s",
+    "t": "tamam askm",
+    "z": "03:02"
+   },
+   {
+    "k": "s",
+    "t": "afern sna",
+    "z": "03:03"
+   },
+   {
+    "k": "e",
+    "t": "tmm",
+    "z": "03:03"
+   },
+   {
+    "k": "s",
+    "t": "uyuyalm mı",
+    "z": "03:06"
+   },
+   {
+    "k": "e",
+    "t": "evt",
+    "z": "03:07"
+   },
+   {
+    "k": "e",
+    "t": "iyi geceler",
+    "z": "03:07"
+   },
+   {
+    "k": "s",
+    "t": "iyi geceker {🖤}",
+    "z": "03:07"
+   }
+  ]
+ },
+ {
   "tarih": "12 Ekim 2026 · 03:53",
   "m": [
    {
@@ -12542,6 +13997,136 @@ window.RASTGELE = [
     "k": "s",
     "t": "öptm",
     "z": "03:56"
+   }
+  ]
+ },
+ {
+  "tarih": "12 Ekim 2026 · 15:46",
+  "m": [
+   {
+    "k": "s",
+    "t": "tesekkur edermm",
+    "z": "15:46"
+   },
+   {
+    "k": "s",
+    "t": "cok acım",
+    "z": "15:46"
+   },
+   {
+    "k": "e",
+    "t": "kahvalti",
+    "z": "15:50"
+   },
+   {
+    "k": "e",
+    "t": "yapmadin mi",
+    "z": "15:50"
+   },
+   {
+    "k": "s",
+    "t": "yapmadm",
+    "z": "15:50"
+   },
+   {
+    "k": "e",
+    "t": "niye",
+    "z": "15:50"
+   },
+   {
+    "k": "s",
+    "t": "yaparım ya",
+    "z": "15:51"
+   },
+   {
+    "k": "s",
+    "t": "aksam olmus gerci",
+    "z": "15:51"
+   },
+   {
+    "k": "s",
+    "t": "dkwjndkwndkend",
+    "z": "15:51"
+   },
+   {
+    "k": "e",
+    "t": "sözler tutulmuyo",
+    "z": "15:51"
+   },
+   {
+    "k": "s",
+    "t": "🥺",
+    "z": "15:51"
+   },
+   {
+    "k": "s",
+    "t": "askm",
+    "z": "15:51"
+   }
+  ]
+ },
+ {
+  "tarih": "12 Ekim 2026 · 23:59",
+  "m": [
+   {
+    "k": "e",
+    "t": "ikisindn biri",
+    "z": "23:59"
+   },
+   {
+    "k": "s",
+    "t": "yaaaaa",
+    "z": "23:59"
+   },
+   {
+    "k": "s",
+    "t": "bunlar olmasn",
+    "z": "23:59"
+   },
+   {
+    "k": "e",
+    "t": "ama hiç beyaz yapamdnn",
+    "z": "23:59"
+   },
+   {
+    "k": "s",
+    "t": "ama yaaa",
+    "z": "00:00"
+   },
+   {
+    "k": "e",
+    "t": "amaaa",
+    "z": "00:00"
+   },
+   {
+    "k": "e",
+    "t": "sen ne istion",
+    "z": "00:00"
+   },
+   {
+    "k": "s",
+    "t": "lacivert simli 🥺",
+    "z": "00:05"
+   },
+   {
+    "k": "e",
+    "t": "ama",
+    "z": "00:06"
+   },
+   {
+    "k": "e",
+    "t": "askmm ya",
+    "z": "00:06"
+   },
+   {
+    "k": "s",
+    "t": "ama yaaaaaaa",
+    "z": "00:09"
+   },
+   {
+    "k": "s",
+    "t": "🥺",
+    "z": "00:09"
    }
   ]
  },
@@ -12676,6 +14261,71 @@ window.RASTGELE = [
   ]
  },
  {
+  "tarih": "13 Ekim 2026 · 17:04",
+  "m": [
+   {
+    "k": "e",
+    "t": "yapck bişey yok",
+    "z": "17:04"
+   },
+   {
+    "k": "e",
+    "t": "ya niye sub attın",
+    "z": "17:15"
+   },
+   {
+    "k": "s",
+    "t": "olsn",
+    "z": "17:16"
+   },
+   {
+    "k": "e",
+    "t": "ztn paran yok",
+    "z": "17:16"
+   },
+   {
+    "k": "s",
+    "t": "olsn",
+    "z": "17:17"
+   },
+   {
+    "k": "e",
+    "t": "ama askm",
+    "z": "17:18"
+   },
+   {
+    "k": "s",
+    "t": "geldm askmmm",
+    "z": "17:36"
+   },
+   {
+    "k": "s",
+    "t": "kafeye",
+    "z": "17:36"
+   },
+   {
+    "k": "e",
+    "t": "bende",
+    "z": "17:57"
+   },
+   {
+    "k": "e",
+    "t": "eve",
+    "z": "17:57"
+   },
+   {
+    "k": "e",
+    "t": "geldm",
+    "z": "17:57"
+   },
+   {
+    "k": "s",
+    "t": "tmm askmmm",
+    "z": "17:58"
+   }
+  ]
+ },
+ {
   "tarih": "14 Ekim 2026 · 00:01",
   "m": [
    {
@@ -12737,6 +14387,72 @@ window.RASTGELE = [
     "k": "s",
     "t": "yaklasmıcam",
     "z": "00:18"
+   }
+  ]
+ },
+ {
+  "h": 1,
+  "tarih": "14 Ekim 2026 · 01:09",
+  "m": [
+   {
+    "k": "s",
+    "t": "yakısıklım",
+    "z": "01:09"
+   },
+   {
+    "k": "s",
+    "t": "kaydettn mi",
+    "z": "01:13"
+   },
+   {
+    "k": "e",
+    "t": "hangisi",
+    "z": "01:13"
+   },
+   {
+    "k": "s",
+    "t": "cok yakısıklısn of",
+    "z": "01:13"
+   },
+   {
+    "k": "s",
+    "t": "öpüsmek istiyorum",
+    "z": "01:14"
+   },
+   {
+    "k": "e",
+    "t": "olrrrrr",
+    "z": "01:14"
+   },
+   {
+    "k": "s",
+    "t": "gel askitommmmmm opuscez",
+    "z": "01:19"
+   },
+   {
+    "k": "e",
+    "t": "ohaaaaaaa",
+    "z": "01:24"
+   },
+   {
+    "k": "e",
+    "t": "yerimmm",
+    "z": "01:24"
+   },
+   {
+    "k": "e",
+    "t": "askmmmm",
+    "z": "01:24"
+   },
+   {
+    "k": "e",
+    "t": "askm",
+    "z": "01:29"
+   },
+   {
+    "k": "s",
+    "t": "askm",
+    "z": "01:29"
    }
   ]
  },
@@ -13069,26 +14785,6 @@ window.RASTGELE = [
   "tarih": "15 Ekim 2026 · 20:46",
   "m": [
    {
-    "k": "s",
-    "t": "üstüme geliyolar",
-    "z": "20:46"
-   },
-   {
-    "k": "s",
-    "t": "aglıyorum su an",
-    "z": "20:46"
-   },
-   {
-    "k": "e",
-    "t": "ne konuda",
-    "z": "20:46"
-   },
-   {
-    "k": "e",
-    "t": "üstüne",
-    "z": "20:46"
-   },
-   {
     "k": "e",
     "t": "geldiler",
     "z": "20:46"
@@ -13127,10 +14823,31 @@ window.RASTGELE = [
     "k": "s",
     "t": "anlamıyosun",
     "z": "20:51"
+   },
+   {
+    "k": "s",
+    "t": "kolay bi sey takılmıcak bi sey degil",
+    "z": "20:51"
+   },
+   {
+    "k": "s",
+    "t": "sunu diyip durma",
+    "z": "20:51"
+   },
+   {
+    "k": "e",
+    "t": "tmm askm",
+    "z": "21:09"
+   },
+   {
+    "k": "s",
+    "t": "ben eve geldim",
+    "z": "21:12"
    }
   ]
  },
  {
+  "h": 1,
   "tarih": "15 Ekim 2026 · 23:08",
   "m": [
    {
@@ -13192,6 +14909,71 @@ window.RASTGELE = [
     "k": "s",
     "t": "yerim seni",
     "z": "23:21"
+   }
+  ]
+ },
+ {
+  "tarih": "16 Ekim 2026 · 01:22",
+  "m": [
+   {
+    "k": "s",
+    "t": "hiic",
+    "z": "01:22"
+   },
+   {
+    "k": "e",
+    "t": "hmmm",
+    "z": "01:22"
+   },
+   {
+    "k": "e",
+    "t": "opim",
+    "z": "01:22"
+   },
+   {
+    "k": "s",
+    "t": "opseneeee",
+    "z": "01:23"
+   },
+   {
+    "k": "e",
+    "t": "opcemm",
+    "z": "01:23"
+   },
+   {
+    "k": "e",
+    "t": "bakım sana",
+    "z": "01:23"
+   },
+   {
+    "k": "s",
+    "t": "askm cirkinim ya of",
+    "z": "01:26"
+   },
+   {
+    "k": "e",
+    "t": "ya askm",
+    "z": "01:28"
+   },
+   {
+    "k": "e",
+    "t": "cesur kızlardan hoslanirim",
+    "z": "01:29"
+   },
+   {
+    "k": "s",
+    "t": "bn cesur degilm",
+    "z": "01:31"
+   },
+   {
+    "k": "e",
+    "t": "şaka yapmstm",
+    "z": "01:32"
+   },
+   {
+    "k": "s",
+    "t": "🥺",
+    "z": "01:32"
    }
   ]
  },
@@ -13452,6 +15234,71 @@ window.RASTGELE = [
     "k": "s",
     "t": "suadiyede",
     "z": "17:42"
+   }
+  ]
+ },
+ {
+  "tarih": "17 Ekim 2026 · 02:01",
+  "m": [
+   {
+    "k": "e",
+    "t": "slm",
+    "z": "02:01"
+   },
+   {
+    "k": "e",
+    "t": "bilion",
+    "z": "02:01"
+   },
+   {
+    "k": "e",
+    "t": "ya askm.",
+    "z": "02:05"
+   },
+   {
+    "k": "s",
+    "t": "hı.",
+    "z": "02:05"
+   },
+   {
+    "k": "e",
+    "t": "ya etkiliyon birşeyleri.",
+    "z": "02:05"
+   },
+   {
+    "k": "s",
+    "t": "kalkti mi askm",
+    "z": "02:06"
+   },
+   {
+    "k": "e",
+    "t": "bak ya",
+    "z": "02:06"
+   },
+   {
+    "k": "e",
+    "t": "illa atiyim mı gör",
+    "z": "02:06"
+   },
+   {
+    "k": "e",
+    "t": "diye",
+    "z": "02:06"
+   },
+   {
+    "k": "s",
+    "t": "yaaa ne dedm",
+    "z": "02:06"
+   },
+   {
+    "k": "e",
+    "t": "hiccc biseey",
+    "z": "02:06"
+   },
+   {
+    "k": "s",
+    "t": "askm.",
+    "z": "02:08"
    }
   ]
  },
@@ -13781,6 +15628,136 @@ window.RASTGELE = [
   ]
  },
  {
+  "tarih": "20 Ekim 2026 · 00:07",
+  "m": [
+   {
+    "k": "s",
+    "t": "yoktu aslında",
+    "z": "00:07"
+   },
+   {
+    "k": "e",
+    "t": "e nasil",
+    "z": "00:08"
+   },
+   {
+    "k": "e",
+    "t": "uyudub",
+    "z": "00:08"
+   },
+   {
+    "k": "s",
+    "t": "üşüyodm",
+    "z": "00:08"
+   },
+   {
+    "k": "e",
+    "t": "hee",
+    "z": "00:08"
+   },
+   {
+    "k": "e",
+    "t": "ısıtim",
+    "z": "00:08"
+   },
+   {
+    "k": "e",
+    "t": "askmi",
+    "z": "00:08"
+   },
+   {
+    "k": "s",
+    "t": "🥺 isit",
+    "z": "00:08"
+   },
+   {
+    "k": "e",
+    "t": "kollarimin arasına alirdim",
+    "z": "00:08"
+   },
+   {
+    "k": "e",
+    "t": "seni",
+    "z": "00:08"
+   },
+   {
+    "k": "e",
+    "t": "isinirdin",
+    "z": "00:09"
+   },
+   {
+    "k": "s",
+    "t": "askımm",
+    "z": "00:10"
+   }
+  ]
+ },
+ {
+  "tarih": "20 Ekim 2026 · 02:31",
+  "m": [
+   {
+    "k": "e",
+    "t": "hicbidey",
+    "z": "02:31"
+   },
+   {
+    "k": "s",
+    "t": "uyuyalım mı",
+    "z": "02:32"
+   },
+   {
+    "k": "e",
+    "t": "olr",
+    "z": "02:33"
+   },
+   {
+    "k": "s",
+    "t": "arveles ictim",
+    "z": "02:33"
+   },
+   {
+    "k": "s",
+    "t": "dişim ağrıyo",
+    "z": "02:33"
+   },
+   {
+    "k": "e",
+    "t": "iyi gelir",
+    "z": "02:33"
+   },
+   {
+    "k": "s",
+    "t": "inş",
+    "z": "02:34"
+   },
+   {
+    "k": "e",
+    "t": "ins",
+    "z": "02:34"
+   },
+   {
+    "k": "s",
+    "t": "tmm",
+    "z": "02:34"
+   },
+   {
+    "k": "s",
+    "t": "o zmn iyi geceler",
+    "z": "02:34"
+   },
+   {
+    "k": "e",
+    "t": "iyi geceler",
+    "z": "02:35"
+   },
+   {
+    "k": "e",
+    "t": "optm",
+    "z": "02:37"
+   }
+  ]
+ },
+ {
   "tarih": "20 Ekim 2026 · 17:48",
   "m": [
    {
@@ -13842,6 +15819,71 @@ window.RASTGELE = [
     "k": "s",
     "t": "🥺",
     "z": "18:26"
+   }
+  ]
+ },
+ {
+  "tarih": "21 Ekim 2026 · 11:00",
+  "m": [
+   {
+    "k": "s",
+    "t": "gunaydın",
+    "z": "11:00"
+   },
+   {
+    "k": "e",
+    "t": "günaydın",
+    "z": "11:03"
+   },
+   {
+    "k": "e",
+    "t": "uyudun mu",
+    "z": "11:41"
+   },
+   {
+    "k": "e",
+    "t": "geri",
+    "z": "11:41"
+   },
+   {
+    "k": "e",
+    "t": ":/",
+    "z": "12:44"
+   },
+   {
+    "k": "e",
+    "t": "uyanmadın mı",
+    "z": "13:09"
+   },
+   {
+    "k": "e",
+    "t": "ciktim",
+    "z": "13:44"
+   },
+   {
+    "k": "s",
+    "t": "gısbwuıdj",
+    "z": "13:45"
+   },
+   {
+    "k": "s",
+    "t": "uyumusım",
+    "z": "13:45"
+   },
+   {
+    "k": "e",
+    "t": "aricaktim en son",
+    "z": "13:45"
+   },
+   {
+    "k": "e",
+    "t": "gunaydin",
+    "z": "13:45"
+   },
+   {
+    "k": "s",
+    "t": "aafasaydın",
+    "z": "13:46"
    }
   ]
  },
@@ -13972,6 +16014,71 @@ window.RASTGELE = [
     "k": "e",
     "t": "askm ben içtim onu ya biliyom",
     "z": "20:28"
+   }
+  ]
+ },
+ {
+  "tarih": "22 Ekim 2026 · 22:23",
+  "m": [
+   {
+    "k": "e",
+    "t": "askm",
+    "z": "22:23"
+   },
+   {
+    "k": "e",
+    "t": "karnın nasil",
+    "z": "22:23"
+   },
+   {
+    "k": "s",
+    "t": "iyi su an sükür",
+    "z": "22:23"
+   },
+   {
+    "k": "e",
+    "t": "heh iyi",
+    "z": "22:24"
+   },
+   {
+    "k": "s",
+    "t": "napıyon askm",
+    "z": "22:25"
+   },
+   {
+    "k": "e",
+    "t": "eray+ders+çay",
+    "z": "22:26"
+   },
+   {
+    "k": "e",
+    "t": "devam",
+    "z": "22:26"
+   },
+   {
+    "k": "e",
+    "t": "sen",
+    "z": "22:26"
+   },
+   {
+    "k": "e",
+    "t": "ooooooooooo",
+    "z": "22:27"
+   },
+   {
+    "k": "e",
+    "t": "ölebilir miyim",
+    "z": "22:27"
+   },
+   {
+    "k": "e",
+    "t": "opebilir*",
+    "z": "22:27"
+   },
+   {
+    "k": "s",
+    "t": "öp askmmmm",
+    "z": "22:28"
    }
   ]
  },
@@ -14236,6 +16343,71 @@ window.RASTGELE = [
   ]
  },
  {
+  "tarih": "24 Ekim 2026 · 10:51",
+  "m": [
+   {
+    "k": "e",
+    "t": "günaydınn",
+    "z": "10:51"
+   },
+   {
+    "k": "s",
+    "t": "günaydın",
+    "z": "12:28"
+   },
+   {
+    "k": "e",
+    "t": "gunaydin",
+    "z": "12:29"
+   },
+   {
+    "k": "e",
+    "t": "13.30da mı",
+    "z": "12:32"
+   },
+   {
+    "k": "e",
+    "t": "geliyodu",
+    "z": "12:32"
+   },
+   {
+    "k": "s",
+    "t": "gelmis",
+    "z": "12:32"
+   },
+   {
+    "k": "e",
+    "t": "hee",
+    "z": "12:32"
+   },
+   {
+    "k": "e",
+    "t": "tam olarak neyindi",
+    "z": "12:32"
+   },
+   {
+    "k": "s",
+    "t": "teyzemşn oğlunun oğlu",
+    "z": "12:34"
+   },
+   {
+    "k": "e",
+    "t": "heee",
+    "z": "12:34"
+   },
+   {
+    "k": "e",
+    "t": "napcan simdi",
+    "z": "12:34"
+   },
+   {
+    "k": "s",
+    "t": "bilmiyorm",
+    "z": "12:35"
+   }
+  ]
+ },
+ {
   "tarih": "25 Ekim 2026 · 01:07",
   "m": [
    {
@@ -14301,132 +16473,67 @@ window.RASTGELE = [
   ]
  },
  {
-  "tarih": "26 Ekim 2026 · 10:35",
+  "tarih": "27 Ekim 2026 · 00:13",
   "m": [
    {
-    "k": "e",
-    "t": "gunaydin",
-    "z": "10:35"
-   },
-   {
-    "k": "e",
-    "t": "Allah rahmet eylesin {💙}",
-    "z": "10:51"
+    "k": "s",
+    "t": "napalm",
+    "z": "00:13"
    },
    {
     "k": "s",
-    "t": "gunaydın",
-    "z": "12:32"
+    "t": "girek mi",
+    "z": "00:13"
    },
    {
     "k": "e",
-    "t": "günaydınn",
-    "z": "12:34"
+    "t": "gireek",
+    "z": "00:13"
    },
    {
     "k": "s",
-    "t": "nbr",
-    "z": "12:35"
+    "t": "geldm",
+    "z": "00:23"
    },
    {
     "k": "e",
-    "t": "iyii sen",
-    "z": "12:36"
+    "t": "tmm",
+    "z": "00:24"
+   },
+   {
+    "k": "s",
+    "t": "slm",
+    "z": "02:38"
    },
    {
     "k": "e",
-    "t": "uyudun mu",
-    "z": "13:02"
+    "t": "slmmm",
+    "z": "02:38"
+   },
+   {
+    "k": "s",
+    "t": "askimmm",
+    "z": "02:38"
    },
    {
     "k": "e",
-    "t": "13.30 da randevun var",
-    "z": "13:02"
-   },
-   {
-    "k": "s",
-    "t": "uyumusum",
-    "z": "13:14"
-   },
-   {
-    "k": "s",
-    "t": "randevum yok",
-    "z": "13:14"
-   },
-   {
-    "k": "s",
-    "t": "istedigim saatte",
-    "z": "13:14"
-   },
-   {
-    "k": "s",
-    "t": "gidebiliom",
-    "z": "13:14"
-   }
-  ]
- },
- {
-  "tarih": "27 Ekim 2026 · 17:53",
-  "m": [
-   {
-    "k": "e",
-    "t": "nasil",
-    "z": "17:53"
-   },
-   {
-    "k": "s",
-    "t": "kapandı yine acilmiyo",
-    "z": "17:54"
-   },
-   {
-    "k": "e",
-    "t": "şarja tak beklet",
-    "z": "17:54"
-   },
-   {
-    "k": "e",
-    "t": "servise yollasana telefonunu",
-    "z": "17:55"
-   },
-   {
-    "k": "s",
-    "t": "of",
-    "z": "18:00"
-   },
-   {
-    "k": "e",
-    "t": "askm gwldm ben spoea",
-    "z": "18:08"
-   },
-   {
-    "k": "s",
-    "t": "tamam askm",
-    "z": "18:25"
-   },
-   {
-    "k": "s",
-    "t": "askmm",
-    "z": "18:34"
+    "t": "askmmmmm",
+    "z": "02:39"
    },
    {
     "k": "e",
     "t": "efm",
-    "z": "18:35"
+    "z": "02:39"
    },
    {
     "k": "s",
-    "t": "çok sokıldm",
-    "z": "18:39"
+    "t": "istersen yat ben de yazı animasyon ekleyip kapatıp uyucam",
+    "z": "02:39"
    },
    {
     "k": "e",
-    "t": "videoyu yolladn mj",
-    "z": "18:46"
-   },
-   {
-    "k": "e",
-    "t": "mi",
-    "z": "18:46"
+    "t": "tmm askm",
+    "z": "02:39"
    }
   ]
  },
@@ -14496,6 +16603,71 @@ window.RASTGELE = [
   ]
  },
  {
+  "tarih": "30 Ekim 2026 · 00:41",
+  "m": [
+   {
+    "k": "s",
+    "t": "bakim",
+    "z": "00:41"
+   },
+   {
+    "k": "e",
+    "t": "neye",
+    "z": "00:42"
+   },
+   {
+    "k": "s",
+    "t": "kasına",
+    "z": "00:45"
+   },
+   {
+    "k": "e",
+    "t": "hee",
+    "z": "00:47"
+   },
+   {
+    "k": "s",
+    "t": "oyy yakısıklımmm",
+    "z": "00:54"
+   },
+   {
+    "k": "s",
+    "t": "cpk iyi olmussun askımmmm",
+    "z": "00:54"
+   },
+   {
+    "k": "e",
+    "t": "oyle mii",
+    "z": "00:55"
+   },
+   {
+    "k": "s",
+    "t": "evt askmm",
+    "z": "01:04"
+   },
+   {
+    "k": "e",
+    "t": "ben bakm",
+    "z": "01:05"
+   },
+   {
+    "k": "s",
+    "t": "cok cirknm",
+    "z": "01:07"
+   },
+   {
+    "k": "e",
+    "t": "ya",
+    "z": "01:09"
+   },
+   {
+    "k": "e",
+    "t": "askm",
+    "z": "01:09"
+   }
+  ]
+ },
+ {
   "tarih": "30 Ekim 2026 · 01:50",
   "m": [
    {
@@ -14557,6 +16729,201 @@ window.RASTGELE = [
     "k": "e",
     "t": "gorukfu {💙}",
     "z": "01:53"
+   }
+  ]
+ },
+ {
+  "tarih": "30 Ekim 2026 · 11:38",
+  "m": [
+   {
+    "k": "e",
+    "t": "gunaydin",
+    "z": "11:38"
+   },
+   {
+    "k": "e",
+    "t": "ciktim",
+    "z": "12:02"
+   },
+   {
+    "k": "e",
+    "t": "evdeym",
+    "z": "13:15"
+   },
+   {
+    "k": "s",
+    "t": "gunaydn",
+    "z": "13:34"
+   },
+   {
+    "k": "e",
+    "t": "günaydn",
+    "z": "13:35"
+   },
+   {
+    "k": "s",
+    "t": "nbr",
+    "z": "13:51"
+   },
+   {
+    "k": "s",
+    "t": "naptn",
+    "z": "13:51"
+   },
+   {
+    "k": "e",
+    "t": "cumaya gittim geldm",
+    "z": "13:55"
+   },
+   {
+    "k": "e",
+    "t": "simdi sağlık ocağına",
+    "z": "13:55"
+   },
+   {
+    "k": "e",
+    "t": "gitcem",
+    "z": "13:55"
+   },
+   {
+    "k": "s",
+    "t": "hee ym",
+    "z": "13:56"
+   },
+   {
+    "k": "e",
+    "t": "evrt çıktım simdi",
+    "z": "14:05"
+   }
+  ]
+ },
+ {
+  "tarih": "1 Kasım 2026 · 11:19",
+  "m": [
+   {
+    "k": "e",
+    "t": "hadi bakalm kalkican mi",
+    "z": "11:19"
+   },
+   {
+    "k": "e",
+    "t": "gunaydn",
+    "z": "11:20"
+   },
+   {
+    "k": "s",
+    "t": "gunaydnn",
+    "z": "12:02"
+   },
+   {
+    "k": "e",
+    "t": "oo",
+    "z": "12:05"
+   },
+   {
+    "k": "e",
+    "t": "gunaydnn",
+    "z": "12:05"
+   },
+   {
+    "k": "e",
+    "t": "geri mi uyudub",
+    "z": "12:33"
+   },
+   {
+    "k": "s",
+    "t": "yok cıkcaz birazdn",
+    "z": "12:53"
+   },
+   {
+    "k": "e",
+    "t": "he iyi",
+    "z": "12:57"
+   },
+   {
+    "k": "e",
+    "t": "ben uyudun sandm",
+    "z": "12:57"
+   },
+   {
+    "k": "s",
+    "t": "gidoz",
+    "z": "13:22"
+   },
+   {
+    "k": "e",
+    "t": "tmmm",
+    "z": "13:27"
+   },
+   {
+    "k": "s",
+    "t": "geldm",
+    "z": "13:54"
+   }
+  ]
+ },
+ {
+  "tarih": "2 Kasım 2026 · 01:16",
+  "m": [
+   {
+    "k": "s",
+    "t": "ee askım",
+    "z": "01:16"
+   },
+   {
+    "k": "e",
+    "t": "napiyon",
+    "z": "01:16"
+   },
+   {
+    "k": "e",
+    "t": "hiç konuşamadık bugün",
+    "z": "01:16"
+   },
+   {
+    "k": "e",
+    "t": "çok ozledm",
+    "z": "01:16"
+   },
+   {
+    "k": "s",
+    "t": "belli olmuyo",
+    "z": "01:19"
+   },
+   {
+    "k": "e",
+    "t": "goruom",
+    "z": "01:20"
+   },
+   {
+    "k": "e",
+    "t": "bura neren",
+    "z": "01:20"
+   },
+   {
+    "k": "s",
+    "t": "kol",
+    "z": "01:20"
+   },
+   {
+    "k": "e",
+    "t": "uzaniyom bende",
+    "z": "01:20"
+   },
+   {
+    "k": "e",
+    "t": "ne yaptınız ki",
+    "z": "01:20"
+   },
+   {
+    "k": "e",
+    "t": "morardi",
+    "z": "01:20"
+   },
+   {
+    "k": "s",
+    "t": "askım",
+    "z": "01:20"
    }
   ]
  },

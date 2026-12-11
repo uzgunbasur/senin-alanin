@@ -1451,6 +1451,19 @@
       padding: 20px;
     }
 
+    .yenilik-card { position: relative; overflow: hidden; }
+    .yenilik-card::before { content: ""; position: absolute; inset: -40% -20% auto; height: 70%; background: radial-gradient(closest-side, rgba(244,114,182,.22), transparent), radial-gradient(closest-side at 70% 50%, rgba(96,165,250,.2), transparent); pointer-events: none; }
+    .yenilik-etiket { position: relative; font-size: .72rem; letter-spacing: .2em; color: #fbcfe8; font-weight: 700; }
+    .yenilik-ikon { position: relative; font-size: 2.3rem; margin: 10px 0 2px; display: flex; justify-content: center; gap: 6px; }
+    .yenilik-ikon span { display: inline-block; animation: yenilikZipla 1.6s ease-in-out infinite; }
+    .yenilik-ikon span + span { animation-delay: .8s; }
+    @keyframes yenilikZipla { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    .yenilik-baslik { position: relative; margin: 0 0 12px; font-size: 1.6rem; background: linear-gradient(90deg, #f9a8d4, #93c5fd); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .yenilik-metin { position: relative; margin: 0 0 10px; line-height: 1.6; color: rgba(226,236,255,.88); font-size: .95rem; }
+    .yenilik-vurgu { position: relative; margin: 14px 0; font-weight: 700; line-height: 1.5; color: #fce7f3; font-size: 1.05rem; }
+    .yenilik-liste { position: relative; list-style: none; padding: 10px 12px; margin: 0 0 18px; border-radius: 16px; background: rgba(147,197,253,.07); text-align: left; font-size: .86rem; color: rgba(226,236,255,.8); display: grid; gap: 6px; }
+    .yenilik-card .modal-actions { position: relative; flex-wrap: wrap; }
+
     .modal-backdrop.open {
       display: flex;
       animation: fadeInModal 0.3s ease both;
@@ -2508,6 +2521,26 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="yenilikModal" role="dialog" aria-modal="true" aria-labelledby="yenilikBaslik">
+    <div class="modal-card yenilik-card">
+      <div class="yenilik-etiket">✨ YENİLİKLER</div>
+      <div class="yenilik-ikon" aria-hidden="true"><span>🌸</span><span>🌙</span></div>
+      <h3 id="yenilikBaslik" class="yenilik-baslik">Gül ve Ay</h3>
+      <p class="yenilik-metin">Ateş ve Su'yu bile tek başına oynadığını söylemiştin. Ben de bunun artık böyle olmayacağını sana göstermek istedim.</p>
+      <p class="yenilik-metin">O yüzden ikimiz için bir oyun yaptım: sen pembe Gül'sün, ben mavi Ay. Biri olmadan öbürü kapısına ulaşamıyor.</p>
+      <p class="yenilik-vurgu">Böyle şeylerimiz artık hiç olmayacak.<br>Beraber oynayacağız 💞</p>
+      <ul class="yenilik-liste">
+        <li>🌳 18 bölümlük bir Kalp Ağacı</li>
+        <li>🤝 Biri düğmede beklerken öbürüne yol açılıyor</li>
+        <li>🎉 Sonunda küçük bir sürpriz</li>
+      </ul>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="yenilikSonra">Sonra bakarım</button>
+        <button type="button" class="btn btn-primary" id="yenilikOyna">Hadi beraber oynayalım 💞</button>
+      </div>
+    </div>
+  </div>
+
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
     <img id="lightboxImg" src="" alt="Büyütülmüş fotoğraf" />
   </div>
@@ -2515,7 +2548,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script src="ekstra.js"></script>
-  <script src="oyunlar.js?v=202612111525"></script>
+  <script src="oyunlar.js?v=202612111541"></script>
 
   <script>
     const firebaseConfig = {
@@ -4137,6 +4170,32 @@
         onInvite: (metin) => desktopNotify("🎮 Oyun daveti", metin, "davet"),
         onScore: (g, skor, detay) => logEvent("oyun_skoru", "Oyun Skoru", `${g.ikon} ${g.ad}: ${skor} ${g.birim}${detay ? " · " + detay : ""}`)
       });
+      (function yenilikler() {
+        const SURUM = "gulay_v1";
+        const modal = document.getElementById("yenilikModal");
+        const onizleme = /[?&](onizleme|yenilik)/.test(location.search);
+        const kayit = (baslik, detay) => { if (!onizleme) logEvent("yenilik", baslik, detay); };
+        const kapat = () => { modal.classList.remove("open"); };
+        function goster() {
+          modal.classList.add("open");
+          if (!onizleme) {
+            try { localStorage.setItem("yenilik_" + SURUM, "1"); } catch (e) {}
+            if (db) db.ref("yenilik_goruldu/" + SURUM).set(new Date().toISOString()).catch(() => {});
+          }
+          kayit("Yenilikleri Gördü", "Gül ve Ay duyurusu açıldı (Ateş ve Su mesajı)");
+        }
+        document.getElementById("yenilikOyna").addEventListener("click", () => {
+          kayit("Yenilikler · Hadi oynayalım'a bastı", "Gül ve Ay oyununu açtı");
+          kapat();
+          const sec = document.getElementById("oyunlar"); if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+          setTimeout(() => { try { Ekstra.openGameById("gulay"); } catch (e) { console.error(e); } }, 500);
+        });
+        document.getElementById("yenilikSonra").addEventListener("click", () => { kayit("Yenilikler · Sonra bakarım dedi", "Pencereyi kapattı"); kapat(); });
+        if (/[?&]yenilik/.test(location.search)) { setTimeout(goster, 900); return; }
+        try { if (localStorage.getItem("yenilik_" + SURUM)) return; } catch (e) {}
+        if (!db) return;
+        db.ref("yenilik_goruldu/" + SURUM).once("value").then((s) => { if (!s.val()) setTimeout(goster, 1500); }).catch(() => {});
+      })();
       const gamesPeerName = document.getElementById("gamesPeerName");
       if (db) db.ref("ayarlar/isimler/yoneticiAdi").on("value", (snap) => { gamesPeerName.textContent = snap.val() || identity.yoneticiAdi; });
     }

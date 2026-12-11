@@ -189,7 +189,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script src="hatira-veri.js"></script>
-  <script src="hatira-rastgele.js"></script>
+  <script src="hatira-rastgele.js?v=202612111946"></script>
   <script>
     const firebaseConfig = {
       apiKey: "AIzaSyCezqz7MxlrRDge4MqeRs8aey9zwsg099Q",
@@ -304,11 +304,11 @@
       const body = s.querySelector(".ph-body"), cap = s.querySelector(".rnd-cap"), date = s.querySelector(".ch-date"), btn = s.querySelector(".rnd-btn"),
         info = s.querySelector(".rnd-info"), sonYazi_ = s.querySelector(".rnd-son-yazi");
       let yaziSira = [], hedef = 0, turIc = 0, bekliyor = false, turAnilari = [], basaDondu = false;
-      const GKEY = isAdmin ? "hatira_gorulen_onizleme" : "hatira_gorulen";
+      const GKEY = isAdmin ? "hatira_gorulen2_onizleme" : "hatira_gorulen2";
       let gorulen = new Set();
       try { (JSON.parse(localStorage.getItem(GKEY) || "[]")).forEach(i => gorulen.add(i)); } catch (e) {}
-      const kaydet = () => { try { localStorage.setItem(GKEY, JSON.stringify([...gorulen])); } catch (e) {} if (db && !isAdmin) db.ref("hatira_gorulen").set([...gorulen]).catch(() => {}); };
-      if (db && !isAdmin) db.ref("hatira_gorulen").once("value").then(sn => { (sn.val() || []).forEach(i => gorulen.add(i)); }).catch(() => {});
+      const kaydet = () => { try { localStorage.setItem(GKEY, JSON.stringify([...gorulen])); } catch (e) {} if (db && !isAdmin) db.ref("hatira_gorulen2").set([...gorulen]).catch(() => {}); };
+      if (db && !isAdmin) db.ref("hatira_gorulen2").once("value").then(sn => { (sn.val() || []).forEach(i => gorulen.add(i)); }).catch(() => {});
       function siradaki() {
         let aday = list.map((_, i) => i).filter(i => !gorulen.has(i) && !turAnilari.includes(i));
         if (!aday.length) { gorulen = new Set(turAnilari); basaDondu = true; aday = list.map((_, i) => i).filter(i => !gorulen.has(i)); }

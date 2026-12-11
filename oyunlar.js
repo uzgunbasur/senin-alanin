@@ -515,7 +515,7 @@
     hud("");
     const ref = db.ref("oyun_odalari/" + g.id);
     const presence = ref.child("oyuncular/" + me.rol);
-    let room = {}, match = null, closed = false, overlay = null, loggedNo = null;
+    let room = {}, match = null, closed = false, overlay = null, loggedNo = null, solo = null;
 
     const beat = () => presence.set({ ad: me.ad, ts: ts() });
     beat();
@@ -572,6 +572,11 @@
       b.type = "button"; b.disabled = !opOn;
       b.addEventListener("click", startNew);
       box.appendChild(b);
+      if (g.duo.tek) {
+        const sb = el("button", "ek-btn", "🎮 Tek başına dene");
+        sb.type = "button"; sb.style.marginTop = "8px"; sb.addEventListener("click", startSolo);
+        box.appendChild(sb);
+      }
       box.appendChild(el("p", "ek-sub ek-hintline", opOn ? "İkiniz de odadasınız, başlatabilirsin." : `${nameOf(opp)} sitede oyunlar bölümüne girince ya da bildirimdeki "Katıl"a basınca başlayabilirsiniz. Bu pencereyi açık tut.`));
     }
 
@@ -583,8 +588,47 @@
       st.appendChild(overlay);
     }
 
+    function startSolo() {
+      if (match) return;
+      clearOverlay(); st.innerHTML = "";
+      let state = g.duo.init({ now: now, me: me.rol, opp }), done = false;
+      const view = { v: null };
+      const api = {
+        g, me, opp, stage: st, now, hud, solo: true,
+        names: { [me.rol]: me.ad, [opp]: nameOf(opp) },
+        host: true,
+        data: () => state,
+        set: (o) => { const n = Object.assign({}, state); Object.keys(o).forEach(k => { const p = k.split("/"); if (p.length === 2) { n[p[0]] = Object.assign({}, n[p[0]] || {}); if (o[k] == null) delete n[p[0]][p[1]]; else n[p[0]][p[1]] = o[k]; } else if (o[k] == null) delete n[k]; else n[k] = o[k]; }); state = n; setTimeout(() => { if (solo && view.v) view.v.update(state); }, 0); },
+        finish: (kazanan, detay) => {
+          if (done) return; done = true;
+          log(`Tek Başına: ${g.ad}`, "Hepsini bitirdi. " + (detay || ""));
+          showOverlay((o) => {
+            o.dataset.no = "solo";
+            o.append(el("div", "ek-big", "🎉"), el("div", "ek-sub", "Tek başına bitirdin!"));
+            if (detay) o.appendChild(el("div", "ek-sub", detay.replace("Birlikte başardınız! ", "")));
+            const btns = el("div", "ek-row-btns");
+            const again = el("button", "ek-btn ek-btn-pri", "Tekrar Dene"); again.type = "button"; again.addEventListener("click", () => { stopSolo(); startSolo(); });
+            const back = el("button", "ek-btn", "Odaya Dön"); back.type = "button"; back.addEventListener("click", () => { stopSolo(); sync(); });
+            btns.append(again, back); o.appendChild(btns);
+          });
+        },
+        onResize: (cb) => { games.resizeCb = cb; },
+        exit: () => { stopSolo(); sync(); }
+      };
+      solo = view;
+      log(`Tek Başına: ${g.ad}`, "Tek başına denemeye başladı.");
+      view.v = g.duo.mount(api);
+      view.v.update(state);
+    }
+    function stopSolo() {
+      if (!solo) return;
+      const v = solo.v; solo = null;
+      if (v && v.destroy) { try { v.destroy(); } catch (e) { console.error(e); } }
+      clearOverlay(); games.resizeCb = null; hud(""); st.innerHTML = "";
+    }
+
     function sync() {
-      if (closed) return;
+      if (closed || solo) return;
       const op = room.oyuncular && room.oyuncular[opp];
       const opOn = fresh(op);
       if (!match) {
@@ -649,6 +693,7 @@
     games.cleanup = () => {
       closed = true;
       clearInterval(beatT); clearInterval(checkT);
+      stopSolo();
       ref.off("value");
       presence.remove();
       destroyMatch();
@@ -1623,13 +1668,16 @@
       "################################"] }
   ];
   const GA = {
+    tek: true,
     init: () => ({ lvl: 0, reset: 0, olum: 0 }),
     mount(api) {
       const sh = duoShell(api);
-      const myC = api.me.rol === "kullanici" ? "A" : "B";        // A = pembe (Sude), B = mavi (Enes)
+      const SOLO = !!api.solo;
+      let myC = SOLO ? "A" : (api.me.rol === "kullanici" ? "A" : "B");        // A = pembe (Sude), B = mavi (Enes)
+      const rolOf = (c) => c === "A" ? "kullanici" : "yonetici";
       const COL = { A: { body: "#f9a8d4", dark: "#db2777", ic: "🌸" }, B: { body: "#7cb8ff", dark: "#2563eb", ic: "🌙" } };
       const nameOfC = (c) => api.names[c === "A" ? "kullanici" : "yonetici"] || (c === "A" ? "Sude" : "Enes");
-      sh.status.textContent = `Sen: ${COL[myC].ic} ${myC === "A" ? "pembe" : "mavi"} · ${nameOfC(myC === "A" ? "B" : "A")}: ${COL[myC === "A" ? "B" : "A"].ic}`;
+      if (SOLO) sh.status.textContent = "🎮 Tek başına deneme · ⇄ ile karakter değiştir"; else sh.status.textContent = `Sen: ${COL[myC].ic} ${myC === "A" ? "pembe" : "mavi"} · ${nameOfC(myC === "A" ? "B" : "A")}: ${COL[myC === "A" ? "B" : "A"].ic}`;
       const wrap = el("div"); wrap.style.cssText = "position:relative;width:100%;flex:1;min-height:0;display:flex;align-items:center;justify-content:center";
       const cv = document.createElement("canvas"); cv.style.cssText = "display:block;border-radius:14px;touch-action:none";
       wrap.appendChild(cv); sh.body.appendChild(wrap);
@@ -1644,17 +1692,37 @@
         const on = (e) => { e.preventDefault(); keys[k] = true; }, off = () => { keys[k] = false; };
         b.addEventListener("pointerdown", on); ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, off)); return b; };
       const lr = el("div"); lr.style.cssText = "display:flex;gap:10px"; lr.append(mk("◀", "l"), mk("▶", "r"));
-      pad.append(lr, mk("⤒", "j")); sh.body.appendChild(pad);
+      let swBtn = null;
+      if (SOLO) {
+        swBtn = el("button", "ek-btn", ""); swBtn.type = "button"; swBtn.style.cssText = "min-width:64px;min-height:52px;font-size:1.05rem;touch-action:none";
+        swBtn.addEventListener("pointerdown", (e) => { e.preventDefault(); swap(); });
+        const rt = el("div"); rt.style.cssText = "display:flex;gap:10px"; rt.append(swBtn, mk("⤒", "j"));
+        pad.append(lr, rt);
+        const ex = el("button", "ek-btn", "Odaya dön"); ex.type = "button"; ex.style.cssText = "font-size:.75rem;padding:4px 10px;align-self:center;margin-top:4px";
+        ex.addEventListener("click", () => api.exit && api.exit());
+        sh.body.appendChild(pad); sh.body.appendChild(ex);
+      } else pad.append(lr, mk("⤒", "j")), sh.body.appendChild(pad);
       const km = { ArrowLeft: "l", a: "l", A: "l", ArrowRight: "r", d: "r", D: "r", ArrowUp: "j", w: "j", W: "j", " ": "j" };
-      const kd = (e) => { if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return; const k = km[e.key]; if (k) { e.preventDefault(); keys[k] = true; } };
+      const kd = (e) => { if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+        if (SOLO && (e.key === "Tab" || e.key === "Shift" || e.key === "e" || e.key === "E" || e.key === "q" || e.key === "Q")) { e.preventDefault(); if (!e.repeat) swap(); return; }
+        const k = km[e.key]; if (k) { e.preventDefault(); keys[k] = true; } };
       const ku = (e) => { const k = km[e.key]; if (k) keys[k] = false; };
       addEventListener("keydown", kd); addEventListener("keyup", ku);
 
       /* canlı konum */
-      const roomRef = games.opts.db.ref("oyun_odalari/" + api.g.id + "/canli");
-      const myRef = roomRef.child(api.me.rol), opRef = roomRef.child(api.opp);
+      const roomRef = SOLO ? null : games.opts.db.ref("oyun_odalari/" + api.g.id + "/canli");
+      const myRef = SOLO ? null : roomRef.child(api.me.rol), opRef = SOLO ? null : roomRef.child(api.opp);
       let remote = null, rx = 0, ry = 0, rf = 1, rseen = false;
-      opRef.on("value", (s) => { remote = s.val(); if (remote) remote.rt = Date.now(); });
+      if (opRef) opRef.on("value", (s) => { remote = s.val(); if (remote) remote.rt = Date.now(); });
+      const bodies = {};
+      const NOKEYS = { l: false, r: false, j: false };
+      function swap() {
+        if (!SOLO || !bodies.A) return;
+        if (bodies[myC]) bodies[myC].vx = 0;
+        keys.l = keys.r = keys.j = false;
+        myC = myC === "A" ? "B" : "A"; me = bodies[myC]; updSw();
+      }
+      function updSw() { if (swBtn) swBtn.textContent = "⇄ " + (myC === "A" ? "🌙" : "🌸"); }
 
       let cur = {}, lvl = -1, resetNo = null, L = null, me = null, dying = false, hostBusy = -1, flash = 0, lastSend = 0, lastSent = "";
       const ROWS = 18, COLS = 32, PW = 0.7, PH = 0.9;
@@ -1668,10 +1736,15 @@
         }));
         tip.textContent = `Bölüm ${n + 1}/${GA_LEVELS.length} · ${g.ad} — ${g.ipucu}`;
       }
-      function spawn() { const s = L.starts[myC]; me = { x: s.x + 0.15, y: s.y + 0.1, vx: 0, vy: 0, g: false, f: 1 }; dying = false; }
+      function mkBody(c) { const s = L.starts[c]; return { x: s.x + 0.15, y: s.y + 0.1, vx: 0, vy: 0, g: false, f: 1 }; }
+      function spawn() {
+        if (SOLO) { bodies.A = mkBody("A"); bodies.B = mkBody("B"); me = bodies[myC]; updSw(); }
+        else me = mkBody(myC);
+        dying = false;
+      }
       const at = (x, y) => (y < 0 || y >= ROWS || x < 0 || x >= COLS) ? "#" : L.g[y][x];
       function pressed(n) {
-        const ps = [me]; if (remote && remote.l === lvl && Date.now() - (remote.rt || 0) < 6000) ps.push({ x: remote.x, y: remote.y });
+        const ps = SOLO ? [bodies.A, bodies.B] : [me]; if (!SOLO && remote && remote.l === lvl && Date.now() - (remote.rt || 0) < 6000) ps.push({ x: remote.x, y: remote.y });
         return L.buttons[n].some(b => ps.some(p => p && p.x < b.x + 1 && p.x + PW > b.x && p.y + PH > b.y + 0.5 && p.y < b.y + 1));
       }
       let pr1 = false, pr2 = false;
@@ -1684,10 +1757,10 @@
       function overlapTiles(p, fn) { for (let y = Math.floor(p.y); y <= Math.floor(p.y + PH - 1e-4); y++) for (let x = Math.floor(p.x); x <= Math.floor(p.x + PW - 1e-4); x++) fn(x, y); }
       function die(why) {
         if (dying) return; dying = true; flash = 1;
-        api.set({ reset: api.now(), olum: (cur.olum || 0) + 1, olen: api.me.rol, neden: why, kapi_yonetici: null, kapi_kullanici: null });
-        log("Gül ve Ay", `Bölüm ${lvl + 1}: ${why}`);
+        api.set({ reset: api.now(), olum: (cur.olum || 0) + 1, olen: rolOf(myC), neden: why, kapi_yonetici: null, kapi_kullanici: null });
+        if (!SOLO) log("Gül ve Ay", `Bölüm ${lvl + 1}: ${why}`);
       }
-      function stepPhys(dt) {
+      function stepPhys(dt, keys) {
         const sp = 7, acc = 90;
         const want = (keys.r ? 1 : 0) - (keys.l ? 1 : 0);
         if (want) me.f = want;
@@ -1723,11 +1796,12 @@
         });
         const d = L.doors[myC], cx = me.x + PW / 2, cy = me.y + PH / 2;
         const onDoor = d && me.g && cx > d.x && cx < d.x + 1 && cy > d.y - 0.2 && cy < d.y + 1;
-        const key = "kapi_" + api.me.rol;
+        const key = "kapi_" + rolOf(myC);
         if (onDoor && cur[key] !== lvl) { api.set({ [key]: lvl }); cur[key] = lvl; }
         else if (!onDoor && cur[key] === lvl) { api.set({ [key]: null }); cur[key] = null; }
       }
       function send() {
+        if (SOLO) return;
         const t = Date.now(); if (t - lastSend < 70) return;
         const o = { x: +me.x.toFixed(3), y: +me.y.toFixed(3), f: me.f, l: lvl };
         const s = JSON.stringify(o); if (s === lastSent && t - lastSend < 2000) return;
@@ -1794,8 +1868,9 @@
         const gems = cur.gems || {};
         L.gems.forEach(g => { if (gems[lvl + "_" + g.i]) return; heart((g.x + 0.5) * T, (g.y + 0.5) * T + Math.sin(tm / 400 + g.i) * T * 0.08, T * 0.8, g.c === "A" ? "#f472b6" : "#60a5fa"); });
         const opC = myC === "A" ? "B" : "A";
-        if (remote && remote.l === lvl) { if (!rseen) { rx = remote.x; ry = remote.y; rseen = true; } drawChar(rx, ry, opC, remote.f || 1, nameOfC(opC), true); }
-        if (me) drawChar(me.x, me.y, myC, me.f, "Sen", false);
+        if (SOLO) { const o = myC === "A" ? "B" : "A"; if (bodies[o]) drawChar(bodies[o].x, bodies[o].y, o, bodies[o].f, nameOfC(o), true); }
+        else if (remote && remote.l === lvl) { if (!rseen) { rx = remote.x; ry = remote.y; rseen = true; } drawChar(rx, ry, opC, remote.f || 1, nameOfC(opC), true); }
+        if (me) drawChar(me.x, me.y, myC, me.f, SOLO ? "▼ " + nameOfC(myC) : "Sen", false);
         if (flash > 0) { ctx.fillStyle = `rgba(168,85,247,${flash * 0.45})`; ctx.fillRect(0, 0, W, H); }
       }
 
@@ -1805,7 +1880,21 @@
         if (!L || !me) return;
         const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
         pr1 = pressed(1); pr2 = pressed(2);
-        if (!dying) { acc += dt; while (acc >= 1 / 120) { stepPhys(1 / 120); acc -= 1 / 120; if (dying) break; } if (!dying) { interact(); send(); } }
+        if (!dying) {
+          acc += dt;
+          while (acc >= 1 / 120) {
+            if (SOLO) {
+              const act = myC;
+              for (const c of ["A", "B"]) { myC = c; me = bodies[c]; stepPhys(1 / 120, c === act ? keys : NOKEYS); if (dying) break; }
+              if (!dying) { myC = act; me = bodies[act]; }
+            } else stepPhys(1 / 120, keys);
+            acc -= 1 / 120; if (dying) break;
+          }
+          if (!dying) {
+            if (SOLO) { const act = myC; for (const c of ["A", "B"]) { myC = c; me = bodies[c]; interact(); } myC = act; me = bodies[act]; }
+            else { interact(); send(); }
+          }
+        }
         if (remote) { const k = Math.min(1, dt * 14); rx += (remote.x - rx) * k; ry += (remote.y - ry) * k; }
         flash = Math.max(0, flash - dt * 1.5);
         draw(t);
@@ -1813,14 +1902,15 @@
       raf = requestAnimationFrame(frame);
 
       return {
+        _b: bodies,
         update(d) {
           cur = Object.assign({}, d);
           const n = Math.min(GA_LEVELS.length - 1, d.lvl || 0);
-          if (n !== lvl) { lvl = n; loadLevel(n); spawn(); rseen = false; resetNo = d.reset; if (n > 0) log("Gül ve Ay", `Bölüm ${n} geçildi`); }
+          if (n !== lvl) { lvl = n; loadLevel(n); spawn(); rseen = false; resetNo = d.reset; if (n > 0 && !SOLO) log("Gül ve Ay", `Bölüm ${n} geçildi`); }
           else if (d.reset !== resetNo) { resetNo = d.reset; spawn(); flash = 1; }
           const tot = L.gems.length, got = L.gems.filter(g => (d.gems || {})[lvl + "_" + g.i]).length;
           api.hud(`Bölüm ${lvl + 1}/${GA_LEVELS.length} · 💖 ${got}/${tot}${d.olum ? ` · 🔥 ${d.olum}` : ""}`);
-          if (d.neden && d.reset && api.now() - d.reset < 2500) tip.textContent = `💜 ${d.neden}! Baştan... Birlikte yine deneyin.`;
+          if (d.neden && d.reset && api.now() - d.reset < 2500) tip.textContent = `💜 ${d.neden}! Baştan... ${SOLO ? "Yine dene." : "Birlikte yine deneyin."}`;
           if (api.host && d.kapi_yonetici === lvl && d.kapi_kullanici === lvl && hostBusy !== lvl) {
             hostBusy = lvl;
             const allGems = Object.keys(d.gems || {}).length, total = GA_LEVELS.reduce((s, g) => s + g.map.join("").replace(/[^hj]/g, "").length, 0);
@@ -1830,7 +1920,7 @@
         },
         destroy() {
           cancelAnimationFrame(raf); removeEventListener("keydown", kd); removeEventListener("keyup", ku);
-          opRef.off("value"); myRef.remove();
+          if (opRef) { opRef.off("value"); myRef.remove(); }
         }
       };
     }

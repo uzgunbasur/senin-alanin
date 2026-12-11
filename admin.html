@@ -486,7 +486,7 @@
     if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
     (function yenilikKarti() {
-      const SURUM = "yenilik_v4", durum = document.getElementById("yenilikDurum"), btn = document.getElementById("yenilikTekrarBtn");
+      const SURUM = "yenilik_v5", durum = document.getElementById("yenilikDurum"), btn = document.getElementById("yenilikTekrarBtn");
       if (!durum) return;
       db.ref("yenilik_goruldu/" + SURUM).on("value", (s) => {
         const v = s.val();

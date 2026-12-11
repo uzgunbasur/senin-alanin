@@ -675,6 +675,7 @@
         case "iliski_yanit_yaziyor": return { label: "Yanıt Kutusuna Tıkladı", cls: "badge-gold" };
         case "iliski_mektup_kapatti": return { label: "Mektubu Kapattı", cls: "badge-gold" };
         case "dini_soz": return { label: "🤲 Kalbine Bir Söz", cls: "badge-amber" };
+      case "hikaye_gorus": return { label: "💭 " + (item.baslik || "Görüş"), cls: "badge-rose" };
         case "hatira_sayfasi": return { label: "💌 Hikayemiz · " + (item.baslik || ""), cls: "badge-rose" };
         default: return { label: item.baslik || "Etkinlik", cls: "badge-blue" };
       }
@@ -1036,7 +1037,7 @@
 
       attachDesktopNotifs();
       watchCollection("etkinlikler", document.getElementById("etkinliklerList"), document.getElementById("etkinlikCount"), "Henüz bir etkileşim yok.", (items) => {
-        const h = items.filter(x => x.tur === "hatira_sayfasi" || x.tur === "dini_soz");
+        const h = items.filter(x => x.tur === "hatira_sayfasi" || x.tur === "dini_soz" || x.tur === "hikaye_gorus");
         document.getElementById("hikayeCount").textContent = String(h.length);
         renderList(document.getElementById("hikayeList"), h, "etkinlikler", "Henüz Bizim Hikayemiz ile ilgili bir hareket yok.");
       });

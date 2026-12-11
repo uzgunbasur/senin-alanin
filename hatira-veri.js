@@ -527,6 +527,8 @@ window.HATIRA = {
 
     { tur: "soz", metin: "Bu sayfayı yapmamın tek bir sebebi var: Silmek zorunda kaldığın geçmişimizi bir kere daha görmeni istedim. Belki bir mesajda gülümsersin, belki bir \"aşkım\"da o geceyi hatırlarsın. Biraz bile hatırlarsan, bu sayfa amacına ulaştı demektir." },
 
+    { tur: "rastgele", etiket: "Bir an daha", baslik: "Rastgele bir anımız" },
+
     { tur: "soz", metin: "Biz bu mesajlarla, bir kere bile görüntülü konuşmadan 6 ay dayandık. Aşkın büyüklüğünü sen düşün." },
 
     {

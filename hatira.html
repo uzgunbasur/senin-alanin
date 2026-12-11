@@ -122,6 +122,30 @@
     .hearts { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
     .hearts span { position: absolute; bottom: -40px; font-size: 22px; animation: up 3.2s ease-in forwards; }
     @keyframes up { to { transform: translateY(-110vh) rotate(25deg); opacity: 0; } }
+    /* rastgele an */
+    .rnd-cap { font-family: var(--serif); font-style: italic; color: var(--pink); font-size: 1.05rem; line-height: 1.6; margin-top: 10px; min-height: 3.2em; transition: opacity .3s; }
+    .rnd-cap.out, .rnd .ph-body.out { opacity: 0; }
+    .rnd .ph-body { transition: opacity .3s; min-height: 260px; }
+    .rnd .b { opacity: 0; transform: translateY(6px); transition: all .35s; }
+    .rnd .b.show { opacity: 1; transform: none; }
+    .rnd-btn { display: block; margin: 16px auto 0; border: 0; cursor: pointer; font: inherit; font-weight: 600; font-size: .98rem;
+      color: #0d1b3e; background: linear-gradient(135deg, #fce7f3, #dbeafe); padding: 13px 26px; border-radius: 999px; box-shadow: 0 8px 28px rgba(249,168,212,.25); }
+    .rnd-btn:active { transform: scale(.97); }
+    /* görüş penceresi */
+    .gr-bg { position: fixed; inset: 0; z-index: 60; background: rgba(3, 7, 20, .72); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; transition: opacity .35s; }
+    .gr-bg.open { opacity: 1; }
+    .gr-box { position: relative; width: 100%; max-width: 420px; background: linear-gradient(160deg, #13234d, #0a1530); border: 1px solid var(--line); border-radius: 24px; padding: 26px 22px 20px; text-align: center; box-shadow: 0 24px 70px rgba(0,0,0,.5); }
+    .gr-x { position: absolute; top: 7px; right: 9px; width: 18px; height: 18px; border: 0; background: none; color: rgba(185, 200, 230, .22); font-size: 11px; line-height: 18px; cursor: pointer; padding: 0; }
+    .gr-ic { font-size: 2.2rem; }
+    .gr-box h3 { font-family: var(--serif); font-size: 1.3rem; margin: 8px 0 6px; }
+    .gr-box p { color: var(--soft); font-size: .92rem; line-height: 1.55; }
+    .gr-box textarea { width: 100%; min-height: 110px; margin-top: 14px; resize: vertical; border-radius: 14px; border: 1px solid var(--line); background: rgba(5, 11, 29, .6); color: var(--text); font: inherit; font-size: .95rem; padding: 12px; outline: none; }
+    .gr-box textarea:focus { border-color: rgba(155, 214, 255, .45); }
+    .gr-row { display: flex; gap: 10px; margin-top: 14px; }
+    .gr-row button { flex: 1; border-radius: 999px; padding: 12px; font: inherit; font-weight: 600; cursor: pointer; }
+    .gr-send { border: 0; color: #0d1b3e; background: linear-gradient(135deg, #fce7f3, #dbeafe); }
+    .gr-del { border: 1px solid var(--line); background: transparent; color: var(--soft); }
+    .gr-ok { margin-top: 12px; color: var(--pink); font-size: .9rem; min-height: 1.2em; }
   </style>
 </head>
 <body>
@@ -149,6 +173,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script src="hatira-veri.js"></script>
+  <script src="hatira-rastgele.js"></script>
   <script>
     const firebaseConfig = {
       apiKey: "AIzaSyCezqz7MxlrRDge4MqeRs8aey9zwsg099Q",
@@ -164,13 +189,13 @@
     try { if (!firebase.apps.length) firebase.initializeApp(firebaseConfig); db = firebase.database(); } catch (e) { console.error(e); }
     const isAdmin = new URLSearchParams(location.search).has("onizleme");
     const logged = new Set();
-    function logEvent(baslik, detay, once) {
+    function logEvent(baslik, detay, once, tur) {
       if (!db || isAdmin) return;
       if (once && logged.has(baslik + detay)) return;
       logged.add(baslik + detay);
       const now = new Date();
       db.ref("etkinlikler").push({
-        tur: "hatira_sayfasi", baslik, detay: detay || "", kullanici: "Sude",
+        tur: tur || "hatira_sayfasi", baslik, detay: detay || "", kullanici: "Sude",
         tarih: new Intl.DateTimeFormat("tr-TR", { day: "2-digit", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(now),
         zamanDamgasi: now.toISOString(), timestamp: firebase.database.ServerValue.TIMESTAMP
       }).catch(() => {});
@@ -227,6 +252,99 @@
     $("#lb").addEventListener("click", () => $("#lb").classList.remove("open"));
     function openSS(src, baslik) { $("#lbImg").src = src; $("#lb").classList.add("open"); logEvent("Hatıra Ekran Görüntüsüne Baktı", baslik, true); }
 
+    /* her tıklamada farklı bir romantik an */
+    const RND_YAZI = [
+      "Bunu hatırlıyor musun? Ben her kelimesini hatırlıyorum.",
+      "O gece de böyleydik. Hiç sıkılmadan, saatlerce.",
+      "Bak, ne kadar çok seviyormuşuz birbirimizi...",
+      "Bu konuşmayı okurken yüzün biraz olsun gülümsedi mi?",
+      "Biz böyle iki kişiydik. Hâlâ da öyleyiz bence.",
+      "Sıradan bir geceydi, ama seninle hiçbir gece sıradan olmadı.",
+      "Bunu yazan kız sendin. Ben o kızı hâlâ çok özlüyorum.",
+      "Her \"aşkım\" dediğinde kalbim biraz daha senin oldu.",
+      "Kilometrelerce uzaktaydın ama hiç bu kadar yakın hissetmemiştim.",
+      "Bu mesajları sen silmek zorunda kaldın. Ben senin için sakladım.",
+      "Gece 3'te, uykusuz, ama mutlu. Biz buyduk.",
+      "Bir an dur ve düşün: Bu kadar sevilmek ne güzeldi, değil mi?",
+      "Belki unuttun. Ama bu an gerçekten yaşandı.",
+      "Okurken o geceyi hatırladıysan, bu sayfa işini yaptı demektir.",
+      "Sen bana böyle yazardın. Ben de sana hep böyle yazacağım.",
+      "Bazı şeyler silinir. Ama böyle hissettirdiklerin silinmez.",
+      "Bu mesajda biraz sen, biraz ben, çokça biz var.",
+      "Her birine bakınca seni biraz daha özlüyorum.",
+      "Hatırlamasan bile kalbin hatırlıyordur.",
+      "Bir tane daha bak. Sonra bir tane daha... Hepsi bizim."
+    ];
+    let rndGoruldu = 0, gorusAcildi = false;
+    function rastgeleBolum(ch) {
+      const list = (window.RASTGELE || []).slice();
+      const s = document.createElement("section"); s.className = "chapter rnd";
+      s.innerHTML = `<div class="ch-head"><span class="ch-num"></span><h2 class="ch-title"></h2><div class="ch-date"></div><p class="rnd-cap"></p></div>
+        <div class="phone"><div class="ph-top"><div class="ph-av">E</div><div><div class="ph-name">Enes</div><div class="ph-sub">Instagram</div></div></div><div class="ph-body"></div></div>
+        <button class="rnd-btn" type="button">💌 Başka bir anımızı göster</button>`;
+      s.querySelector(".ch-num").textContent = ch.etiket || "Bir an daha";
+      s.querySelector(".ch-title").textContent = ch.baslik || "Rastgele bir anımız";
+      const body = s.querySelector(".ph-body"), cap = s.querySelector(".rnd-cap"), date = s.querySelector(".ch-date"), btn = s.querySelector(".rnd-btn");
+      let sira = [], yaziSira = [];
+      const karistir = (n) => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+      let son = -1, sonYazi = -1;
+      function goster() {
+        if (!list.length) return;
+        if (!sira.length) { sira = karistir(list.length); if (sira[0] === son && sira.length > 1) sira.push(sira.shift()); }
+        if (!yaziSira.length) { yaziSira = karistir(RND_YAZI.length); if (yaziSira[0] === sonYazi && yaziSira.length > 1) yaziSira.push(yaziSira.shift()); }
+        const k = sira.shift(), y = yaziSira.shift(); son = k; sonYazi = y;
+        const an = list[k];
+        body.classList.add("out"); cap.classList.add("out");
+        setTimeout(() => {
+          body.innerHTML = ""; date.textContent = an.tarih; cap.textContent = RND_YAZI[y];
+          const d = document.createElement("div"); d.className = "ph-day"; d.textContent = an.tarih; body.appendChild(d);
+          const bs = an.m.map(m => { const b = document.createElement("div"); b.className = "b " + (m.k === "s" ? "me" : "him"); b.textContent = m.t;
+            if (m.z) { const t = document.createElement("span"); t.className = "t"; t.textContent = m.z; b.appendChild(t); } body.appendChild(b); return b; });
+          body.classList.remove("out"); cap.classList.remove("out");
+          bs.forEach((b, j) => setTimeout(() => b.classList.add("show"), 120 + j * 140));
+        }, 300);
+        rndGoruldu++;
+        logEvent("Rastgele Anıya Baktı", rndGoruldu + ". an · " + an.tarih, false);
+        if (rndGoruldu === 3) setTimeout(gorusSor, 120 + an.m.length * 140 + 2600);
+      }
+      btn.addEventListener("click", () => { goster(); if (Math.random() < .3) hearts(5); });
+      s._onIn = () => { goster(); };
+      observer.observe(s);
+      return s;
+    }
+
+    /* "Senin görüşün ne?" — Yolla da Sil de Enes'e gider */
+    function gorusSor() {
+      if (gorusAcildi) return; gorusAcildi = true;
+      const bg = document.createElement("div"); bg.className = "gr-bg";
+      bg.innerHTML = `<div class="gr-box" role="dialog" aria-label="Senin görüşün ne?">
+        <button class="gr-x" type="button" aria-label="Kapat">✕</button>
+        <div class="gr-ic">💭</div><h3>Senin görüşün ne?</h3>
+        <p>Bunlara bakınca ne hissettin? Hiç etkilendin mi? Aklından geçen ne varsa yaz.</p>
+        <textarea placeholder="Buraya yazabilirsin..."></textarea>
+        <div class="gr-row"><button class="gr-del" type="button">Sil</button><button class="gr-send" type="button">Yolla 💌</button></div>
+        <div class="gr-ok"></div></div>`;
+      document.body.appendChild(bg); requestAnimationFrame(() => bg.classList.add("open"));
+      logEvent("Görüş Penceresi Açıldı", "Rastgele anılara baktıktan sonra", true, "hikaye_gorus");
+      const ta = bg.querySelector("textarea"), ok = bg.querySelector(".gr-ok");
+      const kapat = (ms) => setTimeout(() => { bg.classList.remove("open"); setTimeout(() => bg.remove(), 400); }, ms);
+      bg.querySelector(".gr-send").addEventListener("click", () => {
+        const t = ta.value.trim(); if (!t) { ok.textContent = "Bir şey yazmadın 🥺"; ta.focus(); return; }
+        logEvent("Görüş · YOLLADI", t, false, "hikaye_gorus");
+        ok.textContent = "Gönderildi 💙"; hearts(12); kapat(1300);
+      });
+      bg.querySelector(".gr-del").addEventListener("click", () => {
+        const t = ta.value.trim();
+        logEvent("Görüş · SİLDİ (gitmedi sanıyor)", t || "(boşken sile bastı)", false, "hikaye_gorus");
+        ta.value = ""; ok.textContent = "Silindi."; kapat(900);
+      });
+      bg.querySelector(".gr-x").addEventListener("click", () => {
+        const t = ta.value.trim();
+        logEvent("Görüş · Cevap vermeden kapattı", t ? "Yazıp yollamadığı: " + t : "(hiçbir şey yazmadı)", false, "hikaye_gorus");
+        kapat(0);
+      });
+    }
+
     /* bölümleri kur */
     const box = $("#chapters");
     const observer = new IntersectionObserver((ents) => ents.forEach(e => {
@@ -239,6 +357,7 @@
         q.innerHTML = `<span class="h">♡</span><p></p>`; q.querySelector("p").textContent = ch.metin;
         box.appendChild(q); observer.observe(q); return;
       }
+      if (ch.tur === "rastgele") { box.appendChild(rastgeleBolum(ch)); return; }
       if (ch.tur === "kelimeler") {
         const s = document.createElement("section"); s.className = "chapter";
         s.innerHTML = `<div class="ch-head"><span class="ch-num"></span><h2 class="ch-title"></h2><p class="ch-text"></p></div><div class="words"></div>`;

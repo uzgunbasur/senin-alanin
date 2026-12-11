@@ -2817,9 +2817,7 @@
       const HIKAYE_EKSIK = false;
       const adimlar = [
         ...(HIKAYE_EKSIK ? [{ ikon: "🛠️", baslik: "Küçük bir not", metin: "Bütün mesajlarımızı eklemeye yetiştiremedim. Şimdilik son haftalarımızdan birkaç an var. 15 Mayıs'ta ilk konuştuğumuz gün, numaranı almak için uğraştığım günler, sevgili olduğumuz an... Onlar da çok yakında buraya gelecek 💌", evet: "Tamam, anladım", hayir: "Gelince bakarım" }] : []),
-        { ikon: "🥺", baslik: "Önce bir söz ver", metin: "Bu sayfa seni biraz duygusal yapabilir. Ama içindekiler normalde seni mutlu edecek şeyler. O yüzden stres yapma, kendini yorma; sadece oku ve gülümse.", evet: "Söz veriyorum", hayir: "Şimdi değil" },
-        { ikon: "🌙", baslik: "Hiçbir şeyi düşünme", metin: "Şu an hiçbir karar vermene gerek yok. Geçmişi, sonrasını, kimin ne diyeceğini boş ver. Sadece o anlara geri dön ve tadını çıkar.", evet: "Tamam, düşünmüyorum", hayir: "Sonra bakarım" },
-        { ikon: "💌", baslik: "Hazırsan başlayalım", metin: "Acele etme, sakin bir anında aç. Bu anlar hep bizimdi, hâlâ da öyle. Ben her zaman burada olacağım.", evet: "Hazırım, aç", hayir: "Biraz sonra" }
+        { ikon: "💌", baslik: "Hazırsan başlayalım", metin: "Burası sana aşkımızı ve birlikte yaşadıklarımızı hatırlatmak için var. Biraz duygusal yapabilir ama içindekiler seni mutlu edecek şeyler. Stres yapma, hiçbir şeyi düşünme; sadece o anlara geri dön ve gülümse. Bu anlar hep bizimdi, hâlâ da öyle.", evet: "Hazırım, aç", hayir: "Sonra bakarım" }
       ];
       let bg = document.getElementById("onayBg");
       if (!bg) { bg = document.createElement("div"); bg.id = "onayBg"; bg.className = "tadilat-bg"; document.body.appendChild(bg); }
@@ -2830,7 +2828,7 @@
           + '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px">'
           + '<button class="tadilat-ok" type="button" data-e="1"></button>'
           + '<button type="button" data-h="1" style="border:1px solid rgba(249,168,212,.4);background:transparent;color:#fce7f3;font:inherit;border-radius:999px;padding:10px 22px;cursor:pointer"></button></div>'
-          + '<div style="margin-top:14px;font-size:.78rem;color:#7f97c0">' + (i + 1) + ' / ' + adimlar.length + '</div></div>';
+          + (adimlar.length > 1 ? '<div style="margin-top:14px;font-size:.78rem;color:#7f97c0">' + (i + 1) + ' / ' + adimlar.length + '</div>' : '') + '</div>';
         bg.querySelector(".tadilat-icon").textContent = a.ikon;
         bg.querySelector(".tadilat-title").textContent = a.baslik;
         bg.querySelector(".tadilat-text").textContent = a.metin;

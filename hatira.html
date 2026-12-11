@@ -131,6 +131,14 @@
     .rnd-btn { display: block; margin: 16px auto 0; border: 0; cursor: pointer; font: inherit; font-weight: 600; font-size: .98rem;
       color: #0d1b3e; background: linear-gradient(135deg, #fce7f3, #dbeafe); padding: 13px 26px; border-radius: 999px; box-shadow: 0 8px 28px rgba(249,168,212,.25); }
     .rnd-btn:active { transform: scale(.97); }
+    .rnd-btn[hidden] { display: none; }
+    .rnd-info { color: var(--soft); font-size: .88rem; line-height: 1.55; margin: 8px auto 4px; max-width: 420px; padding: 8px 14px; border-radius: 14px; background: rgba(249, 168, 212, .08); border: 1px solid rgba(249, 168, 212, .18); }
+    .rnd-son { display: none; text-align: center; padding: 26px 18px; border-radius: 22px; border: 1px solid var(--line); background: rgba(10, 21, 48, .6); margin-top: 6px; }
+    .rnd-son-ic { font-size: 2rem; }
+    .rnd-son-yazi { color: var(--soft); line-height: 1.6; margin: 8px 0 0; }
+    .rnd.kapali .phone, .rnd.kapali .rnd-cap, .rnd.kapali .ch-date, .rnd.kapali .rnd-info { display: none; }
+    .rnd.kapali .rnd-son { display: block; animation: rndSon .5s ease; }
+    @keyframes rndSon { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
     /* görüş penceresi */
     .gr-bg { position: fixed; inset: 0; z-index: 60; background: rgba(3, 7, 20, .72); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; transition: opacity .35s; }
     .gr-bg.open { opacity: 1; }
@@ -275,19 +283,38 @@
       "Hatırlamasan bile kalbin hatırlıyordur.",
       "Bir tane daha bak. Sonra bir tane daha... Hepsi bizim."
     ];
-    let rndGoruldu = 0, gorusAcildi = false;
+    let rndGoruldu = 0, tur = 0;
     function rastgeleBolum(ch) {
       const list = (window.RASTGELE || []).slice();
       const s = document.createElement("section"); s.className = "chapter rnd";
-      s.innerHTML = `<div class="ch-head"><span class="ch-num"></span><h2 class="ch-title"></h2><div class="ch-date"></div><p class="rnd-cap"></p></div>
+      s.innerHTML = `<div class="ch-head"><span class="ch-num"></span><h2 class="ch-title"></h2><p class="rnd-info"></p><div class="ch-date"></div><p class="rnd-cap"></p></div>
         <div class="phone"><div class="ph-top"><div class="ph-av">E</div><div><div class="ph-name">Enes</div><div class="ph-sub">Instagram</div></div></div><div class="ph-body"></div></div>
+        <div class="rnd-son"><div class="rnd-son-ic">💙</div><p class="rnd-son-yazi"></p></div>
         <button class="rnd-btn" type="button">💌 Başka bir anımızı göster</button>`;
       s.querySelector(".ch-num").textContent = ch.etiket || "Bir an daha";
       s.querySelector(".ch-title").textContent = ch.baslik || "Rastgele bir anımız";
-      const body = s.querySelector(".ph-body"), cap = s.querySelector(".rnd-cap"), date = s.querySelector(".ch-date"), btn = s.querySelector(".rnd-btn");
-      let sira = [], yaziSira = [];
+      const body = s.querySelector(".ph-body"), cap = s.querySelector(".rnd-cap"), date = s.querySelector(".ch-date"), btn = s.querySelector(".rnd-btn"),
+        info = s.querySelector(".rnd-info"), sonYazi_ = s.querySelector(".rnd-son-yazi");
+      let sira = [], yaziSira = [], hedef = 0, turIc = 0, bekliyor = false;
       const karistir = (n) => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
       let son = -1, sonYazi = -1;
+      function butonYaz() { btn.textContent = turIc < hedef ? `💌 Başka bir anımızı göster (${turIc}/${hedef})` : ""; btn.hidden = turIc >= hedef; }
+      function turBasla() {
+        tur++; turIc = 0; hedef = 3 + Math.floor(Math.random() * 3); bekliyor = false;
+        s.classList.remove("kapali");
+        info.textContent = `Her seferinde farklı anılarımız çıkıyor. Bu sefer ${hedef} anı göreceksin; sonra istersen tekrar basıp diğerlerine bakabilirsin.`;
+        logEvent("Anı Turu Başladı", `${tur}. tur · ${hedef} anı`, true, "hatira_sayfasi");
+        goster();
+      }
+      function turBitti() {
+        s.classList.add("kapali");
+        const kalan = list.length - (rndGoruldu % list.length || list.length);
+        sonYazi_.textContent = rndGoruldu >= list.length
+          ? `Bu seferlik bu kadar. Toplam ${list.length} anımızın hepsini gördün; istersen tekrar basıp yeniden karışık bakabilirsin.`
+          : `Bu seferlik bu kadar. Şimdiye kadar ${rndGoruldu} anımızı gördün, daha ${kalan} tane var. İstersen tekrar basıp diğerlerine bakabilirsin.`;
+        btn.hidden = false; btn.textContent = "💌 Başka anılarımıza bak";
+        s.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
       function goster() {
         if (!list.length) return;
         if (!sira.length) { sira = karistir(list.length); if (sira[0] === son && sira.length > 1) sira.push(sira.shift()); }
@@ -303,19 +330,23 @@
           body.classList.remove("out"); cap.classList.remove("out");
           bs.forEach((b, j) => setTimeout(() => b.classList.add("show"), 120 + j * 140));
         }, 300);
-        rndGoruldu++;
-        logEvent("Rastgele Anıya Baktı", rndGoruldu + ". an · " + an.tarih, false);
-        if (rndGoruldu === 3) setTimeout(gorusSor, 120 + an.m.length * 140 + 2600);
+        rndGoruldu++; turIc++;
+        logEvent("Rastgele Anıya Baktı", `${tur}. tur · ${turIc}/${hedef} · ${an.tarih}`, false);
+        butonYaz();
+        if (turIc >= hedef) { bekliyor = true; setTimeout(() => gorusSor(tur, hedef, turBitti), 120 + an.m.length * 140 + 2600); }
       }
-      btn.addEventListener("click", () => { goster(); if (Math.random() < .3) hearts(5); });
-      s._onIn = () => { goster(); };
+      btn.addEventListener("click", () => {
+        if (bekliyor && !s.classList.contains("kapali")) return;
+        if (s.classList.contains("kapali")) { turBasla(); hearts(6); return; }
+        goster(); if (Math.random() < .3) hearts(5);
+      });
+      s._onIn = () => { turBasla(); };
       observer.observe(s);
       return s;
     }
 
-    /* "Senin görüşün ne?" — Yolla da Sil de Enes'e gider */
-    function gorusSor() {
-      if (gorusAcildi) return; gorusAcildi = true;
+    /* "Senin görüşün ne?" — her turun sonunda; Yolla da Sil de Enes'e gider */
+    function gorusSor(turNo, kac, bitince) {
       const bg = document.createElement("div"); bg.className = "gr-bg";
       bg.innerHTML = `<div class="gr-box" role="dialog" aria-label="Senin görüşün ne?">
         <button class="gr-x" type="button" aria-label="Kapat">✕</button>
@@ -325,22 +356,24 @@
         <div class="gr-row"><button class="gr-del" type="button">Sil</button><button class="gr-send" type="button">Yolla 💌</button></div>
         <div class="gr-ok"></div></div>`;
       document.body.appendChild(bg); requestAnimationFrame(() => bg.classList.add("open"));
-      logEvent("Görüş Penceresi Açıldı", "Rastgele anılara baktıktan sonra", true, "hikaye_gorus");
+      const etiket = `(${turNo}. tur, ${kac} anıdan sonra) `;
+      logEvent("Görüş Penceresi Açıldı", `${turNo}. tur · ${kac} anıya baktıktan sonra`, true, "hikaye_gorus");
       const ta = bg.querySelector("textarea"), ok = bg.querySelector(".gr-ok");
-      const kapat = (ms) => setTimeout(() => { bg.classList.remove("open"); setTimeout(() => bg.remove(), 400); }, ms);
+      let bitti = false;
+      const kapat = (ms) => { if (bitti) return; bitti = true; setTimeout(() => { bg.classList.remove("open"); setTimeout(() => { bg.remove(); if (bitince) bitince(); }, 400); }, ms); };
       bg.querySelector(".gr-send").addEventListener("click", () => {
         const t = ta.value.trim(); if (!t) { ok.textContent = "Bir şey yazmadın 🥺"; ta.focus(); return; }
-        logEvent("Görüş · YOLLADI", t, false, "hikaye_gorus");
+        logEvent("Görüş · YOLLADI", etiket + t, false, "hikaye_gorus");
         ok.textContent = "Gönderildi 💙"; hearts(12); kapat(1300);
       });
       bg.querySelector(".gr-del").addEventListener("click", () => {
         const t = ta.value.trim();
-        logEvent("Görüş · SİLDİ (gitmedi sanıyor)", t || "(boşken sile bastı)", false, "hikaye_gorus");
+        logEvent("Görüş · SİLDİ (gitmedi sanıyor)", etiket + (t || "(boşken sile bastı)"), false, "hikaye_gorus");
         ta.value = ""; ok.textContent = "Silindi."; kapat(900);
       });
       bg.querySelector(".gr-x").addEventListener("click", () => {
         const t = ta.value.trim();
-        logEvent("Görüş · Cevap vermeden kapattı", t ? "Yazıp yollamadığı: " + t : "(hiçbir şey yazmadı)", false, "hikaye_gorus");
+        logEvent("Görüş · Cevap vermeden kapattı", etiket + (t ? "Yazıp yollamadığı: " + t : "(hiçbir şey yazmadı)"), false, "hikaye_gorus");
         kapat(0);
       });
     }

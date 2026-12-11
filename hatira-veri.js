@@ -529,6 +529,8 @@ window.HATIRA = {
 
     { tur: "rastgele", etiket: "Bir an daha", baslik: "Rastgele bir anımız" },
 
+    { tur: "soz", metin: "Bunları her okuduğumda sana olan sevgim gitgide artıyor. Tek istediğim seni iyileştirip sana yeniden \"aşkım\" diyebilmek. Umarım bunu başarırız. Ben seni çok seviyorum." },
+
     { tur: "soz", metin: "Biz bu mesajlarla, bir kere bile görüntülü konuşmadan 6 ay dayandık. Aşkın büyüklüğünü sen düşün." },
 
     {

@@ -1723,11 +1723,132 @@
       "#.................QQQQQQQQ.....#",
       "#AB.............1..........2a.b#",
       "#####pp###mm##x###xxxxxxxx######",
+      "################################"] },
+    { ad: "Dikenli Yol", ipucu: "Düğme yok, sadece dikkat! Kendi renginde yürü, öbür renkten ve dikenlerden zıpla.", map: [
+      "################################",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#......h.j.........j..h........#",
+      "#.....=======....========......#",
+      "#..............................#",
+      "#..............................#",
+      "#AB.....h........j..........a.b#",
+      "####x###pp###x###mm###xx###p####",
+      "################################"] },
+    { ad: "Nöbet", ipucu: "Herkesin kapısı öbürünün düğmesiyle açılır. Biriniz ortada nöbet tutsun.", map: [
+      "################################",
+      "#.......I..............J.......#",
+      "#.......I..............J.......#",
+      "#.......I..............J.......#",
+      "#.......I..............J.......#",
+      "#.......I..............J.......#",
+      "#.......I..............J.......#",
+      "#.......I..............J.......#",
+      "#.......I..............J.......#",
+      "#.......I..............J.......#",
+      "#.......I..............J.......#",
+      "#.......I..h......j....J.......#",
+      "#.......I.====...====..J.......#",
+      "#.......I..............J.......#",
+      "#.......I..............J.......#",
+      "#.b.j2..I..h..A1B.j....J...h.a.#",
+      "###########pp#####mm############",
+      "################################"] },
+    { ad: "Çift Köprü", ipucu: "İlk köprü iki düğmeden biriyle, ikinci köprü yeşil düğmelerle durur. Sırayla geçin.", map: [
+      "################################",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#........h.j.......j.h.........#",
+      "#......QQQQQQ.....LLLLLL.......#",
+      "#AB.1........h.2j........2..a.b#",
+      "#######xxxxxx#####xxxxxx########",
+      "################################"] },
+    { ad: "Ters Yükseliş", ipucu: "Yükseliş'in aynadaki hali — bu sefer roller değişti!", map: [
+      "################################",
+      "#....................O.........#",
+      "#....................O.........#",
+      "#...............j.h..O..2.a.b..#",
+      "#..............================#",
+      "#..............................#",
+      "#1...h....j....................#",
+      "#========ppp======.............#",
+      "#..............................#",
+      "#.....................h.....j..#",
+      "#............=======mmm========#",
+      "#..............................#",
+      "#..h..j........................#",
+      "#=======xx=====................#",
+      "#..............................#",
+      "#..................h.....j...AB#",
+      "#################ppp###mmm######",
+      "################################"] },
+    { ad: "Ters Ayna", ipucu: "Ayna'nın tersi: şimdi Sude alt yoldan, Enes üst yoldan.", map: [
+      "################################",
+      "#........J.....................#",
+      "#........J.....................#",
+      "#........J.....................#",
+      "#........J.....................#",
+      "#........J.....................#",
+      "#........J.....................#",
+      "#........J.....................#",
+      "#........J.....................#",
+      "#........J.....................#",
+      "#........J.....................#",
+      "#........J...j...j.....j.......#",
+      "#.....======mmmmmmmm######.....#",
+      "#.....................I........#",
+      "#.....................I...===..#",
+      "#Ab...h......h....h...I..2.1.aB#",
+      "##########pppppppppppp##########",
+      "################################"] },
+    { ad: "Taç", ipucu: "Son bölüm! Aşağıdan merdivenle yukarı çıkın, mor köprüyü birlikte geçip taca ulaşın 👑", map: [
+      "################################",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#......h.j.....................#",
+      "#.....QQQQQ....................#",
+      "#a.2.b.......1.h...j...........#",
+      "#=====xxxxx====p===m=====......#",
+      "#..............................#",
+      "#.....................j..h.....#",
+      "#....................======....#",
+      "#..............................#",
+      "#..........................h.j.#",
+      "#........................======#",
+      "#..............................#",
+      "#AB.h....j.....................#",
+      "####pp###mm###xx################",
       "################################"] }
+  ];
+  /* bölüm ağacı: her bölüm, ebeveynlerinden biri bitince açılır */
+  const GA_AGAC = [
+    { x: 16, y: 15.4, p: [] }, { x: 16, y: 12.9, p: [0] }, { x: 16, y: 10.5, p: [1] },
+    { x: 11.2, y: 9.2, p: [2] }, { x: 7.2, y: 7.3, p: [3] }, { x: 8.8, y: 4.6, p: [4] },
+    { x: 20.8, y: 9.2, p: [2] }, { x: 24.8, y: 7.3, p: [6] }, { x: 23.2, y: 4.6, p: [7] },
+    { x: 16, y: 6.3, p: [5, 8] }, { x: 12.4, y: 2.5, p: [9] }, { x: 19.6, y: 2.1, p: [10] }
   ];
   const GA = {
     tek: true,
-    init: () => ({ lvl: 0, reset: 0, olum: 0 }),
+    init: () => ({ lvl: -1, reset: 0, olum: 0 }),
     mount(api) {
       const sh = duoShell(api);
       const SOLO = !!api.solo;
@@ -1763,13 +1884,16 @@
         win: () => { [523, 659, 784, 659, 784, 1047, 988, 1047].forEach((f, i) => tone(f, i === 7 ? 0.7 : 0.2, "triangle", 0.11, i * 0.16)); [1568, 2093, 2637].forEach((f, i) => tone(f, 0.3, "sine", 0.04, 1.4 + i * 0.12)); }
       };
       const sfx = (k) => { if (sesAcik && actx) SFX[k](); };
-      const unlock = () => audio();
-      addEventListener("pointerdown", unlock); addEventListener("keydown", unlock);
+      let acildi = false;
+      const unlock = () => { const a = audio(); if (a && !acildi) { try { const b = a.createBuffer(1, 1, 22050), src = a.createBufferSource(); src.buffer = b; src.connect(a.destination); src.start(0); acildi = true; } catch (e) {} } };
+      ["pointerdown", "keydown", "touchend", "click"].forEach(ev => addEventListener(ev, unlock, true));
       const sesBtn = el("button", "ek-btn", ""); sesBtn.type = "button"; sesBtn.style.cssText = "font-size:.8rem;padding:3px 9px;margin-left:8px";
       const sesYaz = () => { sesBtn.textContent = sesAcik ? "🔊" : "🔇"; };
       sesBtn.addEventListener("click", () => { sesAcik = !sesAcik; localStorage.setItem("ga_ses", sesAcik ? "1" : "0"); sesYaz(); if (sesAcik) { audio(); sfx("gem"); } });
       sesYaz();
-      setTimeout(() => sh.status.appendChild(sesBtn), 0);
+      const harBtn = el("button", "ek-btn", "🌳"); harBtn.type = "button"; harBtn.title = "Bölüm haritası"; harBtn.style.cssText = "font-size:.8rem;padding:3px 9px;margin-left:6px";
+      harBtn.addEventListener("click", () => { if (lvl >= 0 && !kutlama) api.set({ lvl: -1, son: null, kapi_yonetici: null, kapi_kullanici: null, neden: null, reset: api.now() }); });
+      setTimeout(() => { sh.status.appendChild(sesBtn); sh.status.appendChild(harBtn); }, 0);
 
       /* dokunmatik tuşlar */
       const keys = { l: false, r: false, j: false };
@@ -1787,6 +1911,7 @@
         const ex = el("button", "ek-btn", "Odaya dön"); ex.type = "button"; ex.style.cssText = "font-size:.75rem;padding:4px 10px;align-self:center;margin-top:4px";
         ex.addEventListener("click", () => api.exit && api.exit());
         sh.body.appendChild(pad); sh.body.appendChild(ex);
+        swBtn.textContent = "⇄ 🌙";
       } else pad.append(lr, mk("⤒", "j")), sh.body.appendChild(pad);
       const km = { ArrowLeft: "l", a: "l", A: "l", ArrowRight: "r", d: "r", D: "r", ArrowUp: "j", w: "j", W: "j", " ": "j" };
       const kd = (e) => { if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
@@ -1810,7 +1935,7 @@
       }
       function updSw() { if (swBtn) swBtn.textContent = "⇄ " + (myC === "A" ? "🌙" : "🌸"); }
 
-      let cur = {}, lvl = -1, resetNo = null, L = null, me = null, dying = false, hostBusy = -1, flash = 0, lastSend = 0, lastSent = "";
+      let cur = {}, lvl = -2, resetNo = null, L = null, me = null, dying = false, hostBusy = -1, flash = 0, lastSend = 0, lastSent = "";
       const ROWS = 18, COLS = 32, PW = 0.7, PH = 0.9;
       function loadLevel(n) {
         const g = GA_LEVELS[n]; L = { n, g: g.map.map(r => r.split("")), gems: [], starts: {}, doors: {}, buttons: { 1: [], 2: [] } };
@@ -1848,6 +1973,7 @@
         if (!SOLO) log("Gül ve Ay", `Bölüm ${lvl + 1}: ${why}`);
       }
       function stepPhys(dt, keys) {
+        if (!L || lvl < 0 || !me) return;
         const sp = 7, acc = 90;
         const want = (keys.r ? 1 : 0) - (keys.l ? 1 : 0);
         if (want) me.f = want;
@@ -1874,6 +2000,7 @@
         if (me.y > ROWS + 1) die(`${nameOfC(myC)} düştü`);
       }
       function interact() {
+        if (!L || lvl < 0) return;
         const gems = cur.gems || {};
         L.gems.forEach(g => {
           const k = lvl + "_" + g.i;
@@ -1965,6 +2092,46 @@
         if (flash > 0) { ctx.fillStyle = `rgba(168,85,247,${flash * 0.45})`; ctx.fillRect(0, 0, W, H); }
       }
 
+      const ilerRef = games.opts.db.ref("oyun_odalari/" + api.g.id + "/ilerleme/" + (SOLO ? "tek_" + api.me.rol : "birlikte"));
+      let prog = {};
+      ilerRef.on("value", (snap) => { prog = snap.val() || {}; if (lvl === -1) mapHud(); });
+      const acik = (i) => i === 0 || GA_AGAC[i].p.some(p => prog[p] != null);
+      const kalpSay = (i) => GA_LEVELS[i].map.join("").replace(/[^hj]/g, "").length;
+      function mapHud() { const n = Object.keys(prog).length; api.hud(`🌳 Kalp Ağacı · ✓ ${n}/${GA_LEVELS.length}`); }
+      const yap = []; { let sd = 7; const rnd = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
+        GA_AGAC.forEach((n, i) => { if (i < 3) return; for (let k = 0; k < 7; k++) yap.push({ x: n.x + (rnd() - 0.5) * 4.2, y: n.y + (rnd() - 0.6) * 3, r: 0.6 + rnd() * 0.9, c: rnd() < 0.3 ? "rgba(249,168,212,.22)" : "rgba(52,140,100,.28)" }); }); }
+      function dal(a, b, w) { ctx.beginPath(); ctx.moveTo(a.x * T, a.y * T); ctx.quadraticCurveTo(((a.x + b.x) / 2 + (b.x - a.x) * 0.15) * T, ((a.y + b.y) / 2 + 0.8) * T, b.x * T, b.y * T); ctx.lineWidth = w * T; ctx.lineCap = "round"; ctx.stroke(); }
+      function drawMap(tm) {
+        const W = T * COLS, H = T * ROWS;
+        const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#0b1736"); bg.addColorStop(1, "#140d2a"); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        for (let i = 0; i < 40; i++) { const sx = (i * 73 % 32), sy = (i * 37 % 11); ctx.fillStyle = `rgba(238,244,255,${0.15 + 0.25 * Math.abs(Math.sin(tm / 900 + i))})`; ctx.fillRect(sx * T, sy * T, Math.max(1, T * 0.08), Math.max(1, T * 0.08)); }
+        ctx.fillStyle = "#1c3a2c"; ctx.fillRect(0, H - T * 1.4, W, T * 1.4);
+        yap.forEach(l => { ctx.fillStyle = l.c; ctx.beginPath(); ctx.arc(l.x * T, l.y * T, l.r * T, 0, 7); ctx.fill(); });
+        ctx.strokeStyle = "#6b4a2b"; dal({ x: 16, y: 18 }, GA_AGAC[0], 0.9);
+        GA_AGAC.forEach((n, i) => n.p.forEach(p => { const yol = prog[p] != null; ctx.strokeStyle = yol ? "#8b6340" : "#3d2c1f"; dal(GA_AGAC[p], n, i < 3 ? 0.8 : 0.45); }));
+        GA_AGAC.forEach((n, i) => {
+          const px = n.x * T, py = n.y * T, R = T * 0.85, bitti = prog[i] != null, ac = acik(i);
+          if (ac && !bitti) { ctx.fillStyle = `rgba(253,230,138,${0.18 + 0.15 * Math.sin(tm / 300)})`; ctx.beginPath(); ctx.arc(px, py, R * 1.5, 0, 7); ctx.fill(); }
+          if (bitti) { const g = ctx.createLinearGradient(px - R, py - R, px + R, py + R); g.addColorStop(0, "#f472b6"); g.addColorStop(1, "#60a5fa"); ctx.fillStyle = g; }
+          else ctx.fillStyle = ac ? "#fef3c7" : "#2a2f45";
+          ctx.beginPath(); ctx.arc(px, py, R, 0, 7); ctx.fill();
+          ctx.lineWidth = Math.max(1, T * 0.08); ctx.strokeStyle = i === GA_LEVELS.length - 1 ? "#fde68a" : "rgba(255,255,255,.35)"; ctx.stroke();
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          if (!ac) { ctx.font = `${Math.round(T * 0.7)}px serif`; ctx.fillText("🔒", px, py); }
+          else { ctx.fillStyle = bitti ? "#fff" : "#7c2d12"; ctx.font = `700 ${Math.round(T * 0.8)}px sans-serif`; ctx.fillText(i === GA_LEVELS.length - 1 ? "👑" : String(i + 1), px, py + T * 0.04); }
+          if (bitti) { ctx.font = `${Math.max(8, Math.round(T * 0.42))}px sans-serif`; ctx.fillStyle = "#fbcfe8"; ctx.fillText(`💖${prog[i]}/${kalpSay(i)}`, px, py + R + T * 0.38); }
+        });
+        ctx.textAlign = "left"; ctx.fillStyle = "rgba(238,244,255,.8)"; ctx.font = `700 ${Math.round(T * 0.7)}px sans-serif`; ctx.fillText("🌳 Kalp Ağacı", T * 0.6, T * 1.0);
+      }
+      function mapTik(e) {
+        if (lvl !== -1 || kutlama) return;
+        const b = cv.getBoundingClientRect(), x = (e.clientX - b.left) / T, y = (e.clientY - b.top) / T;
+        const i = GA_AGAC.findIndex(n => (n.x - x) ** 2 + (n.y - y) ** 2 < 1.3);
+        if (i < 0) return;
+        if (!acik(i)) { tip.textContent = "🔒 Bu dal henüz kapalı — önce altındaki bölümü bitirin."; sfx("btn"); return; }
+        audio(); api.set({ lvl: i, son: null, kapi_yonetici: null, kapi_kullanici: null, neden: null, reset: api.now() });
+      }
+      cv.addEventListener("pointerdown", mapTik);
       let raf = 0, last = 0, acc = 0, banner = null, kutlama = null, gemSay = -1, opr1 = false, opr2 = false;
       const parts = [];
       function kutla() {
@@ -1994,6 +2161,7 @@
       }
       function frame(t) {
         raf = requestAnimationFrame(frame);
+        if (lvl === -1) { const dt0 = Math.min(0.05, (t - (last || t)) / 1000); last = t; drawMap(t); drawFx(t, dt0); return; }
         if (!L || !me) return;
         const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
         pr1 = pressed(1); pr2 = pressed(2);
@@ -2014,6 +2182,7 @@
             else { interact(); send(); }
           }
         }
+        if (lvl === -1 || !L || !me) return;
         if (remote) { const k = Math.min(1, dt * 14); rx += (remote.x - rx) * k; ry += (remote.y - ry) * k; }
         flash = Math.max(0, flash - dt * 1.5);
         draw(t, 0); drawFx(t, dt);
@@ -2024,9 +2193,17 @@
         _b: bodies,
         update(d) {
           cur = Object.assign({}, d);
-          const n = Math.min(GA_LEVELS.length - 1, d.lvl || 0);
-          if (n !== lvl) { const ilk = lvl < 0; lvl = n; loadLevel(n); spawn(); rseen = false; resetNo = d.reset; gemSay = -1; if (n > 0 && !SOLO) log("Gül ve Ay", `Bölüm ${n} geçildi`);
-            banner = { t0: performance.now(), ust: `Bölüm ${n + 1}`, alt: GA_LEVELS[n].ad }; if (!ilk) sfx("level"); }
+          const n = d.lvl == null ? 0 : Math.min(GA_LEVELS.length - 1, d.lvl);
+          if (n === -1) {
+            if (lvl !== -1) {
+              lvl = -1; L = null; hostBusy = -1; resetNo = d.reset;
+              tip.textContent = "Açık bir bölüme dokunun. Biten her bölüm ağaçta yeni dallar açar 🌱";
+              if (d.son != null) { banner = { t0: performance.now(), ust: `Bölüm ${d.son + 1} tamam! ✨`, alt: GA_LEVELS[d.son].ad }; sfx("level"); }
+            }
+            mapHud(); return;
+          }
+          if (n !== lvl) { lvl = n; loadLevel(n); spawn(); rseen = false; resetNo = d.reset; gemSay = -1;
+            banner = { t0: performance.now(), ust: n === GA_LEVELS.length - 1 ? "👑 Son Bölüm" : `Bölüm ${n + 1}`, alt: GA_LEVELS[n].ad }; }
           else if (d.reset !== resetNo) { resetNo = d.reset; spawn(); flash = 1; if (d.neden) sfx("die"); }
           { const gs = Object.keys(d.gems || {}).filter(k => k.indexOf(lvl + "_") === 0).length; if (gemSay >= 0 && gs > gemSay) sfx("gem"); gemSay = gs; }
           if (d.bitti) kutla();
@@ -2036,13 +2213,15 @@
           if (api.host && d.kapi_yonetici === lvl && d.kapi_kullanici === lvl && hostBusy !== lvl) {
             hostBusy = lvl;
             const allGems = Object.keys(d.gems || {}).length, total = GA_LEVELS.reduce((s, g) => s + g.map.join("").replace(/[^hj]/g, "").length, 0);
+            const prev = prog[lvl]; if (prev == null || got > prev) ilerRef.child(String(lvl)).set(got);
+            if (!SOLO) log("Gül ve Ay", `Bölüm ${lvl + 1} (${GA_LEVELS[lvl].ad}) geçildi · 💖 ${got}/${tot}`);
             if (lvl >= GA_LEVELS.length - 1) { api.set({ bitti: api.now() }); const det = `Birlikte başardınız! 💞 ${allGems}/${total} kalp · ${d.olum || 0} kez yandınız`; setTimeout(() => api.finish("berabere", det), 3200); }
-            else api.set({ lvl: lvl + 1, kapi_yonetici: null, kapi_kullanici: null, reset: api.now(), neden: null });
+            else api.set({ lvl: -1, son: lvl, kapi_yonetici: null, kapi_kullanici: null, reset: api.now(), neden: null });
           }
         },
         destroy() {
           cancelAnimationFrame(raf); removeEventListener("keydown", kd); removeEventListener("keyup", ku);
-          removeEventListener("pointerdown", unlock); removeEventListener("keydown", unlock); if (actx) { try { actx.close(); } catch (e) {} }
+          ["pointerdown", "keydown", "touchend", "click"].forEach(ev => removeEventListener(ev, unlock, true)); if (ilerRef) ilerRef.off("value"); cv.removeEventListener("pointerdown", mapTik); if (actx) { try { actx.close(); } catch (e) {} }
           if (opRef) { opRef.off("value"); myRef.remove(); }
         }
       };
@@ -2059,7 +2238,7 @@
     { id: "hafiza", ad: "Hafıza Kartları", ikon: "🃏", aciklama: "8 çifti olabildiğince az hamlede eşleştir.", birim: "hamle", dusukIyi: true, start: startHafiza },
     { id: "refleks", ad: "Refleks", ikon: "⚡", aciklama: "Ekran yeşile dönünce dokun. 5 turun ortalaması sayılır.", birim: "ms", dusukIyi: true, start: startRefleks },
     { id: "balon", ad: "Balon Patlat", ikon: "🎈", aciklama: "30 saniyede olabildiğince çok balon patlat. ⭐ 3 puan.", birim: "puan", dusukIyi: false, start: startBalon },
-    { id: "gulay", coop: true, ad: "Gül ve Ay", ikon: "🌸", aciklama: "6 bölüm, ikiniz birlikte: Sude 🌸 pembe, Enes 🌙 mavi. Pembe gölete sadece Sude, maviye sadece Enes basabilir; mor dikenler ikinizi de yakar. Düğmelerle birbirinize yol açın, kalpleri toplayıp kapılara ulaşın. (← → zıpla ↑ / ekrandaki tuşlar)", duo: GA },
+    { id: "gulay", coop: true, ad: "Gül ve Ay", ikon: "🌸", aciklama: "12 bölümlük kalp ağacı, ikiniz birlikte: Sude 🌸 pembe, Enes 🌙 mavi. Pembe gölete sadece Sude, maviye sadece Enes basabilir; mor dikenler ikinizi de yakar. Düğmelerle birbirinize yol açın, kalpleri toplayıp kapılara ulaşın. (← → zıpla ↑ / ekrandaki tuşlar)", duo: GA },
     { id: "xox", ad: "XOX", ikon: "❌", aciklama: "Klasik XOX, sırayla oynanır. Üçünü yan yana getiren kazanır.", duo: XOX },
     { id: "dort", ad: "Dört Kazan", ikon: "🔴", aciklama: "Taşları sütunlara bırak, dört taşı yan yana getiren kazanır.", duo: DORT },
     { id: "tapyaris", ad: "Dokunma Yarışı", ikon: "👆", aciklama: "İkiniz de AYNI ANDA 10 saniye boyunca olabildiğince hızlı dokunun.", duo: TAP },

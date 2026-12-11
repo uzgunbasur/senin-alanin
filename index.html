@@ -2274,7 +2274,7 @@
           <div class="lilyum-butonlar">
             <button type="button" class="btn btn-primary" id="lilyumOyna">Beraber oynayalım 💞</button>
           </div>
-          <p class="lilyum-not">🌳 18 bölümlük Kalp Ağacı · bitirdiğiniz bölümler kaydolur · odada "Tek başına dene" de var</p>
+          <p class="lilyum-not">🌳 24 bölümlük Kalp Ağacı · bitirdiğiniz bölümler kaydolur · odada "Tek başına dene" de var</p>
         </div>
       </section>
 
@@ -2587,7 +2587,7 @@
       <ul class="yenilik-liste">
         <li>🌸 Lilyum yeniden doğuşun çiçeği: bitti sanıldığı yerden her bahar yeniden açar</li>
         <li>💧 Hiçbir çiçek yağmursuz açmaz; kuruyan toprağı yeniden canlandıran hep yağmurdur</li>
-        <li>🌳 18 bölümlük bir Kalp Ağacı · sayfada ayrı bir bölümü var</li>
+        <li>🌳 24 bölümlük bir Kalp Ağacı · sayfada ayrı bir bölümü var</li>
         <li>🤝 Biri düğmede beklerken öbürüne yol açılıyor</li>
         <li>🎉 Sonunda küçük bir sürpriz</li>
       </ul>
@@ -2606,7 +2606,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script src="ekstra.js"></script>
-  <script src="oyunlar.js?v=202612111549"></script>
+  <script src="oyunlar.js?v=202612111556"></script>
 
   <script>
     const firebaseConfig = {
@@ -4261,7 +4261,6 @@
           new IntersectionObserver((es, ob) => { if (!goruldu && es.some(e => e.isIntersecting)) { goruldu = true; ob.disconnect(); logEvent("yenilik", "Lilyum ile Yağmur bölümüne baktı", "Hikâyenin olduğu bölüm ekrana geldi"); } }, { threshold: 0.35 }).observe(sec); }
         document.getElementById("yenilikSonra").addEventListener("click", () => { kayit("Yenilikler · Sonra bakarım dedi", "Pencereyi kapattı"); kapat(); });
         if (/[?&]yenilik/.test(location.search)) { setTimeout(goster, 900); return; }
-        try { if (localStorage.getItem("yenilik_" + SURUM)) return; } catch (e) {}
         if (!db) return;
         db.ref("yenilik_goruldu/" + SURUM).once("value").then((s) => { if (!s.val()) setTimeout(goster, 1500); }).catch(() => {});
       })();

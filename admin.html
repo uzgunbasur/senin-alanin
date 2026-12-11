@@ -310,6 +310,20 @@
 
         <section class="glass-panel feed-section">
           <div class="feed-header">
+            <h2 class="feed-title">✨ Yenilikler Penceresi · Lilyum ile Yağmur</h2>
+          </div>
+          <p style="margin:0 0 10px;font-size:.85rem;opacity:.85">Sude ana sayfaya girince bir kere çıkan pencere. Gördükten sonra bir daha çıkmaz.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+            <a href="index.html?onizleme&amp;yenilik" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none">Pencereyi önizle ↗</a>
+            <a href="index.html?onizleme#lilyum" target="_blank" rel="noopener" class="btn btn-ghost" style="text-decoration:none">Hikâye bölümünü önizle ↗</a>
+            <button type="button" class="btn btn-ghost" id="yenilikTekrarBtn">Sude'ye tekrar göster</button>
+          </div>
+          <p style="margin:10px 0 0;font-size:.85rem" id="yenilikDurum">Durum yükleniyor...</p>
+          <p style="margin:4px 0 0;font-size:.75rem;opacity:.6">Önizlemede yaptıkların Sude'nin kayıtlarına düşmez ve onun penceresini etkilemez.</p>
+        </section>
+
+        <section class="glass-panel feed-section">
+          <div class="feed-header">
             <h2 class="feed-title">Canlı Akış (Tüm Etkileşimler)</h2>
             <span class="count-badge" id="etkinlikCount">0</span>
           </div>
@@ -444,7 +458,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script src="ekstra.js"></script>
-  <script src="oyunlar.js?v=202612111549"></script>
+  <script src="oyunlar.js?v=202612111556"></script>
 
   <script>
     const ADMIN_PASSWORD = "1611";
@@ -463,6 +477,19 @@
 
     if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
+    (function yenilikKarti() {
+      const SURUM = "lilyum_v1", durum = document.getElementById("yenilikDurum"), btn = document.getElementById("yenilikTekrarBtn");
+      if (!durum) return;
+      db.ref("yenilik_goruldu/" + SURUM).on("value", (s) => {
+        const v = s.val();
+        if (v) { const d = new Date(v); durum.innerHTML = "✅ Sude bu pencereyi <b>gördü</b> · " + (isNaN(d) ? v : d.toLocaleString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })); btn.disabled = false; }
+        else { durum.innerHTML = "⏳ Sude henüz görmedi — siteye ilk girişinde çıkacak."; btn.disabled = true; }
+      });
+      btn.addEventListener("click", () => {
+        if (!confirm("Yenilikler penceresi Sude'ye bir kez daha gösterilsin mi? (Siteye bir sonraki girişinde çıkar.)")) return;
+        db.ref("yenilik_goruldu/" + SURUM).remove();
+      });
+    })();
 
     const DEFAULT_REL_LETTER = `Şu an üzerinde hiçbir baskı olmadan, benden bir karar ya da cevap beklememiş gibi okuyabilirsin.\n\nHayatın ve evdeki durumların sana ne kadar ağır geldiğini biliyorum. Seninle ilgili düşüncem çok net: Ben seni olduğun halinle, sessizliğinle, yorgunluğunla seviyorum ve yanında kalmak istiyorum. Zor zamanlarında senden kaçmak değil, yükünü hafifletecek sakin bir liman olmak istiyorum.\n\nNe zaman hazır olursan, nasıl istersen; acelemiz yok.`;
 

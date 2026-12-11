@@ -189,7 +189,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script src="hatira-veri.js"></script>
-  <script src="hatira-rastgele.js?v=202612112001"></script>
+  <script src="hatira-rastgele.js?v=202612112004"></script>
   <script>
     const firebaseConfig = {
       apiKey: "AIzaSyCezqz7MxlrRDge4MqeRs8aey9zwsg099Q",
@@ -298,14 +298,15 @@
       const body = s.querySelector(".ph-body"), cap = s.querySelector(".rnd-cap"), date = s.querySelector(".ch-date"), btn = s.querySelector(".rnd-btn"),
         info = s.querySelector(".rnd-info"), sonYazi_ = s.querySelector(".rnd-son-yazi");
       let yaziSira = [], hedef = 0, turIc = 0, bekliyor = false, turAnilari = [], basaDondu = false;
-      const GKEY = isAdmin ? "hatira_gorulen4_onizleme" : "hatira_gorulen4";
+      const GKEY = isAdmin ? "hatira_gorulen5_onizleme" : "hatira_gorulen5";
       let gorulen = new Set();
       try { (JSON.parse(localStorage.getItem(GKEY) || "[]")).forEach(i => gorulen.add(i)); } catch (e) {}
-      const kaydet = () => { try { localStorage.setItem(GKEY, JSON.stringify([...gorulen])); } catch (e) {} if (db && !isAdmin) db.ref("hatira_gorulen4").set([...gorulen]).catch(() => {}); };
-      if (db && !isAdmin) db.ref("hatira_gorulen4").once("value").then(sn => { (sn.val() || []).forEach(i => gorulen.add(i)); }).catch(() => {});
+      const kaydet = () => { try { localStorage.setItem(GKEY, JSON.stringify([...gorulen])); } catch (e) {} if (db && !isAdmin) db.ref("hatira_gorulen5").set([...gorulen]).catch(() => {}); };
+      if (db && !isAdmin) db.ref("hatira_gorulen5").once("value").then(sn => { (sn.val() || []).forEach(i => gorulen.add(i)); }).catch(() => {});
       function siradaki() {
         // hafif (h) anlar: ilk 20 anıda hiç çıkmaz; sonra turda en fazla bir tane
-        const hafifOk = gorulen.size >= 20 && !turAnilari.some(i => list[i].h);
+        const sonHafif = son >= 0 && list[son] && list[son].h;
+        const hafifOk = gorulen.size >= 20 && !sonHafif && !turAnilari.some(i => list[i].h);
         let aday = list.map((_, i) => i).filter(i => !gorulen.has(i) && !turAnilari.includes(i) && (hafifOk || !list[i].h));
         if (!aday.length) aday = list.map((_, i) => i).filter(i => !gorulen.has(i) && !turAnilari.includes(i));
         if (!aday.length) { gorulen = new Set(turAnilari); basaDondu = true; aday = list.map((_, i) => i).filter(i => !gorulen.has(i)); }
@@ -313,6 +314,7 @@
       }
       const karistir = (n) => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
       let son = -1, sonYazi = -1;
+      try { const v = localStorage.getItem(GKEY + "_son"); if (v != null) son = +v; } catch (e) {}
       function butonYaz() { btn.textContent = turIc < hedef ? `💌 Başka bir anımızı göster (${turIc}/${hedef})` : ""; btn.hidden = turIc >= hedef; }
       function turBasla() {
         tur++; turIc = 0; hedef = 4; bekliyor = false; turAnilari = []; basaDondu = false;
@@ -337,6 +339,7 @@
         if (!yaziSira.length) { yaziSira = karistir(RND_YAZI.length); if (yaziSira[0] === sonYazi && yaziSira.length > 1) yaziSira.push(yaziSira.shift()); }
         const k = siradaki(), y = yaziSira.shift(); son = k; sonYazi = y;
         turAnilari.push(k); gorulen.add(k); kaydet();
+        try { localStorage.setItem(GKEY + "_son", String(k)); } catch (e) {}
         const an = list[k];
         body.classList.add("out"); cap.classList.add("out");
         setTimeout(() => {

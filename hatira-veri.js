@@ -525,6 +525,8 @@ window.HATIRA = {
       ]
     },
 
+    { tur: "soz", metin: "Bu sayfayı yapmamın tek bir sebebi var: Silmek zorunda kaldığın geçmişimizi bir kere daha görmeni istedim. Belki bir mesajda gülümsersin, belki bir \"aşkım\"da o geceyi hatırlarsın. Biraz bile hatırlarsan, bu sayfa amacına ulaştı demektir." },
+
     { tur: "soz", metin: "Biz bu mesajlarla, bir kere bile görüntülü konuşmadan 6 ay dayandık. Aşkın büyüklüğünü sen düşün." },
 
     {
@@ -575,8 +577,6 @@ window.HATIRA = {
     metin: [
       "Bu sayfada 71.635 mesajın içinden sadece birkaç anımız var. Gerisi telefonumda, bir de kalbimde duruyor.",
       "\"Bunların hepsini bir gün yapacağız\" demiştin. Ben hâlâ o günün hayalini kuruyorum.",
-      "Bu sayfayı yapmamın tek bir sebebi var: Senin silmek zorunda kaldığın geçmişimizi bir kere daha görmeni istedim.",
-      "Belki bir mesajda gülümsersin, belki bir \"aşkım\"da o geceyi hatırlarsın. Biraz bile hatırlarsan, bu sayfa amacına ulaştı demektir.",
       "Sen unutsan bile ben hiçbirini unutmadım. Hepsini senin için sakladım.",
       "Biz birbirimizi bir kere bile görüntülü görmeden 6 ay sevdik. Bunu herkes yapamaz, biz yaptık.",
       "İstanbul'a bir kere gelsem, bir sonraki gelişime kadar birbirimizi özlemek bile ikimize yeter. Sen beni beklersin, ben sana gelmenin hayalini kurarım. Ama bu konuda bir şey demeyeceğim... (sana aşkımızı geri hatırlatana kadar)",

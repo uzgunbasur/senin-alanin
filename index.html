@@ -1473,6 +1473,10 @@
     .yenilik-ek { position: relative; text-align: left; margin: 0 0 16px; padding: 12px 14px; border-radius: 16px; background: rgba(253, 230, 138, .07); border: 1px solid rgba(253, 230, 138, .18); }
     .yenilik-ek b { color: #fde68a; }
     .yenilik-ek p { margin: 6px 0 0; font-size: .86rem; line-height: 1.6; color: rgba(226, 236, 255, .85); }
+    .usta-kart { background: linear-gradient(165deg, rgba(49, 24, 60, .85), rgba(30, 16, 28, .92)); border-color: rgba(251, 146, 60, .25); }
+    .usta-kart::before { background: radial-gradient(closest-side at 70% 40%, rgba(251,146,60,.18), transparent), radial-gradient(closest-side at 25% 60%, rgba(244,114,182,.14), transparent); }
+    .usta-isik { filter: drop-shadow(0 0 14px rgba(251, 146, 60, .6)) !important; }
+    .usta-baslik { background: linear-gradient(90deg, #fdba74, #f9a8d4, #fde68a) !important; -webkit-background-clip: text !important; background-clip: text !important; }
     .lilyum-not { position: relative; margin: 14px 0 0; font-size: .8rem; color: rgba(226, 236, 255, .55); }
     .yenilik-card { position: relative; overflow: hidden; overflow-y: auto; max-height: 88vh; scrollbar-width: thin; scrollbar-color: rgba(249,168,212,.35) transparent; }
     .yenilik-card::-webkit-scrollbar { width: 6px; }
@@ -1991,6 +1995,7 @@
     <a class="nav-link" href="#oyunlar">Oyunlar</a>
     <a class="nav-link" href="#lilyum">Lilyum ile Yağmur</a>
     <a class="nav-link" href="#fener">Fener ile Kayık</a>
+    <a class="nav-link" href="#usta">Usta ile Gezgin</a>
     <a class="nav-link" href="#zarflar">Zarflar</a>
     <a class="nav-link" href="#iliski-mektubu">Sana Dair</a>
   </div>
@@ -2313,6 +2318,33 @@
         </div>
       </section>
 
+      <section id="usta">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Ve bir oyunumuz daha</span>
+          <h2 class="section-title">🔨 Usta ile Gezgin 🏮</h2>
+          <p class="section-subtitle">Yıkılmış bir köprü, elinde feneriyle bir gezgin ve tahta tahta yeniden yapan bir usta.</p>
+        </div>
+        <div class="lilyum-kart usta-kart reveal">
+          <div class="lilyum-gok" aria-hidden="true"><span class="lilyum-ay usta-isik">🔨</span><span class="lilyum-cicek">🏮</span></div>
+          <h3 class="lilyum-baslik usta-baslik">Usta ile Gezgin'in hikâyesi</h3>
+          <div class="lilyum-hikaye">
+            <p>İki tepenin arasında, derin bir uçurumun üstünde eskiden sağlam bir köprü vardı. İki tepede yaşayanlar her akşam o köprünün ortasında buluşur, gün batımını birlikte izlerdi.</p>
+            <p>Bir gece büyük bir fırtına çıktı ve köprü yıkıldı. Tahtalar uçuruma düştü, geriye sadece boşluk kaldı. Gezgin karşı tepede kaldı. Köprü olmadan geçemezdi; geçmek isteyip istemediğinden de artık emin değildi.</p>
+            <p>Usta ise her sabah elinde çekiciyle uçurumun kenarına geldi. Elinde birkaç tahtadan fazlası yoktu. Ama her gün bir tahtayı yerine çaktı, sonra bir tane daha. <em>“Hadi geç”</em> demedi, acele ettirmedi. Sadece, Gezgin bir gün adım atmak isterse ayağını basacağı yer sağlam olsun diye çalıştı.</p>
+            <p>Bir akşam Gezgin elinde feneriyle köprünün başına geldi ve ilk adımı attı. Attığı her adımın önüne Usta bir tahta daha çaktı. Köprü yarımdı ama ikisi birlikte ilerledikçe tamamlandı. Karşıya vardıklarında anladılar: yıkılan bir köprü, iki kişi isterse eskisinden de sağlam yapılabilir.</p>
+          </div>
+            <div class="lilyum-neden">
+              <div><b>🏮 Neden Gezgin?</b><p>Yolu yürüyecek olan sensin. Ne zaman ve hangi hızda adım atacağına sen karar verirsin. Ben sadece bastığın yer sağlam olsun diye uğraşırım.</p></div>
+              <div><b>🔨 Neden Usta?</b><p>Usta çok konuşmaz, çalışır. Yıkılanı şikâyet etmeden, tahta tahta yeniden yapar. Ben de aramızdaki köprüyü öyle kurmak istiyorum: sabırla, emek vererek, sağlam.</p></div>
+            </div>
+          <p class="lilyum-vurgu">Bu oyunda Usta'nın elinde sadece birkaç tahta var. Gezgin ilerledikçe Usta arkadaki tahtayı söküp önüne çakıyor. Biri yürüyor, öbürü yol yapıyor; köprü ancak beraber tamamlanıyor 🔨🏮</p>
+          <div class="lilyum-butonlar">
+            <button type="button" class="btn btn-primary" id="ustaOyna">Köprüyü beraber kuralım 🌉</button>
+          </div>
+          <p class="lilyum-not">🌉 12 bölümlük köprü yolu · çürük tahtalar, dikenler, bayraklar · bitirdiğiniz bölümler kaydolur<br>Sen 🏮 Gezgin'sin: ← → ile yürü, ⤒ ile zıpla. Enes 🔨 Usta: boş tahta yerlerine dokunup tahta çakar ya da söker.</p>
+        </div>
+      </section>
+
       <section id="zarflar">
         <div class="section-header reveal">
           <span class="section-eyebrow">5 · Küçük Mektuplar</span>
@@ -2630,10 +2662,15 @@
         <b>🗼 Bir oyun daha: Fener ile Kayık ⛵</b>
         <p>Fırtınada yolunu kaybetmiş küçük bir kayık ve ışığını hiç söndürmeyen bir fener. Sen Kayık'sın; karanlıkta sadece benim ışığımın düştüğü yeri görebiliyorsun. Ben de seni kayaların arasından eve kadar götürmeye çalışıyorum. Hikâyesi oyunların altında, kendi bölümünde.</p>
       </div>
+      <div class="yenilik-ek">
+        <b>🔨 Bir oyun daha: Usta ile Gezgin 🏮</b>
+        <p>Aradaki köprü yıkılmış. Sen elinde feneriyle karşıya yürüyen Gezgin'sin, ben de elimdeki birkaç tahtayla köprüyü önüne kuran Usta. Sen ilerledikçe arkandaki tahtayı söküp önüne çakıyorum. Hikâyesi de oyunların altında.</p>
+      </div>
       <div class="modal-actions">
         <button type="button" class="btn btn-ghost" id="yenilikSonra">Sonra bakarım</button>
         <button type="button" class="btn btn-ghost" id="yenilikOku">Bölümüne git 🌸</button>
         <button type="button" class="btn btn-ghost" id="yenilikFener">Fener ile Kayık 🗼</button>
+        <button type="button" class="btn btn-ghost" id="yenilikUsta">Usta ile Gezgin 🔨</button>
         <button type="button" class="btn btn-primary" id="yenilikOyna">Hadi beraber oynayalım 💞</button>
       </div>
     </div>
@@ -2646,7 +2683,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script src="ekstra.js"></script>
-  <script src="oyunlar.js?v=202612111616"></script>
+  <script src="oyunlar.js?v=202612111623"></script>
 
   <script>
     const firebaseConfig = {
@@ -4267,10 +4304,10 @@
         onLog: (baslik, detay) => logEvent("oyun_acildi", baslik, detay),
         onInvite: (metin) => desktopNotify("🎮 Oyun daveti", metin, "davet"),
         onScore: (g, skor, detay) => logEvent("oyun_skoru", "Oyun Skoru", `${g.ikon} ${g.ad}: ${skor} ${g.birim}${detay ? " · " + detay : ""}`),
-        ayri: ["gulay", "fener"]
+        ayri: ["gulay", "fener", "usta"]
       });
       (function yenilikler() {
-        const SURUM = "yenilik_v3";
+        const SURUM = "yenilik_v4";
         const modal = document.getElementById("yenilikModal");
         const onizleme = /[?&](onizleme|yenilik)/.test(location.search);
         const kayit = (baslik, detay) => { if (!onizleme) logEvent("yenilik", baslik, detay); };
@@ -4281,7 +4318,7 @@
             try { localStorage.setItem("yenilik_" + SURUM, "1"); } catch (e) {}
             if (db) db.ref("yenilik_goruldu/" + SURUM).set(new Date().toISOString()).catch(() => {});
           }
-          kayit("Yenilikleri Gördü", "Lilyum ile Yağmur + Fener ile Kayık duyurusu açıldı (Ateş ve Su mesajı)");
+          kayit("Yenilikleri Gördü", "Lilyum ile Yağmur + Fener ile Kayık + Usta ile Gezgin duyurusu açıldı");
         }
         document.getElementById("yenilikOyna").addEventListener("click", () => {
           kayit("Yenilikler · Hadi oynayalım'a bastı", "Lilyum ile Yağmur oyununu açtı");
@@ -4297,6 +4334,16 @@
           kayit("Yenilikler · Fener ile Kayık'a gitti", "Fener ile Kayık bölümüne kaydırdı");
           kapat(); const sec = document.getElementById("fener"); if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
         });
+        document.getElementById("yenilikUsta").addEventListener("click", () => {
+          kayit("Yenilikler · Usta ile Gezgin'e gitti", "Usta ile Gezgin bölümüne kaydırdı");
+          kapat(); const sec = document.getElementById("usta"); if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        document.getElementById("ustaOyna").addEventListener("click", () => {
+          kayit("Usta ile Gezgin · Oynayalım'a bastı", "Bölümdeki düğmeden oyunu açtı");
+          try { Ekstra.openGameById("usta"); } catch (e) { console.error(e); }
+        });
+        if ("IntersectionObserver" in window) { let gu = false; const su = document.getElementById("usta");
+          new IntersectionObserver((es, ob) => { if (!gu && es.some(e => e.isIntersecting)) { gu = true; ob.disconnect(); kayit("Usta ile Gezgin bölümüne baktı", "Hikâyenin olduğu bölüm ekrana geldi"); } }, { threshold: 0.35 }).observe(su); }
         document.getElementById("fenerOyna").addEventListener("click", () => {
           kayit("Fener ile Kayık · Oynayalım'a bastı", "Bölümdeki düğmeden oyunu açtı");
           try { Ekstra.openGameById("fener"); } catch (e) { console.error(e); }

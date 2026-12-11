@@ -310,17 +310,24 @@
 
         <section class="glass-panel feed-section">
           <div class="feed-header">
-            <h2 class="feed-title">✨ Yenilikler Penceresi · Lilyum ile Yağmur + Fener ile Kayık</h2>
+            <h2 class="feed-title">✨ Yenilikler · Lilyum ile Yağmur, Fener ile Kayık, Usta ile Gezgin</h2>
           </div>
           <p style="margin:0 0 10px;font-size:.85rem;opacity:.85">Sude ana sayfaya girince bir kere çıkan pencere. Gördükten sonra bir daha çıkmaz.</p>
           <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
             <a href="index.html?onizleme&amp;yenilik" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none">Pencereyi önizle ↗</a>
             <a href="index.html?onizleme#lilyum" target="_blank" rel="noopener" class="btn btn-ghost" style="text-decoration:none">Lilyum bölümünü önizle ↗</a>
             <a href="index.html?onizleme#fener" target="_blank" rel="noopener" class="btn btn-ghost" style="text-decoration:none">Fener bölümünü önizle ↗</a>
+            <a href="index.html?onizleme#usta" target="_blank" rel="noopener" class="btn btn-ghost" style="text-decoration:none">Usta bölümünü önizle ↗</a>
             <button type="button" class="btn btn-ghost" id="yenilikTekrarBtn">Sude'ye tekrar göster</button>
           </div>
           <p style="margin:10px 0 0;font-size:.85rem" id="yenilikDurum">Durum yükleniyor...</p>
           <p style="margin:4px 0 0;font-size:.75rem;opacity:.6">Önizlemede yaptıkların Sude'nin kayıtlarına düşmez ve onun penceresini etkilemez.</p>
+          <p style="margin:14px 0 8px;font-size:.85rem;opacity:.85">🎮 <b>Oyunları dene:</b> tek başına modunda açılır, iki karakteri de sen yönetirsin. Fener ile Kayık'ta Sude'nin gördüğü karanlığı görürsün. Burada oynadıkların Sude'nin kayıtlarına düşmez.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <button type="button" class="btn btn-ghost" data-oyun-dene="gulay">🌸 Lilyum ile Yağmur</button>
+            <button type="button" class="btn btn-ghost" data-oyun-dene="fener">🗼 Fener ile Kayık</button>
+            <button type="button" class="btn btn-ghost" data-oyun-dene="usta">🔨 Usta ile Gezgin</button>
+          </div>
         </section>
 
         <section class="glass-panel feed-section">
@@ -459,7 +466,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script src="ekstra.js"></script>
-  <script src="oyunlar.js?v=202612111616"></script>
+  <script src="oyunlar.js?v=202612111623"></script>
 
   <script>
     const ADMIN_PASSWORD = "1611";
@@ -479,13 +486,16 @@
     if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
     (function yenilikKarti() {
-      const SURUM = "yenilik_v3", durum = document.getElementById("yenilikDurum"), btn = document.getElementById("yenilikTekrarBtn");
+      const SURUM = "yenilik_v4", durum = document.getElementById("yenilikDurum"), btn = document.getElementById("yenilikTekrarBtn");
       if (!durum) return;
       db.ref("yenilik_goruldu/" + SURUM).on("value", (s) => {
         const v = s.val();
         if (v) { const d = new Date(v); durum.innerHTML = "✅ Sude bu pencereyi <b>gördü</b> · " + (isNaN(d) ? v : d.toLocaleString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })); btn.disabled = false; }
         else { durum.innerHTML = "⏳ Sude henüz görmedi — siteye ilk girişinde çıkacak."; btn.disabled = true; }
       });
+      document.querySelectorAll("[data-oyun-dene]").forEach(b => b.addEventListener("click", () => {
+        try { Ekstra.openGameById(b.dataset.oyunDene, { solo: true }); } catch (e) { console.error(e); alert("Oyun açılamadı: " + e.message); }
+      }));
       btn.addEventListener("click", () => {
         if (!confirm("Yenilikler penceresi Sude'ye bir kez daha gösterilsin mi? (Siteye bir sonraki girişinde çıkar.)")) return;
         db.ref("yenilik_goruldu/" + SURUM).remove();

@@ -2463,6 +2463,695 @@
     }
   };
 
+  /* FK_BASLA — İki kişilik: Fener ile Kayık (kimlik "fener")
+   * Sude (kullanici) = ⛵ Kayık: karanlıkta kürek çeker; sadece kendi küçük fenerini ve Fener'in ışığını görür.
+   * Enes (yonetici) = 🗼 Fener: denizi soluk görür, ışığı çevirip yolu gösterir, şamandıraları yakar. */
+  const FK_LEVELS = [
+    { ad: "İlk Işık", ipucu: "Fener ışığı çevirir, Kayık ışığın düştüğü yerden limana gider. Kayalara çarpmayın!", map: [
+      "################################",
+      "#..............................#",
+      "#..............................#",
+      "#......h.......................#",
+      "#.........##........##.........#",
+      "#.........##........##.........#",
+      "#.........................######",
+      "#.........................######",
+      "#..S..........h...........LLLF##",
+      "#.........................LLL###",
+      "#.........................######",
+      "#...............##........######",
+      "#...............##.............#",
+      "#.......##............h........#",
+      "#.......##.....................#",
+      "#..............................#",
+      "#..............................#",
+      "################################"] },
+    { ad: "Kayalık", ipucu: "Kayalar sıklaştı. Fener önden yolu taramalı.", map: [
+      "################################",
+      "#..............................#",
+      "#.S............................#",
+      "#.....##............##.........#",
+      "#.....##.h..##......##....h....#",
+      "#...........##.................#",
+      "#...............##.....##......#",
+      "#........##.....##.....##......#",
+      "#........##....................#",
+      "#..............h....##.........#",
+      "#............##.....##....######",
+      "#.....##.....##...........######",
+      "#.....##.............h....LLLF##",
+      "#................##.......LLL###",
+      "#..........##....##....##.######",
+      "#..........##..........##.######",
+      "#..............................#",
+      "################################"] },
+    { ad: "Dar Boğaz", ipucu: "Kayalıkta tek bir geçit var. Fener onu bulsun, Kayık yavaşça geçsin.", map: [
+      "################################",
+      "#..............##..............#",
+      "#..............##.........######",
+      "#.....h........##.........######",
+      "#..............##.........LLLF##",
+      "#......##......##.........LLL###",
+      "#......##......##.........######",
+      "#..............##.........######",
+      "#..............##....##........#",
+      "#..............##....##........#",
+      "#..............##..............#",
+      "#...........h..................#",
+      "#........##.......h............#",
+      "#........##....##...##.........#",
+      "#..S...........##...##.........#",
+      "#..............##..............#",
+      "#..............##..............#",
+      "################################"] },
+    { ad: "Şamandıralar", ipucu: "Feneri bir süre şamandıranın üstünde tut: yanar ve Kayık'a ışık olur. Çarpınca en son geçtiğiniz yanan şamandıradan devam edersiniz.", map: [
+      "################################",
+      "#..............................#",
+      "#..S...........................#",
+      "#.............h............b...#",
+      "#..............................#",
+      "#########################......#",
+      "#########################......#",
+      "#..............................#",
+      "#..............h...........b...#",
+      "#..b...........................#",
+      "#..............................#",
+      "#......#########################",
+      "#......#########################",
+      "#.........................######",
+      "#.......h.................LLLF##",
+      "#...................h.....LLL###",
+      "#.........................######",
+      "################################"] },
+    { ad: "Akıntı", ipucu: "Ortadaki akıntı kayığı aşağı itiyor. Fener, akıntının bittiği yeri göster!", map: [
+      "################################",
+      "#..........vvvvvvvv............#",
+      "#..........vvvvvvvv............#",
+      "#..S.......vvvvvvvv............#",
+      "#..........vvvvvvvv...##...b...#",
+      "#..........vvvhvvvv...##.......#",
+      "#....##....vvvvvvvv............#",
+      "#....##....vvvvvvvv..h.........#",
+      "#..........vvvvvvvv............#",
+      "#..........vvvvvvvv....##......#",
+      "#..........vvvvvvvv....##......#",
+      "#.......h..vvvvvvvv.......######",
+      "#..........vvvvvvvv.......######",
+      "#..........vvvvvvvv.......LLLF##",
+      "#..........vvvvvvvv.......LLL###",
+      "#........############.....######",
+      "#........############.....######",
+      "################################"] },
+    { ad: "Labirent", ipucu: "Kayaların arasındaki dar yollar. Fener her dönemeci tek tek aydınlatmalı.", map: [
+      "################################",
+      "#....##..........##............#",
+      "#.S..##..........##............#",
+      "#....##.h.....b..##........h...#",
+      "#....##..........##............#",
+      "#....##....##....##....##......#",
+      "#....##....##....##....##......#",
+      "#....##....##....##....##......#",
+      "#....##....##....##....##......#",
+      "#....##....##....##....##......#",
+      "#....##....##....##....##......#",
+      "#....##....##....##....##......#",
+      "#....##....##....##.......######",
+      "#..........##.............######",
+      "#.......b..##.h.....h.....LLLF##",
+      "#..........##.............LLL###",
+      "#..........##.............######",
+      "################################"] },
+    { ad: "Girdap", ipucu: "Girdaplar kayığı içine çeker. Ortasına yaklaşma, kürek çekip uzaklaş!", map: [
+      "################################",
+      "#..............................#",
+      "#..............................#",
+      "#..............................#",
+      "#..............h.....o.........#",
+      "#........o.....................#",
+      "#.........................######",
+      "#...........##............######",
+      "#...........##....##......LLLF##",
+      "#.S...............##....h.LLL###",
+      "#.........................######",
+      "#.........................######",
+      "#........h.....o...............#",
+      "#.....................o........#",
+      "#..............................#",
+      "#..............................#",
+      "#...............b..............#",
+      "################################"] },
+    { ad: "Uzun Gece", ipucu: "Liman çok uzakta. Şamandıraları yakarak ilerleyin, yol uzun ama ışık hep yanında.", map: [
+      "################################",
+      "#..............................#",
+      "#.S............h.............b.#",
+      "#..............................#",
+      "#...########################...#",
+      "#...########################...#",
+      "#...##....#...........#........#",
+      "#...##.b..#........h..#........#",
+      "#...##....#.....#.....#........#",
+      "#...##....#.....#.....#..h..b..#",
+      "#...##.......h..#..............#",
+      "#...##..........#..............#",
+      "#...############################",
+      "#...############################",
+      "#.........................LLLF##",
+      "#.b.........h.............LLL###",
+      "#.........................######",
+      "################################"] },
+    { ad: "Fırtına", ipucu: "Akıntılar ve girdaplar bir arada. Fener sakin olsun, Kayık acele etmesin.", map: [
+      "################################",
+      "#.........................######",
+      "#........h................######",
+      "#...........##.....b......LLLF##",
+      "#.....o.....##............LLL###",
+      "#...........##...##.......######",
+      "#...........##...##..^^^^.######",
+      "#................##..^^^^......#",
+      "#>>>>>>>>>.....h.....^^^^......#",
+      "#>>>>>>>>>...........^^^^..h...#",
+      "#.........<<<<<<<<<<<^^^^......#",
+      "#...h.....<<<<<<<<<<<^^^^......#",
+      "#....................^^^^......#",
+      "#.....##.............^^^^......#",
+      "#.....##.......o.....^^^^......#",
+      "#.S...##..b..........^^^^......#",
+      "#..............................#",
+      "################################"] },
+    { ad: "Sis", sis: true, ipucu: "Sis çöktü: ışık daha dar, kayığın feneri daha zayıf. Birbirinizi kaybetmeyin.", map: [
+      "################################",
+      "#.......##..........##.........#",
+      "#.......##..........##.......S.#",
+      "#.......##.......b..##.........#",
+      "#.......##.h........##.h.......#",
+      "#...h...##..........##.........#",
+      "#.......##....##....##.........#",
+      "#.......##....##....##...##....#",
+      "######..##....##....##...##....#",
+      "#.......##....##....##...##....#",
+      "#.......##....##....##...##....#",
+      "######........##.........##....#",
+      "######........##.........##....#",
+      "##FLLL........##.h.......##....#",
+      "###LLL.....b..##.......b.##....#",
+      "######........##.........##....#",
+      "######........##.........##....#",
+      "################################"] },
+    { ad: "Kırık Kayalar", ipucu: "Her yer küçük kayalarla dolu. Yavaş ve dikkatli...", map: [
+      "################################",
+      "#..............................#",
+      "#.......#...#...#...#...#......#",
+      "#.......#...#...#...#...#......#",
+      "#.......................h......#",
+      "#..............................#",
+      "######....#...#...#...#...#....#",
+      "######....#...#...#...#...#....#",
+      "##FLLL......h..................#",
+      "###LLL.........................#",
+      "######..#...#...#...#...#......#",
+      "######..#...#...#...#...#......#",
+      "#........b..........h..........#",
+      "#..............................#",
+      "#.........#...#...#...#...#....#",
+      "#.........#...#.b.#...#...#.S..#",
+      "#..............................#",
+      "################################"] },
+    { ad: "Eve Dönüş", sis: true, ipucu: "Son yolculuk! Akıntı, girdap, sis... Fener'in ışığını takip et ve eve dön 🗼", map: [
+      "################################",
+      "######............##...........#",
+      "######...##.......##.........S.#",
+      "##FLLL...##.......##......h....#",
+      "###LLL......h..b..##...........#",
+      "######............##...........#",
+      "##############....##...<<<<<<<<#",
+      "##############....##...<<<<<<<<#",
+      "#.................##...........#",
+      "#.....h...........##...........#",
+      "#.......................b......#",
+      "#.......##################.....#",
+      "#.......##################.....#",
+      "#.............vv...............#",
+      "#..b..........vv...........o...#",
+      "#............hvv......h........#",
+      "#.............vv...............#",
+      "################################"] }
+  ];
+  const FK_SIM = {
+    parse(n) {
+      const lv = FK_LEVELS[n], g = lv.map.map(r => r.split(""));
+      const L = { n, g, sis: !!lv.sis, kalp: [], sam: [], girdap: [], liman: [], start: null, fener: null };
+      g.forEach((row, y) => row.forEach((c, x) => {
+        if (c === "S") { L.start = { x: x + 0.5, y: y + 0.5 }; row[x] = "."; }
+        else if (c === "h") { L.kalp.push({ x: x + 0.5, y: y + 0.5, i: L.kalp.length }); row[x] = "."; }
+        else if (c === "b") { L.sam.push({ x: x + 0.5, y: y + 0.5, i: L.sam.length }); row[x] = "."; }
+        else if (c === "o") { L.girdap.push({ x: x + 0.5, y: y + 0.5 }); row[x] = "."; }
+        else if (c === "F") L.fener = { x: x + 0.5, y: y + 0.5 };
+        else if (c === "L") L.liman.push({ x, y });
+      }));
+      L.yarim = L.sis ? 0.14 : 0.21;
+      L.isikBoy = 34;
+      return L;
+    },
+    at(L, x, y) { return (y < 0 || y >= 18 || x < 0 || x >= 32) ? "#" : L.g[y][x]; },
+    kaya(c) { return c === "#" || c === "F"; },
+    carpti(L, b) {
+      const r = 0.3;
+      for (let y = Math.floor(b.y - r); y <= Math.floor(b.y + r); y++) for (let x = Math.floor(b.x - r); x <= Math.floor(b.x + r); x++) {
+        if (!this.kaya(this.at(L, x, y))) continue;
+        const nx = Math.max(x, Math.min(b.x, x + 1)), ny = Math.max(y, Math.min(b.y, y + 1));
+        if ((nx - b.x) ** 2 + (ny - b.y) ** 2 < r * r) return true;
+      }
+      return false;
+    },
+    aci(a) { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; },
+    /* k: { l, r, u, d } ya da { hx, hy } (parmağın basılı olduğu hedef) */
+    adim(L, b, k, dt) {
+      if (k.hx != null) {
+        const dx = k.hx - b.x, dy = k.hy - b.y, dist = Math.hypot(dx, dy);
+        if (dist > 0.25) {
+          const da = this.aci(Math.atan2(dy, dx) - b.a);
+          b.a += Math.max(-2.8 * dt, Math.min(2.8 * dt, da));
+          const hiz = 3.2 * Math.max(0.2, Math.cos(da)) * Math.min(1, dist / 1.6 + 0.25);
+          if (Math.abs(da) < 1.1 && b.v < hiz) b.v += 4.5 * dt; else if (b.v > hiz) b.v -= 5 * dt;
+        }
+      } else {
+        b.a += ((k.r ? 1 : 0) - (k.l ? 1 : 0)) * 2.6 * dt;
+        if (k.u) b.v += 4.5 * dt;
+        if (k.d) b.v -= 5 * dt;
+      }
+      b.v *= Math.max(0, 1 - 1.1 * dt);
+      b.v = Math.max(-1.2, Math.min(3.2, b.v));
+      let vx = Math.cos(b.a) * b.v, vy = Math.sin(b.a) * b.v;
+      const c = this.at(L, Math.floor(b.x), Math.floor(b.y));
+      if (c === ">") vx += 1.5; else if (c === "<") vx -= 1.5; else if (c === "v") vy += 1.5; else if (c === "^") vy -= 1.5;
+      for (const o of L.girdap) {
+        const dx = o.x - b.x, dy = o.y - b.y, d = Math.hypot(dx, dy);
+        if (d < 0.45) return "girdap";
+        if (d < 2.8) { const f = 2.3 * (1 - d / 2.8); vx += (dx / d - dy / d * 0.6) * f; vy += (dy / d + dx / d * 0.6) * f; }
+      }
+      b.x += vx * dt; b.y += vy * dt;
+      if (this.carpti(L, b)) return "kaya";
+      if (L.liman.some(t => b.x > t.x && b.x < t.x + 1 && b.y > t.y && b.y < t.y + 1)) return "liman";
+      return null;
+    },
+    isikta(L, a, px, py, pay) {
+      const f = L.fener, dx = px - f.x, dy = py - f.y, d = Math.hypot(dx, dy);
+      if (d < 1.6) return true; if (d > L.isikBoy) return false;
+      return Math.abs(this.aci(Math.atan2(dy, dx) - a)) < L.yarim + (pay || 0) / d;
+    }
+  };
+  const FK_YOL = FK_LEVELS.map((_, i) => ({ x: 2.6 + i * 2.25, y: 14.2 - i * 0.95 + Math.sin(i * 1.35) * 1.5 }));
+  const FK = {
+    tek: true,
+    init: () => ({ lvl: -1, reset: 0, olum: 0 }),
+    mount(api) {
+      const sh = duoShell(api);
+      const SOLO = !!api.solo;
+      const KAYIK = SOLO || api.me.rol === "kullanici", FENER = SOLO || api.me.rol === "yonetici";
+      const adK = api.names.kullanici || "Sude", adF = api.names.yonetici || "Enes";
+      sh.status.textContent = SOLO ? "🎮 Tek başına: ⛵ ok tuşları / parmak · 🗼 A-D ya da 🗼 tuşları" : KAYIK ? `Sen: ⛵ Kayık · ${adF}: 🗼 Fener` : `Sen: 🗼 Fener · ${adK}: ⛵ Kayık`;
+      const wrap = el("div"); wrap.style.cssText = "position:relative;width:100%;flex:1;min-height:0;display:flex;align-items:center;justify-content:center";
+      const cv = document.createElement("canvas"); cv.style.cssText = "display:block;border-radius:14px;touch-action:none";
+      wrap.appendChild(cv); sh.body.appendChild(wrap);
+      const ctx = cv.getContext("2d");
+      const dk = document.createElement("canvas"), dctx = dk.getContext("2d");
+      const tip = el("div", "ek-sub"); tip.style.cssText = "font-size:.8rem;text-align:center;min-height:1.2em";
+      sh.body.appendChild(tip);
+
+      /* sesler */
+      let actx = null, sesAcik = localStorage.getItem("ga_ses") !== "0";
+      const audio = () => { if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { actx = null; } } if (actx && actx.state === "suspended") actx.resume(); return actx; };
+      function tone(f, d, type, vol, at, f2) {
+        const a = actx; if (!a || !sesAcik) return; const t0 = a.currentTime + (at || 0);
+        const o = a.createOscillator(), g = a.createGain(); o.type = type || "sine"; o.frequency.setValueAtTime(f, t0);
+        if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + d);
+        g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol || 0.12, t0 + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+        o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0 + d + 0.02);
+      }
+      const SFX = {
+        gem: () => { tone(988, 0.09, "sine", 0.1); tone(1480, 0.16, "sine", 0.09, 0.07); },
+        carp: () => { tone(160, 0.5, "sawtooth", 0.08, 0, 50); tone(90, 0.5, "triangle", 0.09, 0.03, 40); },
+        sam: () => { tone(660, 0.3, "sine", 0.08); tone(990, 0.45, "sine", 0.07, 0.12); },
+        korna: () => { tone(110, 0.9, "sawtooth", 0.05); tone(147, 0.9, "triangle", 0.05); },
+        level: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.22, "triangle", 0.1, i * 0.11)),
+        win: () => { [392, 523, 659, 784, 659, 784, 1047, 1047].forEach((f, i) => tone(f, i === 7 ? 0.8 : 0.2, "triangle", 0.11, i * 0.16)); tone(110, 1.2, "sawtooth", 0.04, 1.5); }
+      };
+      const sfx = (k) => { if (sesAcik && actx) SFX[k](); };
+      let acildi = false;
+      const unlock = () => { const a = audio(); if (a && !acildi) { try { const b = a.createBuffer(1, 1, 22050), src = a.createBufferSource(); src.buffer = b; src.connect(a.destination); src.start(0); acildi = true; } catch (e) {} } };
+      ["pointerdown", "keydown", "touchend", "click"].forEach(ev => addEventListener(ev, unlock, true));
+      const sesBtn = el("button", "ek-btn", ""); sesBtn.type = "button"; sesBtn.style.cssText = "font-size:.8rem;padding:3px 9px;margin-left:8px";
+      const sesYaz = () => { sesBtn.textContent = sesAcik ? "🔊" : "🔇"; };
+      sesBtn.addEventListener("click", () => { sesAcik = !sesAcik; localStorage.setItem("ga_ses", sesAcik ? "1" : "0"); sesYaz(); if (sesAcik) { audio(); sfx("gem"); } });
+      sesYaz();
+      const harBtn = el("button", "ek-btn", "🗺️"); harBtn.type = "button"; harBtn.title = "Deniz haritası"; harBtn.style.cssText = "font-size:.8rem;padding:3px 9px;margin-left:6px";
+      harBtn.addEventListener("click", () => { if (lvl >= 0 && !kutlama) api.set({ lvl: -1, son: null, vardi: null, cp: null, neden: null, reset: api.now() }); });
+      setTimeout(() => { sh.status.appendChild(sesBtn); sh.status.appendChild(harBtn); }, 0);
+
+      /* kontroller */
+      const keys = { l: false, r: false, u: false, d: false, bl: false, br: false };
+      const pad = el("div"); pad.style.cssText = "display:flex;justify-content:space-between;width:100%;gap:8px;padding:0 4px;flex-wrap:wrap";
+      const mk = (txt, k) => { const b = el("button", "ek-btn", txt); b.type = "button"; b.style.cssText = "min-width:56px;min-height:50px;font-size:1.2rem;touch-action:none";
+        const on = (e) => { e.preventDefault(); keys[k] = true; }, off = () => { keys[k] = false; };
+        b.addEventListener("pointerdown", on); ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, off)); return b; };
+      const grp = (...bs) => { const g = el("div"); g.style.cssText = "display:flex;gap:8px"; g.append(...bs); return g; };
+      if (SOLO) pad.append(grp(mk("◀", "l"), mk("▲", "u"), mk("▶", "r"), mk("▼", "d")), grp(mk("🗼◀", "bl"), mk("🗼▶", "br")));
+      else if (KAYIK) pad.append(grp(mk("◀", "l"), mk("▶", "r")), grp(mk("▼", "d"), mk("▲", "u")));
+      else pad.append(grp(mk("◀ 🗼", "bl")), grp(mk("🗼 ▶", "br")));
+      sh.body.appendChild(pad);
+      if (SOLO) { const ex = el("button", "ek-btn", "Odaya dön"); ex.type = "button"; ex.style.cssText = "font-size:.75rem;padding:4px 10px;align-self:center;margin-top:4px";
+        ex.addEventListener("click", () => api.exit && api.exit()); sh.body.appendChild(ex); }
+      const km = SOLO ? { ArrowLeft: "l", ArrowRight: "r", ArrowUp: "u", ArrowDown: "d", a: "bl", A: "bl", q: "bl", Q: "bl", d: "br", D: "br", e: "br", E: "br" }
+        : KAYIK ? { ArrowLeft: "l", a: "l", A: "l", ArrowRight: "r", d: "r", D: "r", ArrowUp: "u", w: "u", W: "u", ArrowDown: "d", s: "d", S: "d" }
+        : { ArrowLeft: "bl", a: "bl", A: "bl", ArrowRight: "br", d: "br", D: "br" };
+      const kd = (e) => { if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return; const k = km[e.key]; if (k) { e.preventDefault(); keys[k] = true; } };
+      const ku = (e) => { const k = km[e.key]; if (k) keys[k] = false; };
+      addEventListener("keydown", kd); addEventListener("keyup", ku);
+      let hedef = null, basili = false;
+      const nokta = (e) => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / T, y: (e.clientY - r.top) / T }; };
+      function pDown(e) {
+        if (lvl === -1) return mapTik(e);
+        if (lvl < 0 || !L) return;
+        basili = true; try { cv.setPointerCapture(e.pointerId); } catch (er) {}
+        pMove(e);
+      }
+      function pMove(e) {
+        if (lvl < 0 || !L) return;
+        const p = nokta(e);
+        if (KAYIK) { if (basili) hedef = p; }
+        else if (basili || e.pointerType === "mouse") beam = Math.atan2(p.y - L.fener.y, p.x - L.fener.x);
+      }
+      function pUp() { basili = false; hedef = null; }
+      cv.addEventListener("pointerdown", pDown); cv.addEventListener("pointermove", pMove);
+      ["pointerup", "pointercancel"].forEach(ev => cv.addEventListener(ev, pUp));
+
+      /* ağ */
+      const canli = SOLO ? null : games.opts.db.ref("oyun_odalari/" + api.g.id + "/canli");
+      const myRef = SOLO ? null : canli.child(api.me.rol), opRef = SOLO ? null : canli.child(api.opp);
+      let remote = null;
+      if (opRef) opRef.on("value", (s) => { remote = s.val(); if (remote) remote.rt = Date.now(); });
+      let lastSend = 0, lastSent = "";
+      function send() {
+        if (SOLO) return;
+        const t = Date.now(); if (t - lastSend < 70) return;
+        const o = KAYIK ? { x: +boat.x.toFixed(3), y: +boat.y.toFixed(3), a: +boat.a.toFixed(3), l: lvl } : { b: +beam.toFixed(3), l: lvl };
+        const s = JSON.stringify(o); if (s === lastSent && t - lastSend < 2000) return;
+        lastSend = t; lastSent = s; o.t = t; myRef.set(o);
+      }
+
+      let cur = {}, lvl = -2, resetNo = null, L = null, boat = null, beam = 0, dying = false, varildi = -1, hostBusy = -1, flash = 0;
+      const samSure = {};
+      let rb = null, rbeam = null;
+      const kaynak = (n) => FK_LEVELS[n];
+      function loadLevel(n) {
+        L = FK_SIM.parse(n);
+        beam = Math.atan2(L.start.y - L.fener.y, L.start.x - L.fener.x); rbeam = null; rb = null;
+        Object.keys(samSure).forEach(k => delete samSure[k]);
+        tip.textContent = `Bölüm ${n + 1}/${FK_LEVELS.length} · ${kaynak(n).ad} — ${kaynak(n).ipucu}`;
+      }
+      function spawn() {
+        let p = L.start;
+        if (cur.cp && String(cur.cp).split("_")[0] === String(lvl)) { const s = L.sam[+String(cur.cp).split("_")[1]]; if (s) p = s; }
+        boat = { x: p.x, y: p.y, a: p.x > 16 ? Math.PI : 0, v: 0 };
+        dying = false; hedef = null;
+      }
+      function die(neden) {
+        if (dying) return; dying = true; flash = 1; sfx("carp");
+        api.set({ reset: api.now(), olum: (cur.olum || 0) + 1, neden });
+        if (!SOLO) log("Fener ile Kayık", `Bölüm ${lvl + 1}: ${neden}`);
+      }
+      function etkiles(dt) {
+        if (!L || lvl < 0) return;
+        if (KAYIK && boat && !dying) {
+          const gems = cur.gems || {};
+          L.kalp.forEach(h => { const k = lvl + "_" + h.i; if (!gems[k] && Math.hypot(h.x - boat.x, h.y - boat.y) < 0.65) { gems[k] = true; cur.gems = gems; api.set({ ["gems/" + k]: true }); } });
+          const sam = cur.sam || {};
+          L.sam.forEach(s => { const k = lvl + "_" + s.i; if (sam[k] && cur.cp !== k && Math.hypot(s.x - boat.x, s.y - boat.y) < 1.4) { cur.cp = k; api.set({ cp: k }); } });
+        }
+        if (FENER) {
+          const sam = cur.sam || {};
+          L.sam.forEach(s => { const k = lvl + "_" + s.i; if (sam[k]) return;
+            if (FK_SIM.isikta(L, beam, s.x, s.y, 0.35)) { samSure[k] = (samSure[k] || 0) + dt; if (samSure[k] >= 0.8) { sam[k] = true; cur.sam = sam; api.set({ ["sam/" + k]: true }); } }
+            else samSure[k] = Math.max(0, (samSure[k] || 0) - dt * 0.5); });
+        }
+      }
+
+      /* çizim */
+      let T = 1;
+      const COLS = 32, ROWS = 18;
+      function resize() {
+        const w = wrap.clientWidth, h = wrap.clientHeight; if (!w || !h) return;
+        T = Math.max(6, Math.floor(Math.min(w / COLS, h / ROWS)));
+        const dpr = Math.min(2, devicePixelRatio || 1);
+        cv.style.width = T * COLS + "px"; cv.style.height = T * ROWS + "px";
+        cv.width = dk.width = T * COLS * dpr; cv.height = dk.height = T * ROWS * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); dctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      api.onResize(resize); setTimeout(resize, 30);
+      function heart(x, y, s, fill) {
+        ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.beginPath(); ctx.moveTo(0, 0.35);
+        ctx.bezierCurveTo(-0.55, -0.05, -0.3, -0.55, 0, -0.25); ctx.bezierCurveTo(0.3, -0.55, 0.55, -0.05, 0, 0.35);
+        ctx.fillStyle = fill; ctx.fill(); ctx.restore();
+      }
+      function drawBoat(b, tm, etiket) {
+        const px = b.x * T, py = b.y * T + Math.sin(tm / 380) * T * 0.04;
+        ctx.save(); ctx.translate(px, py); ctx.rotate(b.a);
+        ctx.fillStyle = "#8b5a2b"; ctx.beginPath(); ctx.moveTo(T * 0.5, 0); ctx.quadraticCurveTo(T * 0.15, T * 0.3, -T * 0.42, T * 0.22); ctx.lineTo(-T * 0.42, -T * 0.22); ctx.quadraticCurveTo(T * 0.15, -T * 0.3, T * 0.5, 0); ctx.fill();
+        ctx.fillStyle = "#5b3a1a"; ctx.fillRect(-T * 0.05, -T * 0.04, T * 0.08, T * 0.08);
+        ctx.fillStyle = "#f9a8d4"; ctx.beginPath(); ctx.moveTo(T * 0.02, -T * 0.02); ctx.lineTo(-T * 0.32, T * 0.02); ctx.lineTo(T * 0.02, -T * 0.42); ctx.fill();
+        ctx.restore();
+        ctx.fillStyle = "rgba(253,230,138,.95)"; ctx.beginPath(); ctx.arc(px, py, T * 0.08, 0, 7); ctx.fill();
+        if (etiket) { ctx.font = `600 ${Math.max(9, Math.round(T * 0.34))}px sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "rgba(238,244,255,.85)"; ctx.fillText(etiket, px, py - T * 0.75); }
+      }
+      function drawFener(tm) {
+        const f = L.fener, px = f.x * T, py = f.y * T;
+        ctx.fillStyle = "#e5e7eb"; ctx.beginPath(); ctx.moveTo(px - T * 0.32, py + T * 0.5); ctx.lineTo(px - T * 0.2, py - T * 0.75); ctx.lineTo(px + T * 0.2, py - T * 0.75); ctx.lineTo(px + T * 0.32, py + T * 0.5); ctx.fill();
+        ctx.fillStyle = "#dc2626"; ctx.fillRect(px - T * 0.28, py - T * 0.1, T * 0.56, T * 0.2); ctx.fillRect(px - T * 0.23, py - T * 0.55, T * 0.46, T * 0.16);
+        ctx.fillStyle = "#1f2937"; ctx.fillRect(px - T * 0.24, py - T * 1.0, T * 0.48, T * 0.08);
+        ctx.fillStyle = `rgba(253,230,138,${0.85 + 0.15 * Math.sin(tm / 200)})`; ctx.beginPath(); ctx.arc(px, py - T * 0.82, T * 0.15, 0, 7); ctx.fill();
+      }
+      function koni(c, a, boy, renk0, renk1) {
+        const f = L.fener, px = f.x * T, py = f.y * T, w = L.yarim;
+        const g = c.createRadialGradient(px, py, 0, px, py, boy * T); g.addColorStop(0, renk0); g.addColorStop(1, renk1);
+        c.fillStyle = g; c.beginPath(); c.moveTo(px, py); c.arc(px, py, boy * T, a - w, a + w); c.closePath(); c.fill();
+      }
+      function delik(x, y, r, guc) {
+        const g = dctx.createRadialGradient(x * T, y * T, 0, x * T, y * T, r * T);
+        g.addColorStop(0, `rgba(0,0,0,${guc})`); g.addColorStop(0.6, `rgba(0,0,0,${guc * 0.75})`); g.addColorStop(1, "rgba(0,0,0,0)");
+        dctx.fillStyle = g; dctx.beginPath(); dctx.arc(x * T, y * T, r * T, 0, 7); dctx.fill();
+      }
+      function draw(tm) {
+        const W = T * COLS, H = T * ROWS;
+        const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#0b2a4a"); bg.addColorStop(1, "#061a30");
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = "rgba(147,197,253,.10)"; ctx.lineWidth = Math.max(1, T * 0.05);
+        for (let y = 1; y < ROWS; y += 2) { ctx.beginPath(); for (let x = 0; x <= COLS; x += 0.5) { const yy = (y + Math.sin(x * 1.3 + tm / 700 + y) * 0.12) * T; if (x === 0) ctx.moveTo(0, yy); else ctx.lineTo(x * T, yy); } ctx.stroke(); }
+        for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+          const c = L.g[y][x], px = x * T, py = y * T;
+          if (c === "#" || c === "F") {
+            ctx.fillStyle = "#2b3448"; ctx.fillRect(px, py, T, T);
+            ctx.fillStyle = "#3c4862"; ctx.fillRect(px + T * 0.12, py + T * 0.12, T * 0.5, T * 0.38);
+            ctx.fillStyle = "rgba(226,232,240,.35)";
+            if (!FK_SIM.kaya(FK_SIM.at(L, x, y - 1))) ctx.fillRect(px, py, T, Math.max(1, T * 0.08));
+            if (!FK_SIM.kaya(FK_SIM.at(L, x, y + 1))) ctx.fillRect(px, py + T - Math.max(1, T * 0.08), T, Math.max(1, T * 0.08));
+            if (!FK_SIM.kaya(FK_SIM.at(L, x - 1, y))) ctx.fillRect(px, py, Math.max(1, T * 0.08), T);
+            if (!FK_SIM.kaya(FK_SIM.at(L, x + 1, y))) ctx.fillRect(px + T - Math.max(1, T * 0.08), py, Math.max(1, T * 0.08), T);
+          } else if (c === "L") {
+            ctx.fillStyle = "rgba(180,120,60,.55)"; for (let i = 0; i < 3; i++) ctx.fillRect(px + T * 0.05, py + T * (0.12 + i * 0.3), T * 0.9, T * 0.16);
+          } else if (c === ">" || c === "<" || c === "^" || c === "v") {
+            const k = ((tm / 600) % 1), dx = c === ">" ? 1 : c === "<" ? -1 : 0, dy = c === "v" ? 1 : c === "^" ? -1 : 0;
+            ctx.fillStyle = "rgba(147,197,253,.07)"; ctx.fillRect(px, py, T, T);
+            ctx.strokeStyle = "rgba(186,230,253,.35)"; ctx.lineWidth = Math.max(1, T * 0.06);
+            const cx = px + T / 2 + dx * (k - 0.5) * T * 0.6, cy = py + T / 2 + dy * (k - 0.5) * T * 0.6;
+            ctx.beginPath(); ctx.moveTo(cx - dx * T * 0.18 - dy * T * 0.14, cy - dy * T * 0.18 - dx * T * 0.14); ctx.lineTo(cx, cy); ctx.lineTo(cx - dx * T * 0.18 + dy * T * 0.14, cy - dy * T * 0.18 + dx * T * 0.14); ctx.stroke();
+          }
+        }
+        L.girdap.forEach(o => { ctx.strokeStyle = "rgba(186,230,253,.35)"; ctx.lineWidth = Math.max(1, T * 0.07);
+          for (let i = 0; i < 4; i++) { const r = (0.5 + i * 0.6) * T, a0 = tm / (380 + i * 90) + i; ctx.beginPath(); ctx.arc(o.x * T, o.y * T, r, a0, a0 + 3.6); ctx.stroke(); }
+          ctx.fillStyle = "#020617"; ctx.beginPath(); ctx.arc(o.x * T, o.y * T, T * 0.38, 0, 7); ctx.fill(); });
+        const gems = cur.gems || {}, sam = cur.sam || {};
+        L.kalp.forEach(h => { if (!gems[lvl + "_" + h.i]) heart(h.x * T, h.y * T + Math.sin(tm / 400 + h.i) * T * 0.08, T * 0.75, "#f472b6"); });
+        L.sam.forEach(s => { const on = sam[lvl + "_" + s.i], k = samSure[lvl + "_" + s.i] || 0, by = s.y * T + Math.sin(tm / 500 + s.i) * T * 0.06;
+          ctx.fillStyle = "#ef4444"; ctx.beginPath(); ctx.arc(s.x * T, by, T * 0.26, 0, 7); ctx.fill();
+          ctx.fillStyle = "#f8fafc"; ctx.fillRect(s.x * T - T * 0.26, by - T * 0.06, T * 0.52, T * 0.12);
+          ctx.fillStyle = on ? "#fde68a" : `rgba(253,230,138,${0.2 + k})`; ctx.beginPath(); ctx.arc(s.x * T, by - T * 0.32, T * 0.12, 0, 7); ctx.fill();
+          if (!on && k > 0) { ctx.strokeStyle = "#fde68a"; ctx.lineWidth = Math.max(1, T * 0.07); ctx.beginPath(); ctx.arc(s.x * T, by, T * 0.45, -Math.PI / 2, -Math.PI / 2 + k / 0.8 * 6.283); ctx.stroke(); } });
+        drawFener(tm);
+        /* karanlık */
+        const kv = KAYIK;
+        const b = kv ? boat : rb;
+        const a = FENER ? beam : (rbeam == null ? beam : rbeam);
+        const sisK = L.sis ? 1 : 0;
+        dctx.globalCompositeOperation = "source-over"; dctx.clearRect(0, 0, W, H);
+        dctx.fillStyle = kv ? `rgba(2,6,18,${SOLO ? 0.9 : 0.95 + sisK * 0.02})` : `rgba(2,6,18,${0.62 + sisK * 0.1})`; dctx.fillRect(0, 0, W, H);
+        dctx.globalCompositeOperation = "destination-out";
+        koni(dctx, a, L.isikBoy, "rgba(0,0,0,1)", L.sis ? "rgba(0,0,0,0.35)" : "rgba(0,0,0,0.7)");
+        delik(L.fener.x, L.fener.y, 2.2, 1);
+        L.liman.forEach(t => delik(t.x + 0.5, t.y + 0.5, 1.2, 0.6));
+        L.sam.forEach(s => { if (sam[lvl + "_" + s.i]) delik(s.x, s.y, L.sis ? 1.8 : 2.4, 0.95); });
+        if (b) delik(b.x, b.y, kv ? (L.sis ? 1.1 : 1.8) : 1.1, kv ? 1 : 0.8);
+        dctx.globalCompositeOperation = "source-over";
+        ctx.drawImage(dk, 0, 0, W, H);
+        ctx.save(); ctx.globalCompositeOperation = "lighter"; koni(ctx, a, L.isikBoy, "rgba(253,230,138,.22)", "rgba(253,230,138,0)"); ctx.restore();
+        drawFener(tm);
+        if (b) {
+          const gorunur = kv || FK_SIM.isikta(L, a, b.x, b.y, 0.4) || L.sam.some(s => sam[lvl + "_" + s.i] && Math.hypot(s.x - b.x, s.y - b.y) < 2.2);
+          if (gorunur) drawBoat(b, tm, SOLO ? null : kv ? "Sen" : adK);
+          else { const fl = 0.55 + 0.45 * Math.sin(tm / 160); ctx.fillStyle = `rgba(253,230,138,${fl})`; ctx.beginPath(); ctx.arc(b.x * T, b.y * T, T * 0.19, 0, 7); ctx.fill();
+            ctx.fillStyle = `rgba(253,230,138,${0.15 + fl * 0.3})`; ctx.beginPath(); ctx.arc(b.x * T, b.y * T, T * 0.7, 0, 7); ctx.fill(); }
+        }
+        if (FENER && !SOLO) { ctx.font = `600 ${Math.max(9, Math.round(T * 0.34))}px sans-serif`; ctx.textAlign = "center"; ctx.fillStyle = "rgba(238,244,255,.85)"; ctx.fillText("Sen", L.fener.x * T, L.fener.y * T - T * 1.35); }
+        if (flash > 0) { ctx.fillStyle = `rgba(248,113,113,${flash * 0.4})`; ctx.fillRect(0, 0, W, H); }
+      }
+
+      /* deniz haritası */
+      const ilerRef = games.opts.db.ref("oyun_odalari/" + api.g.id + "/ilerleme/" + (SOLO ? "tek_" + api.me.rol : "birlikte"));
+      let prog = {};
+      ilerRef.on("value", (snap) => { prog = snap.val() || {}; if (lvl === -1) mapHud(); });
+      const acik = (i) => i === 0 || prog[i - 1] != null || prog[i] != null;
+      const kalpSay = (i) => FK_LEVELS[i].map.join("").replace(/[^h]/g, "").length;
+      function mapHud() { api.hud(`🗺️ Deniz Yolu · ✓ ${Object.keys(prog).length}/${FK_LEVELS.length}`); }
+      function drawMap(tm) {
+        const W = T * COLS, H = T * ROWS;
+        const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#0a1a33"); bg.addColorStop(1, "#08304f"); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        for (let i = 0; i < 36; i++) { const sx = (i * 73 % 32), sy = (i * 37 % 6); ctx.fillStyle = `rgba(238,244,255,${0.15 + 0.25 * Math.abs(Math.sin(tm / 900 + i))})`; ctx.fillRect(sx * T, sy * T * 0.6, Math.max(1, T * 0.08), Math.max(1, T * 0.08)); }
+        ctx.strokeStyle = "rgba(147,197,253,.12)"; ctx.lineWidth = Math.max(1, T * 0.05);
+        for (let y = 5; y < ROWS; y += 1.5) { ctx.beginPath(); for (let x = 0; x <= COLS; x += 0.5) { const yy = (y + Math.sin(x * 1.1 + tm / 800 + y) * 0.15) * T; if (x === 0) ctx.moveTo(0, yy); else ctx.lineTo(x * T, yy); } ctx.stroke(); }
+        const son = FK_YOL[FK_YOL.length - 1], fx = 30.2, fy = 2.6;
+        ctx.fillStyle = "#2b3448"; ctx.beginPath(); ctx.ellipse(fx * T, (fy + 1.2) * T, T * 1.6, T * 0.7, 0, 0, 7); ctx.fill();
+        L = { fener: { x: fx, y: fy } }; drawFener(tm); L = null;
+        ctx.save(); ctx.globalCompositeOperation = "lighter"; const ba = Math.PI + Math.sin(tm / 1400) * 0.5;
+        const g = ctx.createRadialGradient(fx * T, (fy - 0.8) * T, 0, fx * T, (fy - 0.8) * T, 14 * T); g.addColorStop(0, "rgba(253,230,138,.25)"); g.addColorStop(1, "rgba(253,230,138,0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(fx * T, (fy - 0.8) * T); ctx.arc(fx * T, (fy - 0.8) * T, 14 * T, ba - 0.2, ba + 0.2); ctx.closePath(); ctx.fill(); ctx.restore();
+        ctx.setLineDash([T * 0.25, T * 0.25]); ctx.strokeStyle = "rgba(253,230,138,.35)"; ctx.lineWidth = Math.max(1, T * 0.08);
+        ctx.beginPath(); FK_YOL.forEach((n, i) => i ? ctx.lineTo(n.x * T, n.y * T) : ctx.moveTo(n.x * T, n.y * T)); ctx.lineTo(fx * T, (fy + 1) * T); ctx.stroke(); ctx.setLineDash([]);
+        FK_YOL.forEach((n, i) => {
+          const px = n.x * T, py = n.y * T, R = T * 0.82, bitti = prog[i] != null, ac = acik(i);
+          if (ac && !bitti) { ctx.fillStyle = `rgba(253,230,138,${0.18 + 0.15 * Math.sin(tm / 300)})`; ctx.beginPath(); ctx.arc(px, py, R * 1.5, 0, 7); ctx.fill(); }
+          if (bitti) { const gg = ctx.createLinearGradient(px - R, py - R, px + R, py + R); gg.addColorStop(0, "#f472b6"); gg.addColorStop(1, "#fbbf24"); ctx.fillStyle = gg; }
+          else ctx.fillStyle = ac ? "#fef3c7" : "#24324a";
+          ctx.beginPath(); ctx.arc(px, py, R, 0, 7); ctx.fill();
+          ctx.lineWidth = Math.max(1, T * 0.08); ctx.strokeStyle = i === FK_LEVELS.length - 1 ? "#fde68a" : "rgba(255,255,255,.35)"; ctx.stroke();
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          if (!ac) { ctx.font = `${Math.round(T * 0.7)}px serif`; ctx.fillText("🔒", px, py); }
+          else { ctx.fillStyle = bitti ? "#fff" : "#7c2d12"; ctx.font = `700 ${Math.round(T * 0.78)}px sans-serif`; ctx.fillText(i === FK_LEVELS.length - 1 ? "🏠" : String(i + 1), px, py + T * 0.04); }
+          if (bitti) { ctx.font = `${Math.max(8, Math.round(T * 0.42))}px sans-serif`; ctx.fillStyle = "#fbcfe8"; ctx.fillText(`💖${prog[i]}/${kalpSay(i)}`, px, py + R + T * 0.4); }
+        });
+        ctx.textAlign = "left"; ctx.fillStyle = "rgba(238,244,255,.85)"; ctx.font = `700 ${Math.round(T * 0.7)}px sans-serif`; ctx.fillText("🗺️ Deniz Yolu", T * 0.6, T * 1.0);
+      }
+      function mapTik(e) {
+        if (lvl !== -1 || kutlama) return;
+        const p = nokta(e), i = FK_YOL.findIndex(n => (n.x - p.x) ** 2 + (n.y - p.y) ** 2 < 1.3);
+        if (i < 0) return;
+        if (!acik(i)) { tip.textContent = "🔒 Bu bölüm henüz kapalı — önce bir öncekini bitirin."; return; }
+        audio(); api.set({ lvl: i, son: null, vardi: null, cp: null, neden: null, reset: api.now() });
+      }
+
+      let raf = 0, last = 0, acc = 0, banner = null, kutlama = null, gemSay = -1, samSay = -1;
+      const parts = [];
+      function kutla() {
+        if (kutlama) return; kutlama = { t0: performance.now() }; sfx("win");
+        for (let i = 0; i < 90; i++) parts.push({ x: Math.random() * COLS, y: ROWS + Math.random() * 6, vx: (Math.random() - 0.5) * 3, vy: -(4 + Math.random() * 7), s: 0.35 + Math.random() * 0.6, c: ["#f472b6", "#fbbf24", "#fde68a", "#93c5fd", "#f9a8d4"][i % 5], kalp: i % 3 !== 0, r: Math.random() * 6 });
+      }
+      function drawFx(tm, dt) {
+        const W = T * COLS, H = T * ROWS;
+        if (banner) {
+          const k = (tm - banner.t0) / 1900; if (k >= 1) banner = null; else {
+            const a = k < 0.15 ? k / 0.15 : k > 0.75 ? (1 - k) / 0.25 : 1;
+            ctx.globalAlpha = a; ctx.fillStyle = "rgba(5,11,29,.72)"; ctx.fillRect(0, H * 0.36, W, H * 0.26);
+            ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#fde68a"; ctx.font = `700 ${Math.round(T * 1.1)}px sans-serif`;
+            ctx.fillText(banner.ust, W / 2, H * 0.45); ctx.fillStyle = "rgba(238,244,255,.85)"; ctx.font = `${Math.round(T * 0.6)}px sans-serif`; ctx.fillText(banner.alt, W / 2, H * 0.55);
+            ctx.globalAlpha = 1;
+          }
+        }
+        for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.vy += 2.2 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += dt * 3; if (p.y > ROWS + 8) { parts.splice(i, 1); continue; }
+          if (p.kalp) heart(p.x * T, p.y * T, T * p.s, p.c); else { ctx.save(); ctx.translate(p.x * T, p.y * T); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-T * 0.15, -T * 0.07, T * 0.3, T * 0.14); ctx.restore(); } }
+        if (kutlama) {
+          const k = Math.min(1, (tm - kutlama.t0) / 700);
+          ctx.globalAlpha = k; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.font = `700 ${Math.round(T * 1.2)}px sans-serif`; ctx.fillStyle = "#fde68a"; ctx.fillText("⛵ Kayık eve döndü! 🗼", W / 2, H * 0.3 + Math.sin(tm / 260) * T * 0.15);
+          ctx.globalAlpha = 1;
+        }
+      }
+      const yumusat = (a, b, k) => a + FK_SIM.aci(b - a) * k;
+      function frame(t) {
+        raf = requestAnimationFrame(frame);
+        const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
+        if (lvl === -1) { drawMap(t); drawFx(t, dt); return; }
+        if (!L || lvl < 0) return;
+        if (FENER) beam += ((keys.br ? 1 : 0) - (keys.bl ? 1 : 0)) * 1.7 * dt;
+        if (!kutlama && KAYIK && boat && !dying) {
+          acc += dt;
+          while (acc >= 1 / 120) {
+            const k = hedef ? { hx: hedef.x, hy: hedef.y } : keys;
+            const sonuc = FK_SIM.adim(L, boat, k, 1 / 120);
+            acc -= 1 / 120;
+            if (sonuc === "kaya") { die("Kayık kayaya çarptı"); break; }
+            if (sonuc === "girdap") { die("Kayık girdaba kapıldı"); break; }
+            if (sonuc === "liman" && varildi !== lvl) { varildi = lvl; api.set({ vardi: lvl }); break; }
+          }
+        } else acc = 0;
+        if (!L || lvl < 0) return;
+        if (!kutlama) etkiles(dt);
+        if (!L || lvl < 0) return;
+        if (!SOLO && (KAYIK ? boat : true)) send();
+        if (lvl < 0 || !L) return;
+        if (!SOLO && remote && remote.l === lvl && Date.now() - (remote.rt || 0) < 8000) {
+          const k = Math.min(1, dt * 12);
+          if (KAYIK && remote.b != null) rbeam = rbeam == null ? remote.b : yumusat(rbeam, remote.b, k);
+          if (!KAYIK && remote.x != null) { if (!rb) rb = { x: remote.x, y: remote.y, a: remote.a }; else { rb.x += (remote.x - rb.x) * k; rb.y += (remote.y - rb.y) * k; rb.a = yumusat(rb.a, remote.a, k); } }
+        }
+        flash = Math.max(0, flash - dt * 1.5);
+        draw(t); drawFx(t, dt);
+      }
+      raf = requestAnimationFrame(frame);
+
+      return {
+        _sim: () => ({ boat, L, lvl, beam, cur }),
+        _keys: keys,
+        _aim: (a) => { beam = a; },
+        _hedef: (p) => { hedef = p; },
+        update(d) {
+          cur = Object.assign({}, d);
+          const n = d.lvl == null ? 0 : Math.min(FK_LEVELS.length - 1, d.lvl);
+          if (n === -1) {
+            if (lvl !== -1) {
+              lvl = -1; L = null; boat = null; hostBusy = -1; varildi = -1; resetNo = d.reset;
+              tip.textContent = "Açık bir bölüme dokunun. Her bitirdiğiniz bölüm kayığı eve biraz daha yaklaştırır 🗼";
+              if (d.son != null) { banner = { t0: performance.now(), ust: `Bölüm ${d.son + 1} tamam! ⚓`, alt: FK_LEVELS[d.son].ad }; sfx("level"); }
+            }
+            mapHud(); return;
+          }
+          if (n !== lvl) { lvl = n; loadLevel(n); spawn(); resetNo = d.reset; varildi = -1; gemSay = -1; samSay = -1; sfx("korna");
+            banner = { t0: performance.now(), ust: n === FK_LEVELS.length - 1 ? "🏠 Son Yolculuk" : `Bölüm ${n + 1}`, alt: FK_LEVELS[n].ad }; }
+          else if (d.reset !== resetNo) { resetNo = d.reset; spawn(); flash = 1; if (d.neden && !KAYIK) sfx("carp"); }
+          { const gs = Object.keys(d.gems || {}).filter(k => k.indexOf(lvl + "_") === 0).length; if (gemSay >= 0 && gs > gemSay) sfx("gem"); gemSay = gs; }
+          { const ss = Object.keys(d.sam || {}).filter(k => k.indexOf(lvl + "_") === 0).length; if (samSay >= 0 && ss > samSay) sfx("sam"); samSay = ss; }
+          if (d.bitti) kutla();
+          const tot = L.kalp.length, got = L.kalp.filter(h => (d.gems || {})[lvl + "_" + h.i]).length;
+          const sTot = L.sam.length, sGot = L.sam.filter(s => (d.sam || {})[lvl + "_" + s.i]).length;
+          api.hud(`Bölüm ${lvl + 1}/${FK_LEVELS.length} · 💖 ${got}/${tot}${sTot ? ` · 🕯️ ${sGot}/${sTot}` : ""}${d.olum ? ` · 💥 ${d.olum}` : ""}`);
+          if (d.neden && d.reset && api.now() - d.reset < 2500) tip.textContent = `💥 ${d.neden}! ${cur.cp && String(cur.cp).split("_")[0] === String(lvl) ? "Son yanan şamandıradan" : "Baştan"} devam...`;
+          if (api.host && d.vardi === lvl && hostBusy !== lvl) {
+            hostBusy = lvl;
+            const allGems = Object.keys(d.gems || {}).length, total = FK_LEVELS.reduce((s, g) => s + g.map.join("").replace(/[^h]/g, "").length, 0);
+            const prev = prog[lvl]; if (prev == null || got > prev) ilerRef.child(String(lvl)).set(got);
+            if (!SOLO) log("Fener ile Kayık", `Bölüm ${lvl + 1} (${FK_LEVELS[lvl].ad}) geçildi · 💖 ${got}/${tot}`);
+            if (lvl >= FK_LEVELS.length - 1) { api.set({ bitti: api.now() }); const det = `Kayık eve döndü! 🗼 ${allGems}/${total} kalp · ${d.olum || 0} kez çarptınız`; setTimeout(() => api.finish("berabere", det), 3200); }
+            else api.set({ lvl: -1, son: lvl, vardi: null, cp: null, reset: api.now(), neden: null });
+          }
+        },
+        destroy() {
+          cancelAnimationFrame(raf); removeEventListener("keydown", kd); removeEventListener("keyup", ku);
+          ["pointerdown", "keydown", "touchend", "click"].forEach(ev => removeEventListener(ev, unlock, true)); ilerRef.off("value");
+          if (actx) { try { actx.close(); } catch (e) {} }
+          if (opRef) { opRef.off("value"); myRef.remove(); }
+        }
+      };
+    }
+  };
+  /* FK_BITIS */
+
   GAMES.push(
     { id: "kosu", ozel: true, ad: "Yıldız Koşusu", ikon: "🐰", aciklama: "3 şeritte durmadan koş! 💖 topla, engellere çarpma.", kontrol: "Kaydır: sağ/sol = şerit, yukarı = zıpla, aşağı = eğil. Bilgisayarda ok tuşları / WASD.", birim: "puan", dusukIyi: false, start: startKosu },
     { id: "kalp", ad: "Kalp Yakala", ikon: "💖", aciklama: "Düşen kalpleri sepetle yakala. 💝 3 puan, 💔 can götürür.", kontrol: "Parmağını / fareni sürükle. Bilgisayarda ← → tuşları.", birim: "puan", dusukIyi: false, start: startKalp },
@@ -2474,6 +3163,7 @@
     { id: "refleks", ad: "Refleks", ikon: "⚡", aciklama: "Ekran yeşile dönünce dokun. 5 turun ortalaması sayılır.", birim: "ms", dusukIyi: true, start: startRefleks },
     { id: "balon", ad: "Balon Patlat", ikon: "🎈", aciklama: "30 saniyede olabildiğince çok balon patlat. ⭐ 3 puan.", birim: "puan", dusukIyi: false, start: startBalon },
     { id: "gulay", coop: true, ad: "Lilyum ile Yağmur", ikon: "🌸", aciklama: "24 bölümlük kalp ağacı, ikiniz birlikte: Sude 🌸 pembe Lilyum, Enes 💧 mavi Yağmur. Pembe gölete sadece Sude, maviye sadece Enes basabilir; mor dikenler ikinizi de yakar. Düğmelerle birbirinize yol açın, kalpleri toplayıp kapılara ulaşın. (← → zıpla ↑ / ekrandaki tuşlar)", duo: GA },
+    { id: "fener", coop: true, ad: "Fener ile Kayık", ikon: "🗼", aciklama: "12 bölümlük deniz yolu, ikiniz birlikte: Sude ⛵ Kayık, Enes 🗼 Fener. Kayık karanlıkta sadece Fener'in ışığının düştüğü yeri görür; Fener ise kayığı uzaktaki minik ışığından tanır. Işığı çevirip kayalardan, akıntılardan ve girdaplardan geçirerek limana ulaşın. Şamandıralara ışık tutunca yanar. (Kayık: ok tuşları ya da parmağınla gideceğin yere basılı tut · Fener: ← → ya da parmakla/fareyle ışığı çevir)", duo: FK },
     { id: "xox", ad: "XOX", ikon: "❌", aciklama: "Klasik XOX, sırayla oynanır. Üçünü yan yana getiren kazanır.", duo: XOX },
     { id: "dort", ad: "Dört Kazan", ikon: "🔴", aciklama: "Taşları sütunlara bırak, dört taşı yan yana getiren kazanır.", duo: DORT },
     { id: "tapyaris", ad: "Dokunma Yarışı", ikon: "👆", aciklama: "İkiniz de AYNI ANDA 10 saniye boyunca olabildiğince hızlı dokunun.", duo: TAP },

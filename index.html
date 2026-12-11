@@ -1466,6 +1466,13 @@
     .lilyum-neden p { margin: 6px 0 0; line-height: 1.6; font-size: .9rem; color: rgba(226, 236, 255, .8); }
     .lilyum-vurgu { position: relative; margin: 18px 0; font-weight: 700; line-height: 1.6; color: #fce7f3; }
     .lilyum-butonlar { position: relative; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .fener-kart { background: linear-gradient(165deg, rgba(8, 30, 56, .85), rgba(4, 12, 30, .92)); border-color: rgba(253, 230, 138, .22); }
+    .fener-kart::before { background: radial-gradient(closest-side at 70% 40%, rgba(253,230,138,.16), transparent), radial-gradient(closest-side at 25% 60%, rgba(56,189,248,.14), transparent); }
+    .fener-isik { filter: drop-shadow(0 0 14px rgba(253, 230, 138, .6)) !important; }
+    .fener-baslik { background: linear-gradient(90deg, #fde68a, #f9a8d4, #7dd3fc) !important; -webkit-background-clip: text !important; background-clip: text !important; }
+    .yenilik-ek { position: relative; text-align: left; margin: 0 0 16px; padding: 12px 14px; border-radius: 16px; background: rgba(253, 230, 138, .07); border: 1px solid rgba(253, 230, 138, .18); }
+    .yenilik-ek b { color: #fde68a; }
+    .yenilik-ek p { margin: 6px 0 0; font-size: .86rem; line-height: 1.6; color: rgba(226, 236, 255, .85); }
     .lilyum-not { position: relative; margin: 14px 0 0; font-size: .8rem; color: rgba(226, 236, 255, .55); }
     .yenilik-card { position: relative; overflow: hidden; overflow-y: auto; max-height: 88vh; scrollbar-width: thin; scrollbar-color: rgba(249,168,212,.35) transparent; }
     .yenilik-card::-webkit-scrollbar { width: 6px; }
@@ -1983,6 +1990,7 @@
     <a class="nav-link" href="#hatirlatma">Notlar</a>
     <a class="nav-link" href="#oyunlar">Oyunlar</a>
     <a class="nav-link" href="#lilyum">Lilyum ile Yağmur</a>
+    <a class="nav-link" href="#fener">Fener ile Kayık</a>
     <a class="nav-link" href="#zarflar">Zarflar</a>
     <a class="nav-link" href="#iliski-mektubu">Sana Dair</a>
   </div>
@@ -2275,6 +2283,33 @@
             <button type="button" class="btn btn-primary" id="lilyumOyna">Beraber oynayalım 💞</button>
           </div>
           <p class="lilyum-not">🌳 24 bölümlük Kalp Ağacı · bitirdiğiniz bölümler kaydolur · odada "Tek başına dene" de var</p>
+        </div>
+      </section>
+
+      <section id="fener">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Bir oyunumuz daha</span>
+          <h2 class="section-title">🗼 Fener ile Kayık ⛵</h2>
+          <p class="section-subtitle">Karanlık bir deniz, küçük bir kayık ve hiç sönmeyen bir ışık. Yine tek başına bitmiyor.</p>
+        </div>
+        <div class="lilyum-kart fener-kart reveal">
+          <div class="lilyum-gok" aria-hidden="true"><span class="lilyum-ay fener-isik">🗼</span><span class="lilyum-cicek">⛵</span></div>
+          <h3 class="lilyum-baslik fener-baslik">Fener ile Kayık'ın hikâyesi</h3>
+          <div class="lilyum-hikaye">
+            <p>Kıyıdaki kayalıkların üstünde eski, taştan bir deniz feneri vardı. Fırtınalar ona çarpar, dalgalar dibini döverdi; ama o yerinden hiç oynamazdı.</p>
+            <p>Bir gece küçük bir kayık büyük bir fırtınaya yakalandı. Dalgalar onu kıyıdan çok uzaklara sürükledi. Kayık yorgundu, korkmuştu; karanlıkta hangi yöne gideceğini bilmiyordu. Herkes <em>“O kayık artık dönmez”</em> dedi.</p>
+            <p>Fener ise ışığını söndürmedi. O gece de, ertesi gece de, ondan sonraki bütün gecelerde denizi taradı. Kayığı zorla kıyıya çekemezdi, onun yerine kürek de çekemezdi; bunu biliyordu. Yapabileceği tek bir şey vardı: yolu aydınlatmak, kayaları göstermek ve beklemek.</p>
+            <p>Ve bir gece karanlığın içinde minicik bir ışık göründü. Kayık kendi küreğiyle, fenerin gösterdiği yoldan yavaş yavaş limana döndü. Fener hiçbir şey sormadı; sadece ışığını biraz daha parlattı. Çünkü bir fener için dünyadaki en güzel şey, beklediği kayığın eve dönmesidir.</p>
+          </div>
+            <div class="lilyum-neden">
+              <div><b>⛵ Neden Kayık?</b><p>Kayık küçüktür ama cesurdur. Fırtınaya yakalansa da batmaz; yolunu kaybetse bile dönmeyi seçen yine kendisidir. Kürek hep senin elinde Sude, kararı hep sen verirsin.</p></div>
+              <div><b>🗼 Neden Fener?</b><p>Fener taştandır; fırtınada yıkılmaz, gece boyu nöbet tutar. Kimseyi zorla çekmez, sadece yolu aydınlatır ve bekler. Ben de senin için öyle olmak istiyorum: sağlam, sabırlı ve hep aynı yerde.</p></div>
+            </div>
+          <p class="lilyum-vurgu">Bu oyunda da Kayık karanlıkta sadece Fener'in ışığının düştüğü yeri görebiliyor. Fener ise kayığı ancak uzaktaki minik ışığından tanıyor. Biri yolu gösteriyor, öbürü kürek çekiyor; tek başına kimse limana varamıyor 🗼⛵</p>
+          <div class="lilyum-butonlar">
+            <button type="button" class="btn btn-primary" id="fenerOyna">Fener yansın, beraber oynayalım ⛵</button>
+          </div>
+          <p class="lilyum-not">🌊 12 bölümlük deniz yolu · akıntılar, girdaplar, şamandıralar, sis · bitirdiğiniz bölümler kaydolur<br>Sen ⛵ Kayık'sın: telefonda gideceğin yere parmağınla basılı tut (ya da ok tuşları). Enes 🗼 Fener: ışığı çevirir.</p>
         </div>
       </section>
 
@@ -2591,9 +2626,14 @@
         <li>🤝 Biri düğmede beklerken öbürüne yol açılıyor</li>
         <li>🎉 Sonunda küçük bir sürpriz</li>
       </ul>
+      <div class="yenilik-ek">
+        <b>🗼 Bir oyun daha: Fener ile Kayık ⛵</b>
+        <p>Fırtınada yolunu kaybetmiş küçük bir kayık ve ışığını hiç söndürmeyen bir fener. Sen Kayık'sın; karanlıkta sadece benim ışığımın düştüğü yeri görebiliyorsun. Ben de seni kayaların arasından eve kadar götürmeye çalışıyorum. Hikâyesi oyunların altında, kendi bölümünde.</p>
+      </div>
       <div class="modal-actions">
         <button type="button" class="btn btn-ghost" id="yenilikSonra">Sonra bakarım</button>
         <button type="button" class="btn btn-ghost" id="yenilikOku">Bölümüne git 🌸</button>
+        <button type="button" class="btn btn-ghost" id="yenilikFener">Fener ile Kayık 🗼</button>
         <button type="button" class="btn btn-primary" id="yenilikOyna">Hadi beraber oynayalım 💞</button>
       </div>
     </div>
@@ -2606,7 +2646,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script src="ekstra.js"></script>
-  <script src="oyunlar.js?v=202612111556"></script>
+  <script src="oyunlar.js?v=202612111611"></script>
 
   <script>
     const firebaseConfig = {
@@ -4227,10 +4267,10 @@
         onLog: (baslik, detay) => logEvent("oyun_acildi", baslik, detay),
         onInvite: (metin) => desktopNotify("🎮 Oyun daveti", metin, "davet"),
         onScore: (g, skor, detay) => logEvent("oyun_skoru", "Oyun Skoru", `${g.ikon} ${g.ad}: ${skor} ${g.birim}${detay ? " · " + detay : ""}`),
-        ayri: ["gulay"]
+        ayri: ["gulay", "fener"]
       });
       (function yenilikler() {
-        const SURUM = "lilyum_v1";
+        const SURUM = "yenilik_v3";
         const modal = document.getElementById("yenilikModal");
         const onizleme = /[?&](onizleme|yenilik)/.test(location.search);
         const kayit = (baslik, detay) => { if (!onizleme) logEvent("yenilik", baslik, detay); };
@@ -4241,7 +4281,7 @@
             try { localStorage.setItem("yenilik_" + SURUM, "1"); } catch (e) {}
             if (db) db.ref("yenilik_goruldu/" + SURUM).set(new Date().toISOString()).catch(() => {});
           }
-          kayit("Yenilikleri Gördü", "Lilyum ile Yağmur duyurusu ve hikâyesi açıldı (Ateş ve Su mesajı)");
+          kayit("Yenilikleri Gördü", "Lilyum ile Yağmur + Fener ile Kayık duyurusu açıldı (Ateş ve Su mesajı)");
         }
         document.getElementById("yenilikOyna").addEventListener("click", () => {
           kayit("Yenilikler · Hadi oynayalım'a bastı", "Lilyum ile Yağmur oyununu açtı");
@@ -4253,12 +4293,22 @@
           kayit("Yenilikler · Bölümüne gitti", "Lilyum ile Yağmur bölümüne kaydırdı");
           kapat(); const sec = document.getElementById("lilyum"); if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
         });
+        document.getElementById("yenilikFener").addEventListener("click", () => {
+          kayit("Yenilikler · Fener ile Kayık'a gitti", "Fener ile Kayık bölümüne kaydırdı");
+          kapat(); const sec = document.getElementById("fener"); if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        document.getElementById("fenerOyna").addEventListener("click", () => {
+          kayit("Fener ile Kayık · Oynayalım'a bastı", "Bölümdeki düğmeden oyunu açtı");
+          try { Ekstra.openGameById("fener"); } catch (e) { console.error(e); }
+        });
+        if ("IntersectionObserver" in window) { let gf = false; const sf = document.getElementById("fener");
+          new IntersectionObserver((es, ob) => { if (!gf && es.some(e => e.isIntersecting)) { gf = true; ob.disconnect(); kayit("Fener ile Kayık bölümüne baktı", "Hikâyenin olduğu bölüm ekrana geldi"); } }, { threshold: 0.35 }).observe(sf); }
         document.getElementById("lilyumOyna").addEventListener("click", () => {
-          logEvent("yenilik", "Lilyum ile Yağmur · Beraber oynayalım'a bastı", "Bölümdeki düğmeden oyunu açtı");
+          kayit("Lilyum ile Yağmur · Beraber oynayalım'a bastı", "Bölümdeki düğmeden oyunu açtı");
           try { Ekstra.openGameById("gulay"); } catch (e) { console.error(e); }
         });
         if ("IntersectionObserver" in window) { let goruldu = false; const sec = document.getElementById("lilyum");
-          new IntersectionObserver((es, ob) => { if (!goruldu && es.some(e => e.isIntersecting)) { goruldu = true; ob.disconnect(); logEvent("yenilik", "Lilyum ile Yağmur bölümüne baktı", "Hikâyenin olduğu bölüm ekrana geldi"); } }, { threshold: 0.35 }).observe(sec); }
+          new IntersectionObserver((es, ob) => { if (!goruldu && es.some(e => e.isIntersecting)) { goruldu = true; ob.disconnect(); kayit("Lilyum ile Yağmur bölümüne baktı", "Hikâyenin olduğu bölüm ekrana geldi"); } }, { threshold: 0.35 }).observe(sec); }
         document.getElementById("yenilikSonra").addEventListener("click", () => { kayit("Yenilikler · Sonra bakarım dedi", "Pencereyi kapattı"); kapat(); });
         if (/[?&]yenilik/.test(location.search)) { setTimeout(goster, 900); return; }
         if (!db) return;

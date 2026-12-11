@@ -310,12 +310,13 @@
 
         <section class="glass-panel feed-section">
           <div class="feed-header">
-            <h2 class="feed-title">✨ Yenilikler Penceresi · Lilyum ile Yağmur</h2>
+            <h2 class="feed-title">✨ Yenilikler Penceresi · Lilyum ile Yağmur + Fener ile Kayık</h2>
           </div>
           <p style="margin:0 0 10px;font-size:.85rem;opacity:.85">Sude ana sayfaya girince bir kere çıkan pencere. Gördükten sonra bir daha çıkmaz.</p>
           <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
             <a href="index.html?onizleme&amp;yenilik" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none">Pencereyi önizle ↗</a>
-            <a href="index.html?onizleme#lilyum" target="_blank" rel="noopener" class="btn btn-ghost" style="text-decoration:none">Hikâye bölümünü önizle ↗</a>
+            <a href="index.html?onizleme#lilyum" target="_blank" rel="noopener" class="btn btn-ghost" style="text-decoration:none">Lilyum bölümünü önizle ↗</a>
+            <a href="index.html?onizleme#fener" target="_blank" rel="noopener" class="btn btn-ghost" style="text-decoration:none">Fener bölümünü önizle ↗</a>
             <button type="button" class="btn btn-ghost" id="yenilikTekrarBtn">Sude'ye tekrar göster</button>
           </div>
           <p style="margin:10px 0 0;font-size:.85rem" id="yenilikDurum">Durum yükleniyor...</p>
@@ -458,7 +459,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script src="ekstra.js"></script>
-  <script src="oyunlar.js?v=202612111556"></script>
+  <script src="oyunlar.js?v=202612111611"></script>
 
   <script>
     const ADMIN_PASSWORD = "1611";
@@ -478,7 +479,7 @@
     if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
     (function yenilikKarti() {
-      const SURUM = "lilyum_v1", durum = document.getElementById("yenilikDurum"), btn = document.getElementById("yenilikTekrarBtn");
+      const SURUM = "yenilik_v3", durum = document.getElementById("yenilikDurum"), btn = document.getElementById("yenilikTekrarBtn");
       if (!durum) return;
       db.ref("yenilik_goruldu/" + SURUM).on("value", (s) => {
         const v = s.val();
